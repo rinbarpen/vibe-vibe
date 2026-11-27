@@ -10,6 +10,11 @@ For a complete pre-submission review, start three independent reviewers in paral
 | `paper-reviewer-academic` | `academic-paper-reviewer full` | Full academic reviewer report |
 | `paper-reviewer-gptweb` | `scripts/gptweb_review.py` + `references/iclr-review-prompt.md` | General review plus target-venue rubric when supplied |
 
+The host-run `paper-review` and `academic-paper-reviewer` agents use the lifecycle
+`research` role: `gpt-6.2-sol` with `medium` reasoning effort by default. Verify
+the host binding before dispatch and record the actual model and effort in each
+report. The independent gptweb route retains its explicit API model configuration.
+
 Each reviewer starts a fresh session and receives the original manuscript plus appendices/supplementary files directly. Do not pass a runner-written summary, a filtered concern list, or any other reviewer's conclusions. Preserve each report separately under the research project's `outputs/` (for example, `review_<id>_paper-review.md`, `review_<id>_academic.md`, and `review_<id>_gptweb.md`). Include timestamp, route/skill, model identity when available, input file list, and status in `MANIFEST.md`.
 
 The third route takes UTF-8 text or Markdown. For PDFs, first extract text while preserving page boundaries and labels, for example `pdftotext -layout paper.pdf paper.txt`; extract supplementary PDFs separately and pass all files as inputs. Include tables, captions, references, and appendix content. A reviewer should cite the source filename and page/section/table/figure/equation/appendix label where available. Binary PDFs are not sent as raw bytes by the helper.

@@ -16,6 +16,7 @@ SCRIPT = ROOT / "scripts" / "writing_plan.py"
 WRITING = ROOT / "writing"
 FIXTURES = Path(__file__).parent / "fixtures"
 
+sys.path.insert(0, str(SCRIPT.parent))
 spec = importlib.util.spec_from_file_location("writing_plan", SCRIPT)
 assert spec and spec.loader
 wp = importlib.util.module_from_spec(spec)

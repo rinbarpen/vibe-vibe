@@ -20,7 +20,7 @@ python3 scripts/research_workflow.py --project-root . resume --cycle cycle-001
 
 ## 模型绑定
 
-默认职责：research=GPT-6 Pro，planner=GPT-6.1 Sol high，executor=Opus 5.5 high，writer=Opus 5.5 high。Pro 是 service_profile，不是推理等级。bindings 初始为空，由实际执行宿主核验供应商能力后填写，每项包含 provider、model_id、service_profile、reasoning_effort、available、verified_at。不可在文件中存 API key。
+默认职责：research（含论文审稿 agent）=gpt-6.2-sol medium，planner=GPT-6.1 Sol high，executor=Opus 5.5 high，writer=Opus 5.5 high。bindings 初始为空，由实际执行宿主核验供应商能力后填写，每项包含 provider、model_id、service_profile、reasoning_effort、available、verified_at。不可在文件中存 API key。
 
 `opus-5.5` 是执行与写作角色的请求模型标识，不预设供应商 API 模型 ID；实际 `model_id` 由执行宿主核验后填写。
 
@@ -120,7 +120,7 @@ figure style 文件必须通过 sha256 manifest 锁定，任何 style 修改都�
 
 ## 叶节点完成门（逐节点 contract revision）
 
-新项目默认 `enforce_stage_contracts: true`。Idea 验证相关节点使用 revision 2，其余保留原 revision；以节点当前契约哈希为准。每个叶节点完成前，按 `references/lifecycle-leaf-contracts.md` 准备输出，并在节点的 `review_path` 提交 JSON：`stage_id`、`contract_hash`、`reviewer`、`reviewed_at`、`artifacts: [{path, sha256}]`、`checks: [{criterion, status: pass, evidence}]`。criteria 必须逐字对应 acceptance。需要人工确认的节点还需 `approval: {approved: true, approved_by, approved_at}`。报告绑定当前输出哈希；输出变化后旧报告失效。
+新项目默认 `enforce_stage_contracts: true`。各阶段以节点当前契约 revision 和哈希为准。每个叶节点完成前，按 `references/lifecycle-leaf-contracts.md` 准备输出，并在节点的 `review_path` 提交 JSON：`stage_id`、`contract_hash`、`reviewer`、`reviewed_at`、`artifacts: [{path, sha256}]`、`checks: [{criterion, status: pass, evidence}]`。criteria 必须逐字对应 acceptance。需要人工确认的节点还需 `approval: {approved: true, approved_by, approved_at}`。报告绑定当前输出哈希；输出变化后旧报告失效。
 
 先运行 `python3 scripts/stage_contract.py --project-root . --stage STAGE_ID` 得到当前契约哈希、产物哈希和缺项，再由审查者填写报告；工具不会自动填充 pass。`checkpoint completed` 必须通过 `--artifact` 同时登记所有声明输出和审查报告。仅做文件、哈希和声明完整性检查，不验证审查者身份、不代替科学评审或平台回执核验。输入证据核对仍属于节点审查。
 

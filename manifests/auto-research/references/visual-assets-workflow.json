@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "title": "Auto-Research：论文图表自动交付",
+  "description": "生成、编译、审查与等待规则；不表示运行状态。",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始写作规划",
+      "kind": "terminal",
+      "row": 0,
+      "detail": "读取方法规格、Writing Plan、冻结统计和真实运行记录。"
+    },
+    {
+      "id": "plan",
+      "label": "AI：排齐七类资产",
+      "kind": "ai",
+      "row": 1,
+      "detail": "复用稳定节点和标签；每项绑定论点、位置和执行路线。"
+    },
+    {
+      "id": "render",
+      "label": "AI：按两条路线出图",
+      "kind": "ai",
+      "row": 2,
+      "detail": "概念图看参考、写分镜后生成；证据图表用冻结统计、真实样本和代码。"
+    },
+    {
+      "id": "compile",
+      "label": "AI：入稿并编译",
+      "kind": "ai",
+      "row": 3,
+      "detail": "插入图表，核对引用、栏宽和版面。"
+    },
+    {
+      "id": "check",
+      "label": "AI 审查：核对资产与来源",
+      "kind": "check",
+      "row": 4,
+      "detail": "核验文件、来源哈希、编译落位、参考与语义；门禁不替代科学审查。"
+    },
+    {
+      "id": "wait",
+      "label": "等待依赖：仅暂停受影响项",
+      "kind": "check",
+      "row": 5,
+      "detail": "缺参考、后端或证据只暂停受影响项；保留已生成资产。"
+    },
+    {
+      "id": "done",
+      "label": "保存通过审查的检查点",
+      "kind": "terminal",
+      "row": 6,
+      "detail": "提交清单、审查及实际文件或二进制归档索引，交接评审与投稿。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "plan",
+      "label": "读取已确认输入",
+      "kind": "normal"
+    },
+    {
+      "from": "plan",
+      "to": "render",
+      "label": "按资产类型路由",
+      "kind": "normal"
+    },
+    {
+      "from": "render",
+      "to": "compile",
+      "label": "实际生成后入稿",
+      "kind": "normal"
+    },
+    {
+      "from": "render",
+      "to": "wait",
+      "label": "依赖缺失",
+      "kind": "normal"
+    },
+    {
+      "from": "compile",
+      "to": "check",
+      "label": "审查稿件和清单",
+      "kind": "normal"
+    },
+    {
+      "from": "check",
+      "to": "done",
+      "label": "全部适用项通过",
+      "kind": "normal"
+    },
+    {
+      "from": "check",
+      "to": "render",
+      "label": "失败：修图或排版",
+      "kind": "rework"
+    },
+    {
+      "from": "wait",
+      "to": "plan",
+      "label": "依赖补齐",
+      "kind": "rework"
+    }
+  ]
+}

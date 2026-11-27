@@ -27,6 +27,9 @@ def check_stage(root, stage, registered=None):
             if p.suffix=='.json':json.loads(p.read_text())
             evidence.append({'path':name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
         except (OSError,ValueError) as exc:errors.append(str(exc))
+    if stage.get('visual_asset_inventory'):
+        from visual_assets import check
+        errors.extend(check(root, stage['visual_asset_inventory'], registered))
     name=stage.get('review_path')
     try:
         if not name:raise ValueError('Stage has no review_path')

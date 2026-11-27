@@ -1,5 +1,10 @@
 # Agent Instructions for Auto-Research
 
+## 论文图表自动交付
+
+Writing Plan 阶段自动排齐动机图、方法总览、数据图、可视化分析图、数据表、分析表和方法效果预览对比图。按 [论文图表交付流程](references/visual-assets.md) 执行：优先看用户指定参考，否则自动检索公开论文图；概念图按参考分镜生成并审图，证据图表只使用真实实验结果。执行 `python3 scripts/visual_assets.py init` 排资产，实际生成并入稿后运行 `python3 scripts/visual_assets.py check`，再提交 `writing/draft/figures` 完成检查点。
+
+
 ## 全生命周期主流程
 
 权威阶段树为 `lifecycle/defaults.json`：startup → literature → idea → design → execution → analysis → writing → internal-review → submission → revision → acceptance。以下旧 Phase 名称仅作 aris 能力分组，执行记录一律用阶段树稳定 ID。
@@ -9,11 +14,11 @@
 反复修改、返修或重试必须在独立迭代 worktree 中完成；阶段 branch 本身不提供工作目录隔离。先创建 workspace attempt，在其中修改并运行验证命令，通过后才可晋级到阶段目标 branch。失败的 attempt 保留原目录、分支和记录；从可信基线另起新 attempt，不覆盖失败现场。
 
 ### 模型职责（项目默认）
-- 科研问题与科学判断：GPT-6 Pro。
+- 科研问题、科学判断与论文审稿 agent：`gpt-6.2-sol`（`medium`）。
 - 规划：GPT-6.1 Sol high。
 - 执行与统计、归档：Opus 5.5 high。
 - 写作：Opus 5.5 high。
-宿主验证 binding 后调用；记录实际模型和 effort。Pro 不映射为 effort；不静默降级。审查使用独立上下文并标明实际身份。
+宿主验证 binding 后调用；记录实际模型和 effort。不静默降级。审查使用独立上下文并标明实际身份。
 
 ### Plan 前置规则
 研究、实验、写作等规划前先使用 grill-me 压力测试并确认目标、约束与验收标准；现有已确认计划直接复用。
@@ -80,10 +85,9 @@
 ### Phase 4: Polish
 图表生成 → 论文编译 → 终稿
 
-1. 使用 `aris/figure-spec "desc"` 生成确定性图表（架构图/工作流图）
-2. 使用 `aris/paper-illustration "desc"` 生成 AI 插图
-3. 使用 `aris/paper-compile` 编译终稿
-4. 产出：定稿论文 + 图表
+1. 执行 [七类论文图表流程](references/visual-assets.md)，生成真实文件并插入正文或附录。
+2. 使用 `aris/paper-compile` 编译，核对引用、栏宽和逐项审查记录。
+3. 通过资产门禁后，交付定稿、图表及其证据与编辑源。
 
 ### Phase 5: Export
 论文导出 → 打包 → 投稿 ZIP

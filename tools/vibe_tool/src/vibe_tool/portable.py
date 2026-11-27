@@ -110,7 +110,8 @@ def _research(src, stage, options):
     _tree(src / '.github', stage, '.github', substitutions)
     for directory in ('templates', 'references', 'writing', 'lifecycle'):
         _tree(src / directory, stage, directory)
-    for name in ('writing_plan.py', 'research_workflow.py', 'stage_contract.py', 'table_plan.py',
+    for name in ('writing_plan.py', 'research_workflow.py', 'stage_contract.py', 'visual_assets.py',
+                 'figure_integrity.py', 'table_plan.py',
                  'table_ablation.py', 'experiment_stats.py', 'figure_smoke.py', 'latex_template_gate.py', 'render_idea_workflow.py'):
         _copy(src / 'scripts' / name, stage, 'scripts/' + name)
 

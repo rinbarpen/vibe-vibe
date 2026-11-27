@@ -4,6 +4,8 @@ Writing Plan 用稳定节点 ID 把写作要求、审批状态、正文和审查
 
 投稿 venue 与图生成也属于计划事实源：`venue` 选择 `venue-profiles.yaml` 中的要求快照；`presentation.figures` 选择 `figure-types.yaml` 中的图类型和 renderer。resolver 会把 venue 要求和图类型要求注入每个 resolved node，reviewer 据此检查格式、尺寸、caption、alt text、来源和生成命令。
 
+论文默认资产和交付门禁见[七类论文图表交付流程](../references/visual-assets.md)。
+
 ## Research writing policy
 
 `lifecycle/defaults.json.writing_policy` 是 research 场景的默认规则：正文使用 LaTeX，

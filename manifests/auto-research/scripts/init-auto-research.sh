@@ -155,7 +155,7 @@ mkdir -p "$TARGET_DIR/lifecycle"
 for lifecycle_file in "$MANIFEST_DIR/lifecycle/"*; do
   install_file "$lifecycle_file" "$TARGET_DIR/lifecycle/$(basename "$lifecycle_file")"
 done
-for script in research_workflow.py stage_contract.py table_plan.py table_ablation.py experiment_stats.py figure_smoke.py latex_template_gate.py render_idea_workflow.py; do
+for script in research_workflow.py stage_contract.py visual_assets.py figure_integrity.py table_plan.py table_ablation.py experiment_stats.py figure_smoke.py latex_template_gate.py render_idea_workflow.py; do
   install_file "$MANIFEST_DIR/scripts/$script" "$TARGET_DIR/scripts/$script"
 done
 
@@ -167,7 +167,7 @@ echo "  1. Initialize lifecycle tracking: python3 scripts/research_workflow.py i
 echo "     Configure verified model bindings and project Git identity before checkpointing."
 echo "  2. Start the pipeline: aris/research-pipeline \"topic\""
 echo "  3. Submit for review: use 'Paper Submission' issue template"
-echo "  4. Generate figures: use 'Figure Request' issue template"
+echo "  4. Prepare the default paper visual inventory: python3 scripts/visual_assets.py init"
 echo "  5. Create the writing plan after outlining:"
 echo "     uv run scripts/writing_plan.py init --outline PAPER_OUTLINE.md --output .auto-research/writing-plan.yaml"
 echo ""

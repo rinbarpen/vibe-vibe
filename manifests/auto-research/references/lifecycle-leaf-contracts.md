@@ -529,11 +529,11 @@
 
 ## writing/draft/figures
 
-- 操作：生成逐图逐表规格、原生LaTeX与可编辑图源
+- 操作：自动规划、生成、审查并插入七类论文图表；见[交付流程](visual-assets.md)。
 - 角色：executor
-- 输入：`refine-logs/contracts/WRITING_PLAN.md`, `refine-logs/contracts/EXPERIMENT_STATISTICS.json`
+- 输入：`refine-logs/contracts/WRITING_PLAN.md`, `refine-logs/contracts/EXPERIMENT_STATISTICS.json`, `refine-logs/contracts/RUN_RECORDS.json`, `refine-logs/contracts/CLAIM_EVIDENCE.json`
 - 输出：`refine-logs/contracts/VISUAL_ASSET_MANIFEST.json`
-- 验收：数据到单元格/面板可追踪且编译尺寸和标记正确
+- 验收：逐类资产通过清单门禁、真实来源核验和 LaTeX 编译审查；动机图和方法总览图经参考驱动生成与视觉审查；方法总览交付可编辑源；产物包含来源/版本与实际执行记录；示例数据和未完成工作明确标注
 - 审批：auto
 - 审查记录：`.auto-research/lifecycle/reviews/writing--draft--figures.json`
 - 回退：{"invalid_input": "analysis/interpretation", "failed_check": "writing/draft"}
@@ -574,7 +574,7 @@
 ## internal-review/review/presentation
 
 - 操作：检查结构、可读性、图表、匿名性与交叉引用
-- 角色：writer
+- 角色：research
 - 输入：`refine-logs/contracts/WRITING_PLAN.md`, `refine-logs/contracts/CITATION_AUDIT.json`
 - 输出：`refine-logs/contracts/PRESENTATION_REVIEW.json`
 - 验收：编译日志、断链、溢出和匿名泄漏均有处置

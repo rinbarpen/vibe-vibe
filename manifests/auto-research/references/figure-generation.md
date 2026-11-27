@@ -1,5 +1,7 @@
 # Auto-Figure Generation Guide
 
+执行写作阶段时，先按[七类论文图表交付流程](visual-assets.md)安排和验收资产；本文是单图生成配方。
+
 ## 概述
 
 图生成不再只由一句自然语言描述驱动。写作阶段先在 Writing Plan 中创建稳定 figure node，再从 `writing/figure-types.yaml` 选择图类型和 renderer，最后按目标投稿 venue 的要求进行尺寸、格式、分辨率、可访问性和 provenance 校验。期刊/会议规则见 [`venue-requirements.md`](venue-requirements.md)。

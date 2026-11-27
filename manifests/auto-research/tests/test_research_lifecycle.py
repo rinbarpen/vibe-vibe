@@ -38,7 +38,7 @@ def checkpoint(root,stage='startup',state='started',**kwargs):
 
 
 EXPECTED_MODEL_ROLES = {
-    'research': {'requested_model': 'gpt-6', 'service_profile': 'pro', 'reasoning_effort': None},
+    'research': {'requested_model': 'gpt-6.2-sol', 'service_profile': None, 'reasoning_effort': 'medium'},
     'planner': {'requested_model': 'gpt-6.1-sol', 'service_profile': None, 'reasoning_effort': 'high'},
     'executor': {'requested_model': 'opus-5.5', 'service_profile': None, 'reasoning_effort': 'high'},
     'writer': {'requested_model': 'opus-5.5', 'service_profile': None, 'reasoning_effort': 'high'},
@@ -76,6 +76,18 @@ def test_new_project_model_defaults_and_empty_bindings(tmp_path):
     for role in cfg['roles']:
         with pytest.raises(rw.Invalid,match='explicit verified binding required'):
             rw.route(cfg,role)
+
+
+def test_paper_review_uses_research_role(project):
+    cfg=rw.config(project)
+    review_stages=[s for s in cfg['stages'] if s['id'] == 'internal-review/review'
+                   or s['id'].startswith('internal-review/review/')]
+    assert len(review_stages) == 4
+    assert all(s['roles'] == ['research'] for s in review_stages)
+    assert rw.route(cfg, 'research')['requested']['reasoning_effort'] == 'medium'
+    cfg['bindings']['research']['reasoning_effort'] = 'high'
+    with pytest.raises(rw.Invalid, match='binding does not match requested effort/profile'):
+        rw.route(cfg, 'research')
 
 
 def test_reinitialization_preserves_existing_models_and_bindings(project):

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1572" height="1594" viewBox="0 0 1572 1594" role="img" aria-labelledby="workflow-title workflow-description">
+  <title id="workflow-title">Auto-Research：论文图表自动交付</title>
+  <desc id="workflow-description">生成、编译、审查与等待规则；不表示运行状态。 设计规范示意，不代表实时运行状态。左侧 AI 执行，中间 AI 判定与校验，右侧人工决策；橙色虚线表示返工。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker><marker id="rework-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#c2410c"/></marker></defs>
+  <g font-family="system-ui, -apple-system, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" fill="#0f172a">
+    <rect width="1572" height="1594" fill="#ffffff"/>
+    <text x="28" y="38" font-size="26" font-weight="700">Auto-Research：论文图表自动交付</text>
+    <text x="28" y="70" font-size="14" fill="#475569">生成、编译、审查与等待规则；不表示运行状态。</text>
+    <text x="28" y="94" font-size="13" fill="#64748b">设计规范 · 静态流程示意，不代表执行状态 · 实线：正常流转；橙色虚线：返工</text>
+    <rect x="20" y="128" width="400" height="1400" rx="14" fill="#f8faff" stroke="#e2e8f0"/>
+    <text x="220" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 自主执行</text>
+    <rect x="430" y="128" width="400" height="1400" rx="14" fill="#f6fbf9" stroke="#e2e8f0"/>
+    <text x="630" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 判定 / 校验与起止</text>
+    <rect x="840" y="128" width="400" height="1400" rx="14" fill="#fffbf5" stroke="#e2e8f0"/>
+    <text x="1040" y="157" text-anchor="middle" font-size="16" font-weight="700">人工决策门</text>
+    <path data-from="check" data-to="done" d="M 630.0,1072 V 1115.0 H 434 V 1334 H 630.0 V 1358" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="compile" data-to="check" d="M 220.0,872 V 915.0 H 630.0 V 958" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="plan" data-to="render" d="M 220.0,492 V 535.0 H 220.0 V 578" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="render" data-to="compile" d="M 220.0,692 V 735.0 H 220.0 V 778" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="render" data-to="wait" d="M 220.0,692 V 735.0 H 434 V 1134 H 630.0 V 1158" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="start" data-to="plan" d="M 630.0,292 V 335.0 H 220.0 V 378" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="check" data-to="render" d="M 810,1015.0 H 1270 V 555 H 220.0 V 578" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="wait" data-to="plan" d="M 810,1215.0 H 1296 V 355 H 220.0 V 378" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <g id="node-start" data-kind="terminal" data-row="0">
+      <title>开始写作规划 — 读取方法规格、Writing Plan、冻结统计和真实运行记录。</title>
+      <rect x="450" y="178" width="360" height="114" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="202" font-size="12" fill="#475569" font-weight="700">起点 / 交付</text>
+      <text x="466" y="228" font-size="18" font-weight="700">开始写作规划</text>
+      <text x="466" y="252" font-size="14" fill="#334155">读取方法规格、Writing Plan、冻结统计和真实</text>
+      <text x="466" y="272" font-size="14" fill="#334155">运行记录。</text>
+    </g>
+    <g id="node-plan" data-kind="ai" data-row="1">
+      <title>AI：排齐七类资产 — 复用稳定节点和标签；每项绑定论点、位置和执行路线。</title>
+      <rect x="40" y="378" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="402" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="428" font-size="18" font-weight="700">AI：排齐七类资产</text>
+      <text x="56" y="452" font-size="14" fill="#334155">复用稳定节点和标签；每项绑定论点、位置和执</text>
+      <text x="56" y="472" font-size="14" fill="#334155">行路线。</text>
+    </g>
+    <g id="node-render" data-kind="ai" data-row="2">
+      <title>AI：按两条路线出图 — 概念图看参考、写分镜后生成；证据图表用冻结统计、真实样本和代码。</title>
+      <rect x="40" y="578" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="602" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="628" font-size="18" font-weight="700">AI：按两条路线出图</text>
+      <text x="56" y="652" font-size="14" fill="#334155">概念图看参考、写分镜后生成；证据图表用冻结</text>
+      <text x="56" y="672" font-size="14" fill="#334155">统计、真实样本和代码。</text>
+    </g>
+    <g id="node-compile" data-kind="ai" data-row="3">
+      <title>AI：入稿并编译 — 插入图表，核对引用、栏宽和版面。</title>
+      <rect x="40" y="778" width="360" height="94" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="802" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="828" font-size="18" font-weight="700">AI：入稿并编译</text>
+      <text x="56" y="852" font-size="14" fill="#334155">插入图表，核对引用、栏宽和版面。</text>
+    </g>
+    <g id="node-check" data-kind="check" data-row="4">
+      <title>AI 审查：核对资产与来源 — 核验文件、来源哈希、编译落位、参考与语义；门禁不替代科学审查。</title>
+      <rect x="450" y="958" width="360" height="114" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="982" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="1008" font-size="18" font-weight="700">AI 审查：核对资产与来源</text>
+      <text x="466" y="1032" font-size="14" fill="#334155">核验文件、来源哈希、编译落位、参考与语义；</text>
+      <text x="466" y="1052" font-size="14" fill="#334155">门禁不替代科学审查。</text>
+    </g>
+    <g id="node-wait" data-kind="check" data-row="5">
+      <title>等待依赖：仅暂停受影响项 — 缺参考、后端或证据只暂停受影响项；保留已生成资产。</title>
+      <rect x="450" y="1158" width="360" height="114" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="1182" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="1208" font-size="18" font-weight="700">等待依赖：仅暂停受影响项</text>
+      <text x="466" y="1232" font-size="14" fill="#334155">缺参考、后端或证据只暂停受影响项；保留已生</text>
+      <text x="466" y="1252" font-size="14" fill="#334155">成资产。</text>
+    </g>
+    <g id="node-done" data-kind="terminal" data-row="6">
+      <title>保存通过审查的检查点 — 提交清单、审查及实际文件或二进制归档索引，交接评审与投稿。</title>
+      <rect x="450" y="1358" width="360" height="114" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="1382" font-size="12" fill="#475569" font-weight="700">起点 / 交付</text>
+      <text x="466" y="1408" font-size="18" font-weight="700">保存通过审查的检查点</text>
+      <text x="466" y="1432" font-size="14" fill="#334155">提交清单、审查及实际文件或二进制归档索引，</text>
+      <text x="466" y="1452" font-size="14" fill="#334155">交接评审与投稿。</text>
+    </g>
+    <rect x="637.0" y="1093.0" width="101.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="642.0" y="1106.0" text-anchor="start" font-size="12" fill="#64748b">全部适用项通过</text>
+    <rect x="374.5" y="893.0" width="101.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="425.0" y="906.0" text-anchor="middle" font-size="12" fill="#64748b">审查稿件和清单</text>
+    <rect x="227.0" y="513.0" width="101.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="232.0" y="526.0" text-anchor="start" font-size="12" fill="#64748b">按资产类型路由</text>
+    <rect x="227.0" y="713.0" width="101.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="232.0" y="726.0" text-anchor="start" font-size="12" fill="#64748b">实际生成后入稿</text>
+    <rect x="394.0" y="713.0" width="62.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="425.0" y="726.0" text-anchor="middle" font-size="12" fill="#64748b">依赖缺失</text>
+    <rect x="374.5" y="313.0" width="101.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="425.0" y="326.0" text-anchor="middle" font-size="12" fill="#64748b">读取已确认输入</text>
+    <rect x="1275" y="772.0" width="114.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="1280" y="785.0" text-anchor="start" font-size="12" fill="#c2410c">失败：修图或排版</text>
+    <rect x="1301" y="772.0" width="62.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="1306" y="785.0" text-anchor="start" font-size="12" fill="#c2410c">依赖补齐</text>
+    <text x="28" y="1568" font-size="12" fill="#64748b">schema_version: 1 · 人工节点必须定义介入条件与恢复位置 · 修改 JSON 后重新生成并执行 --check</text>
+  </g>
+</svg>

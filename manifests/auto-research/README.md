@@ -88,7 +88,7 @@ python3 scripts/render_idea_workflow.py --source references/validation-workflow.
 
 从启动到录用使用三层科研阶段树，而非仅实验阶段。权威流程见 `references/research-lifecycle.md`，检查点/Git/模型规则见 `references/lifecycle-runtime.md`，实验设计与自动统计见 `references/experiment-execution.md`。这三份契约优先于简化流水线示意。
 
-项目首次启用：`python3 scripts/research_workflow.py init`。模型角色默认：研究 GPT-6 Pro、规划 GPT-6.1 Sol high、执行 Opus 5.5 high、写作 Opus 5.5 high；显式核验实际宿主绑定。实验默认 seeds=[42]。baseline 必须联网检索；消融在执行前完成覆盖矩阵；预算审批后由已有 aris 后端自动执行。
+项目首次启用：`python3 scripts/research_workflow.py init`。模型角色默认：研究与论文审稿 agent gpt-6.2-sol medium、规划 GPT-6.1 Sol high、执行 Opus 5.5 high、写作 Opus 5.5 high；显式核验实际宿主绑定。实验默认 seeds=[42]。baseline 必须联网检索；消融在执行前完成覆盖矩阵；预算审批后由已有 aris 后端自动执行。
 
 ### paper-review 子模块
 
@@ -126,4 +126,15 @@ git submodule update --init -- skills/anti-defensive-writing
 ```bash
 python3 scripts/render_idea_workflow.py --source references/budget-workflow.json --output references/budget-workflow.svg
 python3 scripts/render_idea_workflow.py --source references/budget-workflow.json --output references/budget-workflow.svg --check
+```
+
+## 论文图表自动交付
+
+开始写作时自动规划动机图、方法总览图、数据图、分析图、数据表、分析表和方法效果预览。概念图优先使用用户参考，未提供则自动寻找公开论文图；结果图表和效果对比只用真实证据。见[执行与验收](references/visual-assets.md)、[流程 SVG](references/visual-assets-workflow.svg)和[可编辑流程源](references/visual-assets-workflow.json)。
+
+在模板目录或安装后的项目根目录运行：
+
+```bash
+python3 scripts/render_idea_workflow.py --source references/visual-assets-workflow.json --output references/visual-assets-workflow.svg
+python3 scripts/render_idea_workflow.py --source references/visual-assets-workflow.json --output references/visual-assets-workflow.svg --check
 ```
