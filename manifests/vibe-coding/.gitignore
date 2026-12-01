@@ -26,6 +26,7 @@ env/
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
 # Keep .python-version and dependency lockfiles available for version control.
 
 # Reproducible tool and framework caches
@@ -39,6 +40,9 @@ __pycache__/
 .svelte-kit/
 .parcel-cache/
 .turbo/
+**/.angular/cache/
+.astro/
+.output/
 .eslintcache
 .stylelintcache
 *.tsbuildinfo
@@ -74,9 +78,17 @@ build/
 *.egg
 target/
 *.o
+*.obj
+*.class
 *.so
 *.dll
 *.dylib
+
+# System-generated exports at the project root
+/export/
+/exports/
+/output/
+/outputs/
 
 # Secrets
 .env

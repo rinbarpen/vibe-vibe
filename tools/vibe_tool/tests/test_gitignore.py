@@ -59,6 +59,23 @@ LANGUAGE_CACHES = {
     ),
 }
 CACHES = COMMON_CACHES + tuple(path for paths in LANGUAGE_CACHES.values() for path in paths)
+MANIFEST_GENERATED = {
+    "python": ("pkg/module.pyd", "pkg/module.pyc", "pkg/module.pyo", "pkg/name.egg-info/PKG-INFO"),
+    "javascript-typescript": ("app/.angular/cache/item", "app/.astro/content.json", "app/.output/server/index.mjs"),
+    "java-kotlin": ("app/classes/Main.class", "app/.kotlin/sessions/item"),
+    "c-cpp": ("native/main.obj", "native/main.o"),
+    "dotnet": ("app/obj/project.assets.json",),
+    "go": ("app/.gocache/item",),
+    "rust": ("app/target/debug/item",),
+    "dart-flutter": ("app/.dart_tool/package_config.json",),
+    "exports": ("export/report.pdf", "exports/report.csv", "output/result.json", "outputs/result.json"),
+}
+MANIFEST_TRACKABLE = (
+    "src/module.py", "src/index.ts", "src/Main.java", "src/Main.kt", "src/main.cpp",
+    "apps/demo/export/report.csv", "apps/demo/exports/report.csv",
+    "apps/demo/output/result.json", "apps/demo/outputs/result.json",
+    "tests/fixtures/example.json", "gradle/wrapper/gradle-wrapper.jar",
+)
 TRACKABLE = (
     "src/cache.py", "src/cache/index.ts", "cache/README.md",
     "tests/fixtures/cache/data.json", ".cache-policy.md",
@@ -134,6 +151,16 @@ class GitIgnoreTests(unittest.TestCase):
         root = self.repository(MANIFEST / ".gitignore", "manifest")
         self.assert_ignored(root, CACHES)
 
+    def test_manifest_generated_files_and_root_exports(self):
+        root = self.repository(MANIFEST / ".gitignore", "manifest-generated")
+        for language, paths in MANIFEST_GENERATED.items():
+            with self.subTest(language=language):
+                self.assert_ignored(root, paths)
+        result = self.git(root, "check-ignore", "--no-index", "-z", "--stdin",
+                          input="\0".join(MANIFEST_TRACKABLE) + "\0")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(result.stdout, "")
+
     def test_each_language_cache_family_is_covered_in_both_ignore_files(self):
         for name, source in (("repository", ROOT), ("manifest", MANIFEST)):
             root = self.repository(source / ".gitignore", name)
@@ -193,6 +220,8 @@ class GitIgnoreTests(unittest.TestCase):
         self.assertEqual((target / ".gitignore").read_bytes(),
                          (MANIFEST / ".gitignore").read_bytes())
         self.assert_ignored(target, CACHES)
+        for paths in MANIFEST_GENERATED.values():
+            self.assert_ignored(target, paths)
 
     def test_setup_preserves_existing_custom_rules_and_negation_order(self):
         source = self.source_repo()
