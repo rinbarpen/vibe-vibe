@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "title": "Auto-Research：论文正文与交付内容检查",
+  "description": "草稿和投稿准备检查引用、正文区间展示和内部信息。",
+  "nodes": [
+    {
+      "id": "plan",
+      "label": "选定投稿类型",
+      "kind": "terminal",
+      "row": 0,
+      "detail": "Writing Plan 解析为会议或期刊。"
+    },
+    {
+      "id": "audit",
+      "label": "AI：核验正文引用",
+      "kind": "ai",
+      "row": 1,
+      "detail": "正文 TeX 和来源审计绑定；同一作品归并。"
+    },
+    {
+      "id": "draft",
+      "label": "AI：核对草稿门槛",
+      "kind": "check",
+      "row": 2,
+      "detail": "会议至少 30 篇；期刊至少 50 篇；正文及其图表不展示 95% CI。"
+    },
+    {
+      "id": "submit",
+      "label": "AI：投稿前复核",
+      "kind": "check",
+      "row": 3,
+      "detail": "重算引用；排除正文和补充材料中的内部标签、哈希、运行时间及评审信息。"
+    },
+    {
+      "id": "done",
+      "label": "正文检查通过",
+      "kind": "terminal",
+      "row": 4,
+      "detail": "继续投稿准备；真实性审查仍然必需。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "plan",
+      "to": "audit",
+      "label": "确认类型",
+      "kind": "normal"
+    },
+    {
+      "from": "audit",
+      "to": "draft",
+      "label": "重算篇数",
+      "kind": "normal"
+    },
+    {
+      "from": "draft",
+      "to": "submit",
+      "label": "通过",
+      "kind": "normal"
+    },
+    {
+      "from": "submit",
+      "to": "done",
+      "label": "通过",
+      "kind": "normal"
+    },
+    {
+      "from": "draft",
+      "to": "audit",
+      "label": "不足：补证据",
+      "kind": "rework"
+    },
+    {
+      "from": "submit",
+      "to": "audit",
+      "label": "引用或 venue 变化",
+      "kind": "rework"
+    }
+  ]
+}

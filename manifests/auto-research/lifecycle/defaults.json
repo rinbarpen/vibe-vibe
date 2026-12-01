@@ -23,7 +23,15 @@
     "engine": "latex",
     "uncertainty_reporting": {
       "default": "omit_95_ci",
-      "allow_when": ["venue_requirement", "study_protocol", "author_request", "reviewer_request"]
+      "main_text": "forbid_95_ci",
+      "supplement_allow_when": ["venue_requirement", "study_protocol", "author_request", "reviewer_request"]
+    },
+    "manuscript_provenance": {
+      "checkpoint": "identity_only",
+      "internal_review": "internal_only",
+      "hashes_and_revisions": "internal_only",
+      "internal_labels": "internal_only",
+      "precise_execution_timestamps": "internal_only"
     },
     "defensive_writing": {
       "default": "disabled",
@@ -4348,11 +4356,16 @@
       "title": "citations",
       "objective": "核对bib身份、原始来源与引用支撑关系",
       "acceptance": [
+        "论文仅说明使用的 checkpoint；排除时间线、内部评审、各类哈希和 revision、内部标签及精确运行时间；核对附录和补充材料",
+        "正文及其图、表、图注不展示 95% CI；检查实际排版产物",
+        "正文实际引用的不同文献：会议至少 30 篇、期刊至少 50 篇",
         "无虚构引用、缺失键或张冠李戴的结论",
         "产物包含来源/版本与实际执行记录；示例数据和未完成工作明确标注"
       ],
       "required_evidence": true,
       "inputs": [
+        ".auto-research/resolved-writing-plan.json",
+
         "refine-logs/contracts/SCREENING.json",
         "refine-logs/contracts/WRITING_PLAN.md"
       ],
@@ -4368,7 +4381,13 @@
       ],
       "approval": "auto",
       "review_path": ".auto-research/lifecycle/reviews/writing--draft--citations.json",
-      "contract_revision": 1,
+      "contract_revision": 2,
+      "main_text_95_ci": "forbid",
+      "omit_manuscript_internal_metadata": true,
+      "citation_minimum": {
+        "resolved_plan": ".auto-research/resolved-writing-plan.json",
+        "audit": "refine-logs/contracts/CITATION_AUDIT.json"
+      },
       "return_to": {
         "invalid_input": "analysis/interpretation",
         "failed_check": "writing/draft"
@@ -5083,11 +5102,17 @@
       "title": "materials",
       "objective": "编译正文补充材料并检查匿名与文件清单",
       "acceptance": [
+        "论文仅说明使用的 checkpoint；排除时间线、内部评审、各类哈希和 revision、内部标签及精确运行时间；核对附录和补充材料",
+        "正文及其图、表、图注不展示 95% CI；检查实际排版产物",
+        "正文实际引用的不同文献：会议至少 30 篇、期刊至少 50 篇",
         "文件哈希、页数、字体嵌入和匿名性检查齐全",
         "产物包含来源/版本与实际执行记录；示例数据和未完成工作明确标注"
       ],
       "required_evidence": true,
       "inputs": [
+        ".auto-research/resolved-writing-plan.json",
+        "refine-logs/contracts/CITATION_AUDIT.json",
+
         "refine-logs/contracts/VENUE_SNAPSHOT.json",
         "refine-logs/contracts/VISUAL_ASSET_MANIFEST.json"
       ],
@@ -5103,7 +5128,13 @@
       ],
       "approval": "auto",
       "review_path": ".auto-research/lifecycle/reviews/submission--prepare--materials.json",
-      "contract_revision": 1,
+      "contract_revision": 2,
+      "main_text_95_ci": "forbid",
+      "omit_manuscript_internal_metadata": true,
+      "citation_minimum": {
+        "resolved_plan": ".auto-research/resolved-writing-plan.json",
+        "audit": "refine-logs/contracts/CITATION_AUDIT.json"
+      },
       "return_to": {
         "invalid_input": "internal-review/revision",
         "failed_check": "submission/prepare"

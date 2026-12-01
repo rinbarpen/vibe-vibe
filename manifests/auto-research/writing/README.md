@@ -9,8 +9,8 @@ Writing Plan 用稳定节点 ID 把写作要求、审批状态、正文和审查
 ## Research writing policy
 
 `lifecycle/defaults.json.writing_policy` 是 research 场景的默认规则：正文使用 LaTeX，
-中文/英文都可写；95% CI 默认省略，只有 venue、研究方案、作者或审稿意见明确要求时
-才在计划中打开。草稿形成后接入 `mine/z-humanizer` 的 academic/journal/conference
+中文/英文都可写；正文及其图、表、图注不展示 95% CI。与统计计算分开：
+保留原统计方案和记录，需对外呈现时放附录或补充材料。草稿形成后接入 `mine/z-humanizer` 的 academic/journal/conference
 路由；anti-defensive-writing 的中文/英文目录是可选审计器，默认不自动改写。
 
 官方期刊/会议模板必须先由 venue requirement gate 选定，再记录到

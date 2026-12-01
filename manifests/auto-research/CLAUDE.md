@@ -2,6 +2,11 @@
 
 面向自动化学术研究的 manifest 包。整合 intuit-to-idea（直觉问答式课题形成）、aris（研究编排框架）、paper-review（证据驱动论文评审）、paperreview（外部自动论文评审）、autofigure（自动图表生成）、anti-defensive-writing（中英文写作原则）与 `mine/z-humanizer`（中英文 humanization）能力线。
 
+
+会议论文正文至少引用 **30 篇**不同文献，期刊至少 **50 篇**；草稿引用审查和投稿准备都会复核。见[引用数量门禁](references/venue-requirements.md#引用数量门禁)。
+
+论文及附录、补充材料只交代实际使用的 checkpoint（名称、公开版本或用于定位的 epoch/step，以及必要的选用标准）。不展示 checkpoint 时间线、内部评审信息、任何哈希或前缀、Git revision、内部运行/归档/回放标签和精确运行时间（含 UTC 时间戳）；内部证据原样保留。
+
 ## 论文图表自动交付
 
 Writing Plan 阶段自动排齐动机图、方法总览、数据图、可视化分析图、数据表、分析表和方法效果预览对比图。按 [论文图表交付流程](references/visual-assets.md) 执行：优先看用户指定参考，否则自动检索公开论文图；概念图按参考分镜生成并审图，证据图表只使用真实实验结果。执行 `python3 scripts/visual_assets.py init` 排资产，实际生成并入稿后运行 `python3 scripts/visual_assets.py check`，再提交 `writing/draft/figures` 完成检查点。
@@ -172,7 +177,7 @@ aris/figure-spec + aris/paper-illustration：图规格 (JSON) → 确定性 SVG 
 - 论文版本管理：每次修改后使用 `mine/paper-version-manager` 创建版本快照，v1/v2 为大改、vx.1/vx.2 为小改
 - Writing Plan 事实源：只修改 `.auto-research/writing-plan.yaml`；写作仅使用 resolved JSON，结构变化后必须重新校验、解析和渲染
 - Writing Plan 职责边界：planner 修改原始 YAML；resolver 生成无继承/无 profile/无 merge marker 的节点配置；writer 一次写一个节点；reviewer 只依据 resolved node plan 检查，不增加要求
-- Research 写作默认使用 LaTeX；95% CI 默认省略，只有官方 venue 要求、研究方案、作者请求或审稿意见要求时才启用并登记理由。
+- Research 写作默认使用 LaTeX；正文及其图、表、图注不展示 95% CI。保留计算和记录，需对外呈现时放附录或补充材料。
 - 期刊/会议官方模板是唯一排版基线；`.cls`、`.sty`、字体、参考文献样式以及模板 table/figure styles 均不可修改。缺少文件时记录缺项，不以自制 style 替代。
 - 研究场景先接入 `mine/z-humanizer` 的中英文 academic/journal/conference 路由；`anti-defensive-writing` 的中英文目录由 `skills/anti-defensive-writing` 子模块管理，默认作为可选审计器而非自动改写器。
 

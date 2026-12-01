@@ -542,9 +542,9 @@
 
 - 操作：核对bib身份、原始来源与引用支撑关系
 - 角色：writer
-- 输入：`refine-logs/contracts/SCREENING.json`, `refine-logs/contracts/WRITING_PLAN.md`
+- 输入：`.auto-research/resolved-writing-plan.json`, `refine-logs/contracts/SCREENING.json`, `refine-logs/contracts/WRITING_PLAN.md`
 - 输出：`refine-logs/contracts/CITATION_AUDIT.json`
-- 验收：无虚构引用、缺失键或张冠李戴的结论
+- 验收：论文仅说明使用的 checkpoint；排除时间线、内部评审、各类哈希和 revision、内部标签及精确运行时间；核对附录和补充材料；正文及其图、表、图注不展示 95% CI；检查实际排版产物；无虚构引用、缺失键或张冠李戴的结论；正文实际引用的不同文献：会议至少 30 篇、期刊至少 50 篇，见[引用数量门禁](venue-requirements.md#引用数量门禁)
 - 审批：auto
 - 审查记录：`.auto-research/lifecycle/reviews/writing--draft--citations.json`
 - 回退：{"invalid_input": "analysis/interpretation", "failed_check": "writing/draft"}
@@ -630,9 +630,9 @@
 
 - 操作：编译正文补充材料并检查匿名与文件清单
 - 角色：executor
-- 输入：`refine-logs/contracts/VENUE_SNAPSHOT.json`, `refine-logs/contracts/VISUAL_ASSET_MANIFEST.json`
+- 输入：`.auto-research/resolved-writing-plan.json`, `refine-logs/contracts/CITATION_AUDIT.json`, `refine-logs/contracts/VENUE_SNAPSHOT.json`, `refine-logs/contracts/VISUAL_ASSET_MANIFEST.json`
 - 输出：`refine-logs/contracts/SUBMISSION_MANIFEST.json`
-- 验收：文件哈希、页数、字体嵌入和匿名性检查齐全
+- 验收：论文仅说明使用的 checkpoint；排除时间线、内部评审、各类哈希和 revision、内部标签及精确运行时间；核对附录和补充材料；正文及其图、表、图注不展示 95% CI；检查实际排版产物；文件哈希、页数、字体嵌入和匿名性检查齐全；正文实际引用的不同文献：会议至少 30 篇、期刊至少 50 篇，见[引用数量门禁](venue-requirements.md#引用数量门禁)
 - 审批：auto
 - 审查记录：`.auto-research/lifecycle/reviews/submission--prepare--materials.json`
 - 回退：{"invalid_input": "internal-review/revision", "failed_check": "submission/prepare"}

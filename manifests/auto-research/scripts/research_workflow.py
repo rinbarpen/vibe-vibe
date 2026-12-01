@@ -98,6 +98,8 @@ def config(root):
         if policy.get('engine') != 'latex': raise Invalid('research writing engine must be latex')
         ci = policy.get('uncertainty_reporting', {})
         if ci.get('default') != 'omit_95_ci': raise Invalid('research default must omit 95 CI')
+        if ci.get('main_text', 'forbid_95_ci') != 'forbid_95_ci':
+            raise Invalid('research main text must omit 95 CI')
         if policy.get('defensive_writing', {}).get('default') != 'disabled':
             raise Invalid('research defensive writing must be disabled by default')
         template = policy.get('latex_template', {})

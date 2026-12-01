@@ -55,6 +55,7 @@ def test_defaults_three_levels_and_requested_models(project):
     assert cfg['writing_policy']['engine']=='latex'
     assert cfg['writing_policy']['languages']==['zh','en']
     assert cfg['writing_policy']['uncertainty_reporting']['default']=='omit_95_ci'
+    assert cfg['writing_policy']['uncertainty_reporting']['main_text']=='forbid_95_ci'
     assert cfg['writing_policy']['defensive_writing']['default']=='disabled'
     assert cfg['writing_policy']['latex_template']['style_files']=='immutable'
     assert set(cfg['phase_details']) == {s['id'] for s in cfg['stages'] if s['level']==1}

@@ -1,5 +1,10 @@
 # Agent Instructions for Auto-Research
 
+
+会议论文正文至少引用 **30 篇**不同文献，期刊至少 **50 篇**；草稿引用审查和投稿准备都会复核。见[引用数量门禁](references/venue-requirements.md#引用数量门禁)。
+
+论文及附录、补充材料只交代实际使用的 checkpoint（名称、公开版本或用于定位的 epoch/step，以及必要的选用标准）。不展示 checkpoint 时间线、内部评审信息、任何哈希或前缀、Git revision、内部运行/归档/回放标签和精确运行时间（含 UTC 时间戳）；内部证据原样保留。
+
 ## 论文图表自动交付
 
 Writing Plan 阶段自动排齐动机图、方法总览、数据图、可视化分析图、数据表、分析表和方法效果预览对比图。按 [论文图表交付流程](references/visual-assets.md) 执行：优先看用户指定参考，否则自动检索公开论文图；概念图按参考分镜生成并审图，证据图表只使用真实实验结果。执行 `python3 scripts/visual_assets.py init` 排资产，实际生成并入稿后运行 `python3 scripts/visual_assets.py check`，再提交 `writing/draft/figures` 完成检查点。
@@ -57,7 +62,7 @@ Writing Plan 阶段自动排齐动机图、方法总览、数据图、可视化�
 5. writer 一次只接收并写作一个 resolved 节点，不读取原始 YAML
 6. 论文正文使用官方 venue LaTeX 模板；模板 `.cls`、`.sty`、字体、参考文献样式以及 table/figure styles 全部锁定，不直接修改
 7. 在 `.auto-research/writing/latex/template-manifest.json` 登记官方模板路径、版本、来源和 sha256；根据官方投稿要求生成实际文件清单，不能用自制 style 替换缺失模板
-8. 研究场景默认省略 95% CI；仅在 venue、研究方案、作者请求或审稿意见要求时启用，并在 Writing Plan 记录统计理由
+8. 正文及其图、表、图注不展示 95% CI；继续按研究方案计算及留档，需对外呈现时放附录或补充材料
 9. 草稿形成后，先按段落语言运行 `mine/z-humanizer` 的 academic/journal/conference 路由，保留事实、数字、引用 key、LaTeX 命令和术语
 10. 需要写作原则审计时，按语言调用 `skills/anti-defensive-writing/SKILL.md` 或 `skills/anti-defensive-writing-en/SKILL.md`；默认不开启自动防御性写作改写
 11. 运行 `writing_plan.py review`，只局部重写 `warning`、`fail` 或 `blocked_missing_evidence` 节点；结构变化后回到步骤 3

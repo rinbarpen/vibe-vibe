@@ -131,3 +131,35 @@ presentation:
 ```
 
 期刊和会议的页数、模板、匿名、图尺寸、文件格式、补充材料、数据/代码声明和截止时间均不能从旧快照静默推断；变化必须形成新的计划哈希和 Git 记录。
+
+## 引用数量门禁
+
+这是 auto-research 的交付要求，不是对所有 venue 官方规则的描述：**会议正文至少 30 篇，期刊正文至少 50 篇**。会议审稿服务（如 ARR）按会议门槛。若官方上限与项目门槛冲突，应明确冲突并确认目标 venue，避免靠重复引用或不相关的条目补数。
+
+1. 写作规划时选定会议或期刊 profile。未锁定具体 venue 时可以先用 `generic-conference` / `generic-journal`，并生成 `.auto-research/resolved-writing-plan.json`。
+2. 在现有 `refine-logs/contracts/CITATION_AUDIT.json` 审计结果中，额外记录 `venue_kind`、`venue_profile`、`main_text_files: [{path, sha256}]` 和 `references: [{work_id, bib_keys}]`。只列实际参与编译的正文 TeX 源，排除补充材料和附录文件；同一文件混写时用独立的正文/附录文件，或用标准 `\appendix` 分隔。路径相对项目根。每项 `work_id` 用同一个 DOI 或核验过的稳定作品标识；同一文献的别名和前后版本由审计归并到同一个标识。原有真实来源及论据审查仍须执行。
+3. `writing/draft/citations` 和 `submission/prepare/materials` 按当前正文与审计重算。支持常用 TeX、natbib、biblatex 引用命令；项目自定义引文宏应在审计前展开成可识别的引用命令。重复引用、仅收录于 BibTeX、附录或补充材料专用引用、`\nocite` 都不计。源文件或 venue 变更后重编译并更新审计；不足时按论证需要补充真实相关文献，再检查。
+4. 安装目录可通过 `python3 scripts/stage_contract.py --stage writing/draft/citations` 检查草稿；将 stage 换为 `submission/prepare/materials` 检查投稿准备。已有项目的生命周期配置不自动重写；在新一轮采用上述两阶段的新契约。
+
+[检查流程 SVG](citation-workflow.svg) · [可编辑源](citation-workflow.json)。从模板目录或安装后的项目根目录生成并检查：
+
+```bash
+python3 scripts/render_idea_workflow.py --source references/citation-workflow.json --output references/citation-workflow.svg
+python3 scripts/render_idea_workflow.py --source references/citation-workflow.json --output references/citation-workflow.svg --check
+```
+
+## 正文 95% CI 门禁
+
+正文、摘要、正文图表及图注不展示 95% CI；统计代码、区间结果和内部记录保留。
+引用审查与投稿准备会复用正文 TeX 文件清单，检查常见的中英文 95% CI 标注。
+把正文原生 LaTeX 表等包含文件列入 `main_text_files`。另需核对实际编译稿和绘图规格：
+图内文字、无标注区间、误差棒、置信带及自定义宏不以文本扫描代替人工/agent 核验。
+正文存在 venue 强制要求时先记录冲突并交作者决定；按需在附录或补充材料展示不受此门禁影响。
+
+## 论文与内部记录的边界
+
+论文及附录、补充材料只交代实际使用的 checkpoint（名称、公开版本或用于定位的 epoch/step，以及必要的选用标准）。不展示 checkpoint 时间线、内部评审信息、任何哈希或前缀、Git revision、内部运行/归档/回放标签和精确运行时间（含 UTC 时间戳）；内部证据原样保留。
+在引用审计的 `supplement_text_files: [{path, sha256}]` 列出将随稿交付的独立附录、
+补充材料 LaTeX 源和其包含文件；没有独立附录时可留空。检查会扫描这些文件及
+与正文同一文件的附录。程序识别常见内部标签、完整摘要和带上下文的短前缀、提交 ID、精确时间戳；审查者还须核对
+实际编译稿、图像内嵌文字和隐含流程描述，避免扫描不到的内容流入稿件。

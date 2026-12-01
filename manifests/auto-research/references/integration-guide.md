@@ -47,8 +47,8 @@
 
 写作节点先解析 venue 官方投稿要求，再锁定官方 LaTeX 模板。正文不直接修改模板的
 `.cls`、`.sty`、字体、参考文献、table 或 figure styles；所有必需文件、编译命令、
-版本和哈希写入 template manifest。95% CI 默认省略，仅在 Writing Plan 明确要求
-时启用。
+版本和哈希写入 template manifest。正文及其图表不展示 95% CI；按研究方案保留统计计算，
+若确需展示，记录在 Writing Plan 并放入附录或补充材料。
 
 草稿形成后，`mine/z-humanizer` 按中英文和 academic/journal/conference 域处理；
 需要时才运行 `skills/anti-defensive-writing` 的中文或 English skill 做审计。两者
