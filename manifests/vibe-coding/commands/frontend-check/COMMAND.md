@@ -29,8 +29,8 @@ All paths mentioned below are relative to the project root. Read
 
 ## Execution
 
-1. Identify the changed pages, primary user tasks, affected states and project
-   acceptance criteria. Reuse known context; do not start a new interview for a
+1. Identify the changed pages, affected user groups, their primary tasks and
+   states, and per-group success and non-regression criteria. Reuse known context; do not start a new interview for a
    clear request. Capture a baseline before editing when available.
 2. Inspect actual project scripts, test configuration, startup command and URL.
    Reuse a running instance or start an isolated local instance only when needed;
@@ -41,7 +41,7 @@ All paths mentioned below are relative to the project root. Read
 4. Record commands/actions, inputs, environment, expected and observed outcomes,
    evidence paths and literal exit statuses where commands exist. Investigate and
    fix implementation/test defects within the agreed scope, then rerun affected checks.
-5. Report `PASS`, `FAIL`, `BLOCKED`, `NOT RUN`, or `N/A` per mode and task. Explain
+5. Report `PASS`, `FAIL`, `BLOCKED`, `NOT RUN`, or `N/A` per user group, task and mode. Explain
    prerequisites or applicability. Missing tools, server or fixtures are not a pass;
    do not silently install dependencies or replace a browser run with source inspection.
    `all` completes only when every applicable required mode passes; a scoped run is
@@ -65,12 +65,15 @@ All paths mentioned below are relative to the project root. Read
 - Compare the baseline and changed task path: steps, backtracking, repeated inputs,
   discoverability and relevant viewport screenshots. Use project-specific targets,
   not a universal click count, card limit, or density score.
+- Compare the same group, task and fixture between revisions; record keep, rework
+  or rollback. Rerun affected shared paths before accepting the next revision.
 - Record AI walkthrough observations separately from actual user feedback. Do not
   call an AI walkthrough user research, or claim measured user time without evidence.
 
 ### Interaction (`interaction`)
 
-- Walk affected critical tasks end to end: locate entry -> act -> verify result.
+- Walk affected critical tasks for each group with the appropriate access, data,
+  viewport and input method: locate entry -> act -> verify result.
   Clicking successfully is not the acceptance condition.
 - Assert visible outcome plus underlying state where relevant: mutations, navigation,
   settings persistence after refresh/reopen, cancellation and state preservation.

@@ -72,7 +72,7 @@ python3 scripts/render_idea_workflow.py --source references/validation-workflow.
 10. 投稿前完整评审默认并行启动 `paper-review`、`academic-paper-reviewer` 与 gptweb review 三路独立 reviewer；每路直接读取原始论文及附录。已知目标 venue 时，提供官方 reviewer-guidelines，保存 venue 要求快照并按其 rubric 特异化评审；无官方评分量表时不虚构 venue 分数。见 [`references/multi-review.md`](references/multi-review.md)
 11. 按 `CLAUDE.md` 的图表路由选择 `nature-figure`、`aris/figure-spec`、`aris/paper-figure` 或 `aris/paper-illustration`；Nature 级数据图、多面板结果图和 venue-aware QA 优先读取 `nature-figure`
 12. 论文正文使用官方 venue LaTeX 模板；锁定 `.cls`/`.sty`/字体/参考文献/table/figure styles，不修改模板样式文件
-13. 默认省略 95% CI；只有 venue、研究方案、作者或审稿意见明确要求时才启用，并在 Writing Plan 记录理由
+13. 正文和正文图表不展示 95% CI；保留计算和记录，需对外呈现时放附录或补充材料
 14. 先运行 `mine/z-humanizer` 的中英文 research 写作路由；需要时再运行 `anti-defensive-writing` 的中英文审计目录
 
 完整写作顺序：
@@ -138,3 +138,5 @@ python3 scripts/render_idea_workflow.py --source references/budget-workflow.json
 python3 scripts/render_idea_workflow.py --source references/visual-assets-workflow.json --output references/visual-assets-workflow.svg
 python3 scripts/render_idea_workflow.py --source references/visual-assets-workflow.json --output references/visual-assets-workflow.svg --check
 ```
+
+会议 30 篇、期刊 50 篇的正文引用下限见[引用数量门禁](references/venue-requirements.md#引用数量门禁)和[流程图](references/citation-workflow.svg)。

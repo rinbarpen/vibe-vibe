@@ -98,9 +98,9 @@ python3 scripts/research_workflow.py workspace close research-cycle-001-writing-
 
 ### Research writing gate
 
-研究场景 `writing_policy` 的默认值是 LaTeX、中文/英文双语、95% CI 省略和防御性
-写作关闭。仅在 venue、研究方案、作者请求或审稿意见明确要求时打开 95% CI，并把
-level、estimator、seed/replicate 聚合和理由写进 Writing Plan。草稿形成后运行
+研究场景 `writing_policy` 使用 LaTeX、中文/英文双语并默认关闭防御性写作。
+95% CI 仅可在确有需要的附录或补充材料展示；正文（含图、表、图注）不展示。
+保留统计计算，若补充材料展示区间，把 level、estimator、seed/replicate 聚合和理由写进 Writing Plan。草稿形成后运行
 `mine/z-humanizer`；需要原则审计时调用 anti-defensive-writing 子模块的中文或
 English skill。官方 venue template 的 `.cls`、`.sty`、字体、参考文献、table 和
 figure style 文件必须通过 sha256 manifest 锁定，任何 style 修改都使

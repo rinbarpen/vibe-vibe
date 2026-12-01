@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1702" height="3108" viewBox="0 0 1702 3108" role="img" aria-labelledby="workflow-title workflow-description">
-  <title id="workflow-title">UI 易用性与真实操作验收工作流</title>
-  <desc id="workflow-description">面向任务的信息优先级与设置简化；AI 在约定内设计、实现、验证与返工。只有新增业务决策才等待人；缺测试前置不视为通过。 设计规范示意，不代表实时运行状态。左侧 AI 执行，中间 AI 判定与校验，右侧人工决策；橙色虚线表示返工。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1728" height="3108" viewBox="0 0 1728 3108" role="img" aria-labelledby="workflow-title workflow-description">
+  <title id="workflow-title">分用户群体的 UI 设计与迭代验收</title>
+  <desc id="workflow-description">按任务与情境分群，先记录证据和基线，再验证候选版本；AI 在约定内迭代，跨群体取舍超出约定时由人决定。 设计规范示意，不代表实时运行状态。左侧 AI 执行，中间 AI 判定与校验，右侧人工决策；橙色虚线表示返工。</desc>
   <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker><marker id="rework-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#c2410c"/></marker></defs>
   <g font-family="system-ui, -apple-system, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" fill="#0f172a">
-    <rect width="1702" height="3108" fill="#ffffff"/>
-    <text x="28" y="38" font-size="26" font-weight="700">UI 易用性与真实操作验收工作流</text>
-    <text x="28" y="70" font-size="14" fill="#475569">面向任务的信息优先级与设置简化；AI 在约定内设计、实现、验证与返工。只有新增业务决策才等待人；缺测试前置不视为通过。</text>
+    <rect width="1728" height="3108" fill="#ffffff"/>
+    <text x="28" y="38" font-size="26" font-weight="700">分用户群体的 UI 设计与迭代验收</text>
+    <text x="28" y="70" font-size="14" fill="#475569">按任务与情境分群，先记录证据和基线，再验证候选版本；AI 在约定内迭代，跨群体取舍超出约定时由人决定。</text>
     <text x="28" y="94" font-size="13" fill="#64748b">设计规范 · 静态流程示意，不代表执行状态 · 实线：正常流转；橙色虚线：返工</text>
     <rect x="20" y="128" width="400" height="2914" rx="14" fill="#f8faff" stroke="#e2e8f0"/>
     <text x="220" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 自主执行</text>
@@ -32,8 +32,9 @@
     <path data-from="dependency" data-to="interaction" d="M 400,1929.0 H 1322 V 1649 H 630.0 V 1672" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
     <path data-from="interaction" data-to="implement" d="M 810,1729.0 H 1348 V 1449 H 220.0 V 1472" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
     <path data-from="restore" data-to="rollback" d="M 810,2729.0 H 1374 V 2449 H 220.0 V 2472" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
-    <path data-from="usability" data-to="design" d="M 810,2129.0 H 1400 V 1249 H 220.0 V 1272" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
-    <path data-from="wait" data-to="decision" d="M 810,1129.0 H 1426 V 755 H 1040.0 V 778" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="usability" data-to="decision" d="M 810,2129.0 H 1400 V 755 H 1040.0 V 778" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="usability" data-to="design" d="M 810,2129.0 H 1426 V 1249 H 220.0 V 1272" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="wait" data-to="decision" d="M 810,1129.0 H 1452 V 755 H 1040.0 V 778" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
     <g id="node-start" data-kind="terminal" data-row="0">
       <title>UI 变更请求 — 输入：已确认目标、当前页面与项目约定；图表示规则，不是执行状态。</title>
       <rect x="450" y="178" width="360" height="114" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
@@ -43,12 +44,12 @@
       <text x="466" y="272" font-size="14" fill="#334155">示规则，不是执行状态。</text>
     </g>
     <g id="node-baseline" data-kind="ai" data-row="1">
-      <title>记录基线与验收范围 — 主要任务、信息位置、操作路径、截图；新页面说明无历史基线。</title>
+      <title>识别群体与任务基线 — 区分证据与假设；逐群体记录任务结果、基线及不可退化项。</title>
       <rect x="40" y="378" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
       <text x="56" y="402" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
-      <text x="56" y="428" font-size="18" font-weight="700">记录基线与验收范围</text>
-      <text x="56" y="452" font-size="14" fill="#334155">主要任务、信息位置、操作路径、截图；新页面</text>
-      <text x="56" y="472" font-size="14" fill="#334155">说明无历史基线。</text>
+      <text x="56" y="428" font-size="18" font-weight="700">识别群体与任务基线</text>
+      <text x="56" y="452" font-size="14" fill="#334155">区分证据与假设；逐群体记录任务结果、基线及</text>
+      <text x="56" y="472" font-size="14" fill="#334155">不可退化项。</text>
     </g>
     <g id="node-scope" data-kind="check" data-row="2">
       <title>核对目标与影响边界 — 约定内直接执行；新目标、取舍冲突或预设高影响门交给人决定。</title>
@@ -79,12 +80,12 @@
       <text x="466" y="1166" font-size="14" fill="#334155">核对版本与真实状态。</text>
     </g>
     <g id="node-design" data-kind="ai" data-row="5">
-      <title>梳理信息与设置层级 — 关键信息优先；按需展开细节。避免冗余副标签和说明，让分组与布局表达意图。</title>
+      <title>按群体比较并调整设计 — 比较默认路径、信息密度、反馈和恢复；必要时先做低成本原型。</title>
       <rect x="40" y="1272" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
       <text x="56" y="1296" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
-      <text x="56" y="1322" font-size="18" font-weight="700">梳理信息与设置层级</text>
-      <text x="56" y="1346" font-size="14" fill="#334155">关键信息优先；按需展开细节。避免冗余副标签</text>
-      <text x="56" y="1366" font-size="14" fill="#334155">和说明，让分组与布局表达意图。</text>
+      <text x="56" y="1322" font-size="18" font-weight="700">按群体比较并调整设计</text>
+      <text x="56" y="1346" font-size="14" fill="#334155">比较默认路径、信息密度、反馈和恢复；必要时</text>
+      <text x="56" y="1366" font-size="14" fill="#334155">先做低成本原型。</text>
     </g>
     <g id="node-implement" data-kind="ai" data-row="6">
       <title>实现并补针对性测试 — 复用现有组件、项目脚本和测试；保留原版本，准备适用回退入口。</title>
@@ -95,12 +96,12 @@
       <text x="56" y="1566" font-size="14" fill="#334155">准备适用回退入口。</text>
     </g>
     <g id="node-interaction" data-kind="check" data-row="7">
-      <title>验证真实操作与结果 — 入口→操作→结果；适用的持久化、异常、取消、重试、小屏和键盘。</title>
+      <title>逐群体验证操作与结果 — 按角色、数据、设备与输入方式走任务；验证适用的持久化和异常。</title>
       <rect x="450" y="1672" width="360" height="114" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
       <text x="466" y="1696" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
-      <text x="466" y="1722" font-size="18" font-weight="700">验证真实操作与结果</text>
-      <text x="466" y="1746" font-size="14" fill="#334155">入口→操作→结果；适用的持久化、异常、取消、</text>
-      <text x="466" y="1766" font-size="14" fill="#334155">重试、小屏和键盘。</text>
+      <text x="466" y="1722" font-size="18" font-weight="700">逐群体验证操作与结果</text>
+      <text x="466" y="1746" font-size="14" fill="#334155">按角色、数据、设备与输入方式走任务；验证适</text>
+      <text x="466" y="1766" font-size="14" fill="#334155">用的持久化和异常。</text>
     </g>
     <g id="node-dependency" data-kind="ai" data-row="8">
       <title>调查并等待测试前置 — 记录缺失服务、工具或 fixture；技术问题先调查，不伪造通过。</title>
@@ -111,20 +112,20 @@
       <text x="56" y="1966" font-size="14" fill="#334155">查，不伪造通过。</text>
     </g>
     <g id="node-usability" data-kind="check" data-row="9">
-      <title>走查易用性与适用质量项 — 对比信息层级、任务成本与冗余说明；保留必要标签、错误和风险提示，执行所选质量项。</title>
+      <title>复测易用性与共用路径 — 对照基线及上一版本；任一关键路径退化即返工，或回退上一可用版。</title>
       <rect x="450" y="2072" width="360" height="114" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
       <text x="466" y="2096" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
-      <text x="466" y="2122" font-size="18" font-weight="700">走查易用性与适用质量项</text>
-      <text x="466" y="2146" font-size="14" fill="#334155">对比信息层级、任务成本与冗余说明；保留必要</text>
-      <text x="466" y="2166" font-size="14" fill="#334155">标签、错误和风险提示，执行所选质量项。</text>
+      <text x="466" y="2122" font-size="18" font-weight="700">复测易用性与共用路径</text>
+      <text x="466" y="2146" font-size="14" fill="#334155">对照基线及上一版本；任一关键路径退化即返工</text>
+      <text x="466" y="2166" font-size="14" fill="#334155">，或回退上一可用版。</text>
     </g>
     <g id="node-evidence" data-kind="ai" data-row="10">
-      <title>汇总实际证据与限制 — 精确命令/操作、输入、输出、状态、截图或 trace；局部通过不称全量通过。</title>
+      <title>记录迭代决定与证据 — 记录群体、版本、观察与保留／再改／回退；区分真实反馈与 AI 走查。</title>
       <rect x="40" y="2272" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
       <text x="56" y="2296" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
-      <text x="56" y="2322" font-size="18" font-weight="700">汇总实际证据与限制</text>
-      <text x="56" y="2346" font-size="14" fill="#334155">精确命令/操作、输入、输出、状态、截图或 tra</text>
-      <text x="56" y="2366" font-size="14" fill="#334155">ce；局部通过不称全量通过。</text>
+      <text x="56" y="2322" font-size="18" font-weight="700">记录迭代决定与证据</text>
+      <text x="56" y="2346" font-size="14" fill="#334155">记录群体、版本、观察与保留／再改／回退；区</text>
+      <text x="56" y="2366" font-size="14" fill="#334155">分真实反馈与 AI 走查。</text>
     </g>
     <g id="node-rollback" data-kind="ai" data-row="11">
       <title>执行本次改动回退 — 仅恢复本次拥有的变更；有状态操作走项目回退入口，保留他人修改。</title>
@@ -163,14 +164,15 @@
     <text x="835.0" y="726.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">需要新的业务决定</text>
     <text x="425.0" y="726.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">约定内继续</text>
     <text x="425.0" y="326.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">接收已确认请求</text>
-    <text x="425.0" y="2220.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">所选验收满足要求</text>
+    <text x="425.0" y="2220.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">逐群体验收达标</text>
     <text x="1280" y="618.5" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">同意/调整：核对后恢复</text>
     <text x="1306" y="1342.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">需要新的资源/约束决定</text>
     <text x="1332" y="1789.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">前置条件就绪：恢复验证</text>
     <text x="1358" y="1589.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">行为失败：修复后重测</text>
     <text x="1384" y="2589.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">恢复失败：调查与修复</text>
-    <text x="1410" y="1689.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">层级/易用性问题：返工</text>
-    <text x="1436" y="942.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">收到真实有效回答</text>
+    <text x="1410" y="1442.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">群体取舍超出约定</text>
+    <text x="1436" y="1689.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">退化：调整后复测</text>
+    <text x="1462" y="942.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">收到真实有效回答</text>
     <text x="28" y="3082" font-size="12" fill="#64748b">schema_version: 1 · 人工节点必须定义介入条件与恢复位置 · 修改 JSON 后重新生成并执行 --check</text>
   </g>
 </svg>

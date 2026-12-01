@@ -42,6 +42,7 @@ UI/UX 文案约束：**Avoid unnecessary secondary labels and descriptions. Let 
 
 首页只保留使用入口；完整参数与流程说明按需查阅。以下图都是规则，不代表任务已经完成。
 
+- [按用户群体进行 UI 设计与迭代](references/ui-usability.md)：从任务分群和基线出发，用逐群体验收找出退化并调整设计。
 - [UI 操作验收流程图](references/ui-usability-workflow.svg) · [图源](references/ui-usability-workflow.json)
 - [文档写作与验收流程图](references/docs-readability-workflow.svg) · [图源](references/docs-readability-workflow.json)
 - [本地多分支与可选 PR / Issue 流程图](references/git-collaboration-workflow.svg) · [图源](references/git-collaboration-workflow.json)

@@ -92,6 +92,18 @@ def test_redundant_copy_audit_keeps_necessary_information():
     assert "essential help" in command
 
 
+def test_audience_iteration_is_connected_to_entry_and_acceptance():
+    contract = (MANIFEST / ASSETS[0]).read_text()
+    for concept in ("首次或低频", "高频处理", "受限权限", "跨群体叠加",
+                    "不可退化项", "逐群体/任务/模式", "保留 / 再改 / 回退",
+                    "假设演练，不是用户实测"):
+        assert concept in contract
+    command = (MANIFEST / "commands/frontend-check/COMMAND.md").read_text()
+    assert "per user group, task and mode" in command
+    assert "same group, task and fixture between revisions" in command
+    assert "按用户群体进行 UI 设计与迭代" in (MANIFEST / "README.md").read_text()
+
+
 def test_workflow_contract_has_rework_wait_decision_and_rollback():
     workflow = json.loads((MANIFEST / ASSETS[1]).read_text())
     nodes = {node["id"]: node for node in workflow["nodes"]}
@@ -100,6 +112,7 @@ def test_workflow_contract_has_rework_wait_decision_and_rollback():
     assert nodes["interaction"]["kind"] == nodes["usability"]["kind"] == "check"
     edges = {(edge["from"], edge["to"]) for edge in workflow["edges"]}
     assert {("interaction", "implement"), ("usability", "design"),
+            ("usability", "decision"), ("usability", "evidence"),
             ("decision", "wait"), ("wait", "decision"),
             ("decision", "baseline"), ("decision", "rollback"),
             ("rollback", "restore"), ("restore", "rollback"),

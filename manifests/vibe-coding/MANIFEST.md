@@ -106,7 +106,9 @@ accessible names, validation errors, risk warnings, units and essential help.
 For changes to UI hierarchy, settings or user workflows, apply the
 [UI usability contract](references/ui-usability.md): keep essential information and
 next actions visible, disclose advanced detail on demand, and verify real task
-outcomes rather than just successful clicks. Use `/frontend-check usability` and
+outcomes rather than just successful clicks. Segment by task and context, make
+assumptions explicit, and iterate against each affected group’s success and
+non-regression criteria before accepting the change. Use `/frontend-check usability` and
 `/frontend-check interaction` proportionally; `/frontend-check all` covers all six
 frontend modes. Investigate technical uncertainty and rework within agreed scope;
 ask people only for new goals/constraints or predefined high-impact decisions.

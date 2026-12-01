@@ -8,14 +8,27 @@
 
 | Rule | 中文 | English |
 |---|---|---|
-| Uncertainty | 默认不添加 95% CI。只有官方投稿要求、研究方案、作者明确要求或审稿意见要求时才加入，并在 Writing Plan 记录理由。 | Do not add 95% CIs by default. Add them only when required by the venue, study protocol, author request, or reviewer request, and record the reason in the Writing Plan. |
+| Uncertainty | 正文（含摘要、图、表和图注）不展示 95% CI。确需展示时仅放附录或补充材料，并在 Writing Plan 记录理由。 | Keep 95% CIs out of the main manuscript, including the abstract, figures, tables and captions. If needed, report them in the appendix or supplement and record why in the Writing Plan. |
 | Defensive writing | 默认关闭防御性写作。不要为了“显得严谨”主动堆叠自我削弱、无关限制或失败维度；主张必须与证据边界一致。 | Defensive writing is disabled by default. Do not add self-undermining caveats, irrelevant limitations, or losing dimensions merely to sound cautious; keep every claim within its evidence boundary. |
 | Humanization | 草稿形成后接入 `z-humanizer`，中文/英文按段落路由到 academic、journal 或 conference 域。 | Run `z-humanizer` after a draft exists, routing Chinese/English paragraphs to the academic, journal, or conference domain. |
 | Source of truth | 期刊/会议官方投稿要求和官方模板优先于通用 profile。 | Official venue requirements and the official template take precedence over generic profiles. |
 
-“默认不添加 95% CI”不等于修改已经存在的统计方案。若研究设计、数据类型或目标
-venue明确要求不确定性报告，先更新 `writing-plan.yaml` 的统计/呈现节点，再写入
-正文与表图。
+此规则只约束展示位置，不改统计方案、原始结果、区间估计或结论边界。若官方要求必须在正文展示，先记录冲突并请作者决策，不自动加入正文。
+
+### 论文与内部记录的边界
+
+论文及附录、补充材料只交代实际使用的 checkpoint（名称、公开版本或用于定位的 epoch/step，以及必要的选用标准）。不展示 checkpoint 时间线、内部评审信息、任何哈希或前缀、Git revision、内部运行/归档/回放标签和精确运行时间（含 UTC 时间戳）；内部证据原样保留。
+例如，论文可写“采用验证集准确率最高的 checkpoint（第 40 个 epoch）”，
+无需列出保存、重试、切换或审批的经过。把审稿意见和内部讨论转化为论文事实、
+证据和清楚的表述，不提内部 reviewer、评分、意见、审查报告或过程决策。
+文件完整性校验仍在内部 manifest 执行；论文及公开补充材料只说明读者所需的
+模型版本、使用条件和复现步骤。检查流程见[论文交付边界](venue-requirements.md#论文与内部记录的边界)。
+
+可保留公开模型或软件名称、公开发行版本、精度、评估参数、样本选择规则和读者可执行的复现步骤；
+把随机种子、样本数等属于实验设计的参数与内部追踪标识区分开。若选样按预先确定的
+确定性排序执行，论文应说明分层、保留比例和排序规则可在公开复现代码中找到；
+无需在文中展示内部排序标签、哈希实现名称、原始字符串或摘要。类别标签、图表编号、
+不可见的 LaTeX 交叉引用键和科学上相关的普通日期不属于内部元数据。
 
 ## 2. Skill 接入 / Skill integration
 
@@ -102,7 +115,7 @@ language: [zh, en]
 writing_policy:
   engine: latex
   defensive_writing: false
-  confidence_interval: omitted_by_default
+  confidence_interval: supplement_only
   template:
     source_url: https://VENUE_OFFICIAL_TEMPLATE
     checked_at: YYYY-MM-DD
@@ -116,5 +129,4 @@ writing_policy:
     humanizer: mine/z-humanizer/SKILL.md
 ```
 
-当作者或 venue 明确要求不确定性区间时，把 `confidence_interval` 改为具体方案，
-并在对应结果节点写出 estimator、level、seed/replicate 聚合方式和引用来源。
+附录或补充材料确需展示区间时，在对应节点记录 estimator、level、seed/replicate 聚合方式和引用来源。正文图表不可用未标注的误差棒或阴影带变相展示 95% CI；如选用其他误差信息，明确其统计含义。

@@ -73,6 +73,10 @@ class Fixture(unittest.TestCase):
                                   "--initial-branch=main", root]))
         self.git(root, "config", "user.name", "Fixture")
         self.git(root, "config", "user.email", "fixture@example.invalid")
+        # Recent Git may leave an asynchronous maintenance.lock after commit.
+        # Keep fixture writes quiescent; do not weaken the read-only snapshots.
+        self.git(root, "config", "maintenance.auto", "false")
+        self.git(root, "config", "gc.auto", "0")
         if commit:
             (root / "base.txt").write_text("baseline\n")
             self.git(root, "add", "--", "base.txt")
@@ -96,6 +100,11 @@ class Fixture(unittest.TestCase):
 
 
 class InspectionTests(Fixture):
+    def test_fixture_disables_background_maintenance(self):
+        root = self.repository()
+        self.assertEqual(self.git(root, "config", "--get", "maintenance.auto").strip(), "false")
+        self.assertEqual(self.git(root, "config", "--get", "gc.auto").strip(), "0")
+
     def test_local_default_needs_no_remote_issue_or_host_cli(self):
         root = self.repository()
         result = flow.inspect_repo(root, branch="feat/local-task")
