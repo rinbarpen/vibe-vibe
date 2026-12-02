@@ -9,3 +9,4 @@
 - [ ] vibe-coding 的项目需求理解和用户行为分析
 - [ ] vibe-coding 的高性能模块实现特化
 - [ ] 文档编写及修改的特化（vibe-coding docs、auto-research writing、writing manifest、office writing）
+- [ ] vibe-coding 的复杂系统设计（多节点系统、分布式系统、整体项目设计）
