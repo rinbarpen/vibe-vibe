@@ -22,6 +22,8 @@ The root CI workflow `.github/workflows/project-setup.yml` checks portable proje
 
 For every push that publishes repository changes, increment the root `VERSION` using SemVer and add a dated, substantive matching section to root `CHANGELOG.md` in the same change. If the push modifies `tools/vibe_tool`, also increment its package version in `tools/vibe_tool/pyproject.toml` to reflect the CLI change; the root and CLI versions have separate scopes and may diverge. Verify the exact changes and run `python3 manifests/vibe-coding/scripts/version_guard.py --root . check --base-ref origin/main` and `python3 manifests/vibe-coding/scripts/version_guard.py --root . check --tag "v$(cat VERSION)"` before pushing. A push does not itself create a Git tag, release, or deployment. Preserve earlier changelog entries; never rewrite version history.
 
+Version selection: `MAJOR.MINOR.PATCH` — a major update increments MAJOR and resets MINOR and PATCH (for example, `1.4.2` → `2.0.0`); a small feature update increments MINOR and resets PATCH (`1.4.2` → `1.5.0`); a bug fix or documentation-only maintenance change increments PATCH (`1.4.2` → `1.4.3`). For a staged patch candidate, append `-rc.N` to the target patch version and increment N for each subsequent candidate (`1.4.3-rc.1`, `1.4.3-rc.2`); the final stable version drops the suffix (`1.4.3`). RC is a prerelease identifier, not a stable patch release. Select the target version based on the complete changes in the push, and record each published candidate or stable update in its own dated changelog section.
+
 ## vibe CLI (primary tool)
 
 Install: `uv tool install -e tools/vibe_tool` or `./tools/vibe_tool/install.sh`
