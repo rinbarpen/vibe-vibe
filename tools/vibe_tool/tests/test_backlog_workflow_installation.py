@@ -21,7 +21,7 @@ def test_portable_workflow_resources_are_byte_identical(tmp_path):
     assert not (stage / ".cursor").exists()
     for asset in VIBE_WORKFLOW_ASSETS:
         assert (stage / asset).read_bytes() == (manifest.path / asset).read_bytes(), asset
-    for name in ("ui-usability", "complex-systems", "docs-lifecycle", "git-collaboration", "delivery-modes", "design-mode", "demo-mode"):
+    for name in ("ui-usability", "complex-systems", "docs-lifecycle", "git-collaboration", "delivery-modes", "design-mode", "demo-mode", "implement-mode", "refactor-mode"):
         result = subprocess.run([sys.executable, "scripts/render_codegraph_workflow.py",
                                  "--source", f"references/{name}-workflow.json",
                                  "--output", f"references/{name}-workflow.svg", "--check"],

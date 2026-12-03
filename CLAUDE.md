@@ -6,6 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a **vibe-coding** toolkit that aggregates ~200+ AI skills (as git submodules) for Claude Code and other AI coding agents. It turns Claude into a multi-domain expert covering scientific research, UI/UX design, office automation, developer tooling, and more.
 
+## Version and changelog for pushes
+
+For every push that publishes repository changes, increment the root `VERSION` using SemVer and add a dated, substantive matching section to root `CHANGELOG.md` in the same change. If the push modifies `tools/vibe_tool`, also increment its package version in `tools/vibe_tool/pyproject.toml` to reflect the CLI change; the root and CLI versions have separate scopes and may diverge. Verify the exact changes and run `python3 manifests/vibe-coding/scripts/version_guard.py --root . check --base-ref origin/main` and `python3 manifests/vibe-coding/scripts/version_guard.py --root . check --tag "v$(cat VERSION)"` before pushing. A push does not itself create a Git tag, release, or deployment. Preserve earlier changelog entries; never rewrite version history.
+
 ## Key Commands
 
 | Command | Description |

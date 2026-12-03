@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "title": "重构：先确认方案与基线",
+  "description": "方案确认后建立基线、分阶段验证提交；原有缺陷单独决定。",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "接收重构目标",
+      "kind": "terminal",
+      "row": 0,
+      "detail": "读取现状，记录基线及已有修改。"
+    },
+    {
+      "id": "plan",
+      "label": "AI 分析并提出整体方案",
+      "kind": "ai",
+      "row": 1,
+      "detail": "范围、行为与接口约束、阶段、风险和回退。"
+    },
+    {
+      "id": "approve",
+      "label": "用户确认重构方案",
+      "kind": "human",
+      "row": 2,
+      "detail": "绑定方案版本与范围；未确认不实施。",
+      "trigger": "重构开始前或确认范围发生实质变化。",
+      "resume": "确认后建立基线；调整回方案；取消按范围恢复。"
+    },
+    {
+      "id": "wait",
+      "label": "记录等待与恢复点",
+      "kind": "check",
+      "row": 3,
+      "detail": "只暂停受影响工作，不以沉默视为同意。"
+    },
+    {
+      "id": "baseline",
+      "label": "建立行为与约束基线",
+      "kind": "ai",
+      "row": 4,
+      "detail": "先补缺失测试；记录输入、命令和结果。"
+    },
+    {
+      "id": "ambiguity",
+      "label": "用户决定行为或缺陷",
+      "kind": "human",
+      "row": 5,
+      "detail": "既有行为不明或发现缺陷时呈现证据。",
+      "trigger": "业务预期不明、原有缺陷或需改变既定行为。",
+      "resume": "确认预期后恢复基线；选择修复则单列任务。"
+    },
+    {
+      "id": "implement",
+      "label": "分阶段实施重构",
+      "kind": "ai",
+      "row": 6,
+      "detail": "连续推进已确认范围，保持外部行为。"
+    },
+    {
+      "id": "verify",
+      "label": "前后对照与差异检查",
+      "kind": "check",
+      "row": 7,
+      "detail": "行为、接口和适用性能检查；失败返工。"
+    },
+    {
+      "id": "commit",
+      "label": "定向提交当前阶段",
+      "kind": "ai",
+      "row": 8,
+      "detail": "验证通过后本地提交，保护无关修改。"
+    },
+    {
+      "id": "rollback",
+      "label": "按阶段回退并验证",
+      "kind": "check",
+      "row": 9,
+      "detail": "保护已有工作；核验恢复结果。"
+    },
+    {
+      "id": "done",
+      "label": "交付真实结果",
+      "kind": "terminal",
+      "row": 10,
+      "detail": "汇报提交、基线、验证与剩余问题。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "plan",
+      "label": "分析并留档",
+      "kind": "normal"
+    },
+    {
+      "from": "plan",
+      "to": "approve",
+      "label": "审阅方案",
+      "kind": "normal"
+    },
+    {
+      "from": "approve",
+      "to": "wait",
+      "label": "尚未答复",
+      "kind": "normal"
+    },
+    {
+      "from": "wait",
+      "to": "approve",
+      "label": "收到有效答复",
+      "kind": "rework"
+    },
+    {
+      "from": "approve",
+      "to": "plan",
+      "label": "需要调整",
+      "kind": "rework"
+    },
+    {
+      "from": "approve",
+      "to": "baseline",
+      "label": "确认后建立基线",
+      "kind": "normal"
+    },
+    {
+      "from": "approve",
+      "to": "rollback",
+      "label": "取消且需恢复",
+      "kind": "normal"
+    },
+    {
+      "from": "baseline",
+      "to": "ambiguity",
+      "label": "预期不明或发现缺陷",
+      "kind": "normal"
+    },
+    {
+      "from": "ambiguity",
+      "to": "baseline",
+      "label": "决定后恢复",
+      "kind": "rework"
+    },
+    {
+      "from": "ambiguity",
+      "to": "wait",
+      "label": "等待决定",
+      "kind": "rework"
+    },
+    {
+      "from": "baseline",
+      "to": "implement",
+      "label": "基线充分",
+      "kind": "normal"
+    },
+    {
+      "from": "implement",
+      "to": "ambiguity",
+      "label": "发现缺陷或需改变范围",
+      "kind": "rework"
+    },
+    {
+      "from": "implement",
+      "to": "verify",
+      "label": "完成当前阶段",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "implement",
+      "label": "失败返工",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "commit",
+      "label": "通过",
+      "kind": "normal"
+    },
+    {
+      "from": "commit",
+      "to": "implement",
+      "label": "还有阶段",
+      "kind": "rework"
+    },
+    {
+      "from": "commit",
+      "to": "done",
+      "label": "范围完成",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "rollback",
+      "label": "需要回退",
+      "kind": "normal"
+    },
+    {
+      "from": "rollback",
+      "to": "done",
+      "label": "核验恢复",
+      "kind": "normal"
+    }
+  ]
+}

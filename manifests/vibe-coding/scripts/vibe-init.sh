@@ -236,6 +236,8 @@ for asset in references/codegraph-workflow.json references/codegraph-workflow.sv
   scripts/structure_imports.py \
   scripts/structure_check.py \
   scripts/vibe-quality-gate.sh \
+  references/refactor-mode.md references/refactor-mode-workflow.json references/refactor-mode-workflow.svg \
+  references/implement-mode.md references/implement-mode-workflow.json references/implement-mode-workflow.svg \
   references/demo-mode.md references/demo-mode-workflow.json references/demo-mode-workflow.svg \
   references/design-mode.md references/design-mode-workflow.json references/design-mode-workflow.svg \
   references/delivery-modes.md references/delivery-modes-workflow.json references/delivery-modes-workflow.svg \

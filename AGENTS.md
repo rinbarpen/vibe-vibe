@@ -18,6 +18,10 @@ bundles ~200+ AI skills (as git submodules) and project scaffolds (manifests).
 No root `CLAUDE.md` exists — the repo is a meta-package, not a source project.
 The root CI workflow `.github/workflows/project-setup.yml` checks portable project setup on Windows/macOS/Linux; other checks belong to their sub-projects.
 
+## Version and changelog for pushes
+
+For every push that publishes repository changes, increment the root `VERSION` using SemVer and add a dated, substantive matching section to root `CHANGELOG.md` in the same change. If the push modifies `tools/vibe_tool`, also increment its package version in `tools/vibe_tool/pyproject.toml` to reflect the CLI change; the root and CLI versions have separate scopes and may diverge. Verify the exact changes and run `python3 manifests/vibe-coding/scripts/version_guard.py --root . check --base-ref origin/main` and `python3 manifests/vibe-coding/scripts/version_guard.py --root . check --tag "v$(cat VERSION)"` before pushing. A push does not itself create a Git tag, release, or deployment. Preserve earlier changelog entries; never rewrite version history.
+
 ## vibe CLI (primary tool)
 
 Install: `uv tool install -e tools/vibe_tool` or `./tools/vibe_tool/install.sh`

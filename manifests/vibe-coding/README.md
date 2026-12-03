@@ -47,6 +47,8 @@ UI/UX 文案约束：**Avoid unnecessary secondary labels and descriptions. Let 
 
 - [按用户群体进行 UI 设计与迭代](references/ui-usability.md)：从任务分群和基线出发，用逐群体验收找出退化并调整设计。
 - [UI 操作验收流程图](references/ui-usability-workflow.svg) · [图源](references/ui-usability-workflow.json)
+- [重构模式](references/refactor-mode.md) · [流程图](references/refactor-mode-workflow.svg) · [图源](references/refactor-mode-workflow.json)
+- [功能实现与更新模式](references/implement-mode.md) · [流程图](references/implement-mode-workflow.svg) · [图源](references/implement-mode-workflow.json)
 - [Demo 展示模式](references/demo-mode.md) · [流程图](references/demo-mode-workflow.svg) · [图源](references/demo-mode-workflow.json)
 - [首轮设计模式](references/design-mode.md) · [流程图](references/design-mode-workflow.svg) · [图源](references/design-mode-workflow.json)
 - [多模式交付流程图](references/delivery-modes-workflow.svg) · [图源](references/delivery-modes-workflow.json)

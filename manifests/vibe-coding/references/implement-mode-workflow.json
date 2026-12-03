@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "title": "功能实现：探索与构建",
+  "description": "用户确认子模式和切换；构建在已确认范围内连续完成，验证后本地提交。",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "接收功能目标",
+      "kind": "terminal",
+      "row": 0,
+      "detail": "检查当前项目和需求，从开始留档。"
+    },
+    {
+      "id": "recommend",
+      "label": "AI 推荐子模式",
+      "kind": "ai",
+      "row": 1,
+      "detail": "分析成熟度与不确定性；用户已指定则沿用。"
+    },
+    {
+      "id": "choose",
+      "label": "用户决定子模式",
+      "kind": "human",
+      "row": 2,
+      "detail": "未指定时确认探索或构建。",
+      "trigger": "用户未指定子模式或提出切换。",
+      "resume": "确认后进入对应模式；未答复保持等待。"
+    },
+    {
+      "id": "wait",
+      "label": "保存等待与恢复点",
+      "kind": "check",
+      "row": 3,
+      "detail": "仅暂停受决定影响的工作。"
+    },
+    {
+      "id": "explore",
+      "label": "探索最小闭环",
+      "kind": "ai",
+      "row": 4,
+      "detail": "验证不确定性；探索代码不进入正式实现。"
+    },
+    {
+      "id": "switch",
+      "label": "用户决定模式切换",
+      "kind": "human",
+      "row": 5,
+      "detail": "切换建议绑定证据、原因和范围。",
+      "trigger": "探索转构建或构建转探索。",
+      "resume": "确认后切换；调整后继续当前模式；未答复等待。"
+    },
+    {
+      "id": "build",
+      "label": "构建：分析拆分并实现",
+      "kind": "ai",
+      "row": 6,
+      "detail": "按依赖连续执行，处理技术问题；不复用探索代码。"
+    },
+    {
+      "id": "business",
+      "label": "用户决定业务取舍",
+      "kind": "human",
+      "row": 7,
+      "detail": "新范围或规则歧义先给推荐方案。",
+      "trigger": "业务规则缺失、目标变化或重大风险取舍。",
+      "resume": "确认后回到受影响任务；未答复只暂停相关工作。"
+    },
+    {
+      "id": "verify",
+      "label": "验证与差异检查",
+      "kind": "check",
+      "row": 8,
+      "detail": "适用验证失败返工；保留无关修改。"
+    },
+    {
+      "id": "commit",
+      "label": "定向本地提交",
+      "kind": "ai",
+      "row": 9,
+      "detail": "确认范围完成并通过适用验证后提交。"
+    },
+    {
+      "id": "rollback",
+      "label": "按范围回退并核验",
+      "kind": "check",
+      "row": 10,
+      "detail": "保护用户改动和共享历史。"
+    },
+    {
+      "id": "done",
+      "label": "汇报实际结果",
+      "kind": "terminal",
+      "row": 11,
+      "detail": "本地提交、证据与未验证项；远程按要求。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "recommend",
+      "label": "记录现状",
+      "kind": "normal"
+    },
+    {
+      "from": "recommend",
+      "to": "choose",
+      "label": "建议子模式",
+      "kind": "normal"
+    },
+    {
+      "from": "recommend",
+      "to": "explore",
+      "label": "用户已指定探索",
+      "kind": "normal"
+    },
+    {
+      "from": "recommend",
+      "to": "build",
+      "label": "用户已指定构建",
+      "kind": "normal"
+    },
+    {
+      "from": "choose",
+      "to": "explore",
+      "label": "选择探索",
+      "kind": "normal"
+    },
+    {
+      "from": "choose",
+      "to": "build",
+      "label": "选择构建",
+      "kind": "normal"
+    },
+    {
+      "from": "choose",
+      "to": "wait",
+      "label": "未答复",
+      "kind": "normal"
+    },
+    {
+      "from": "wait",
+      "to": "choose",
+      "label": "答复后恢复",
+      "kind": "rework"
+    },
+    {
+      "from": "explore",
+      "to": "switch",
+      "label": "建议转构建",
+      "kind": "normal"
+    },
+    {
+      "from": "explore",
+      "to": "done",
+      "label": "交付探索证据",
+      "kind": "normal"
+    },
+    {
+      "from": "switch",
+      "to": "build",
+      "label": "确认转构建",
+      "kind": "normal"
+    },
+    {
+      "from": "switch",
+      "to": "explore",
+      "label": "确认转探索",
+      "kind": "rework"
+    },
+    {
+      "from": "switch",
+      "to": "wait",
+      "label": "等待决定",
+      "kind": "rework"
+    },
+    {
+      "from": "build",
+      "to": "business",
+      "label": "业务规则或范围待定",
+      "kind": "normal"
+    },
+    {
+      "from": "business",
+      "to": "build",
+      "label": "决定后恢复",
+      "kind": "rework"
+    },
+    {
+      "from": "business",
+      "to": "wait",
+      "label": "尚未决定",
+      "kind": "rework"
+    },
+    {
+      "from": "build",
+      "to": "switch",
+      "label": "建议回探索",
+      "kind": "rework"
+    },
+    {
+      "from": "build",
+      "to": "verify",
+      "label": "任务完成",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "build",
+      "label": "验证失败返工",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "commit",
+      "label": "通过",
+      "kind": "normal"
+    },
+    {
+      "from": "commit",
+      "to": "done",
+      "label": "交付结果",
+      "kind": "normal"
+    },
+    {
+      "from": "business",
+      "to": "rollback",
+      "label": "取消且需回退",
+      "kind": "normal"
+    },
+    {
+      "from": "rollback",
+      "to": "done",
+      "label": "核验恢复",
+      "kind": "normal"
+    }
+  ]
+}

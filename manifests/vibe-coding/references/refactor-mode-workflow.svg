@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1702" height="2382" viewBox="0 0 1702 2382" role="img" aria-labelledby="workflow-title workflow-description">
+  <title id="workflow-title">重构：先确认方案与基线</title>
+  <desc id="workflow-description">方案确认后建立基线、分阶段验证提交；原有缺陷单独决定。 设计规范示意，不代表实时运行状态。左侧 AI 执行，中间 AI 判定与校验，右侧人工决策；橙色虚线表示返工。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker><marker id="rework-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#c2410c"/></marker></defs>
+  <g font-family="system-ui, -apple-system, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" fill="#0f172a">
+    <rect width="1702" height="2382" fill="#ffffff"/>
+    <text x="28" y="38" font-size="26" font-weight="700">重构：先确认方案与基线</text>
+    <text x="28" y="70" font-size="14" fill="#475569">方案确认后建立基线、分阶段验证提交；原有缺陷单独决定。</text>
+    <text x="28" y="94" font-size="13" fill="#64748b">设计规范 · 静态流程示意，不代表执行状态 · 实线：正常流转；橙色虚线：返工</text>
+    <rect x="20" y="128" width="400" height="2188" rx="14" fill="#f8faff" stroke="#e2e8f0"/>
+    <text x="220" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 自主执行</text>
+    <rect x="430" y="128" width="400" height="2188" rx="14" fill="#f6fbf9" stroke="#e2e8f0"/>
+    <text x="630" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 判定 / 校验与起止</text>
+    <rect x="840" y="128" width="400" height="2188" rx="14" fill="#fffbf5" stroke="#e2e8f0"/>
+    <text x="1040" y="157" text-anchor="middle" font-size="16" font-weight="700">人工决策门</text>
+    <path data-from="approve" data-to="baseline" d="M 1040.0,726 V 769.0 H 220.0 V 992" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="approve" data-to="rollback" d="M 1040.0,726 V 769.0 H 434 V 1962 H 630.0 V 1986" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="approve" data-to="wait" d="M 1040.0,726 V 769.0 H 630.0 V 812" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="baseline" data-to="ambiguity" d="M 220.0,1086 V 1129.0 H 1040.0 V 1172" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="baseline" data-to="implement" d="M 220.0,1086 V 1129.0 H 220.0 V 1446" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="commit" data-to="done" d="M 220.0,1900 V 1943.0 H 434 V 2142 H 630.0 V 2166" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="implement" data-to="verify" d="M 220.0,1540 V 1583.0 H 630.0 V 1626" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="plan" data-to="approve" d="M 220.0,452 V 495.0 H 1040.0 V 538" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="rollback" data-to="done" d="M 630.0,2080 V 2123.0 H 630.0 V 2166" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="start" data-to="plan" d="M 630.0,272 V 315.0 H 220.0 V 358" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="verify" data-to="commit" d="M 630.0,1720 V 1763.0 H 220.0 V 1806" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="verify" data-to="rollback" d="M 630.0,1720 V 1763.0 H 630.0 V 1986" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="ambiguity" data-to="baseline" d="M 1220,1266.0 H 1270 V 969 H 220.0 V 992" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="ambiguity" data-to="wait" d="M 1220,1266.0 H 1296 V 789 H 630.0 V 812" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="approve" data-to="plan" d="M 1220,632.0 H 1322 V 335 H 220.0 V 358" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="commit" data-to="implement" d="M 400,1853.0 H 1348 V 1423 H 220.0 V 1446" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="implement" data-to="ambiguity" d="M 400,1493.0 H 1374 V 1149 H 1040.0 V 1172" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="verify" data-to="implement" d="M 810,1673.0 H 1400 V 1423 H 220.0 V 1446" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="wait" data-to="approve" d="M 810,859.0 H 1426 V 515 H 1040.0 V 538" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <g id="node-start" data-kind="terminal" data-row="0">
+      <title>接收重构目标 — 读取现状，记录基线及已有修改。</title>
+      <rect x="450" y="178" width="360" height="94" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="202" font-size="12" fill="#475569" font-weight="700">起点 / 交付</text>
+      <text x="466" y="228" font-size="18" font-weight="700">接收重构目标</text>
+      <text x="466" y="252" font-size="14" fill="#334155">读取现状，记录基线及已有修改。</text>
+    </g>
+    <g id="node-plan" data-kind="ai" data-row="1">
+      <title>AI 分析并提出整体方案 — 范围、行为与接口约束、阶段、风险和回退。</title>
+      <rect x="40" y="358" width="360" height="94" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="382" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="408" font-size="18" font-weight="700">AI 分析并提出整体方案</text>
+      <text x="56" y="432" font-size="14" fill="#334155">范围、行为与接口约束、阶段、风险和回退。</text>
+    </g>
+    <g id="node-approve" data-kind="human" data-row="2">
+      <title>用户确认重构方案 — 绑定方案版本与范围；未确认不实施。</title>
+      <rect x="860" y="538" width="360" height="188" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+      <text x="876" y="562" font-size="12" fill="#c2410c" font-weight="700">人工决策</text>
+      <text x="876" y="588" font-size="18" font-weight="700">用户确认重构方案</text>
+      <text x="876" y="612" font-size="14" fill="#334155">绑定方案版本与范围；未确认不实施。</text>
+      <text x="876" y="644" font-size="14" fill="#9a3412">介入条件：重构开始前或确认范围发生实质变化</text>
+      <text x="876" y="664" font-size="14" fill="#9a3412">。</text>
+      <text x="876" y="684" font-size="14" fill="#9a3412">恢复执行：确认后建立基线；调整回方案；取消</text>
+      <text x="876" y="704" font-size="14" fill="#9a3412">按范围恢复。</text>
+    </g>
+    <g id="node-wait" data-kind="check" data-row="3">
+      <title>记录等待与恢复点 — 只暂停受影响工作，不以沉默视为同意。</title>
+      <rect x="450" y="812" width="360" height="94" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="836" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="862" font-size="18" font-weight="700">记录等待与恢复点</text>
+      <text x="466" y="886" font-size="14" fill="#334155">只暂停受影响工作，不以沉默视为同意。</text>
+    </g>
+    <g id="node-baseline" data-kind="ai" data-row="4">
+      <title>建立行为与约束基线 — 先补缺失测试；记录输入、命令和结果。</title>
+      <rect x="40" y="992" width="360" height="94" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="1016" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="1042" font-size="18" font-weight="700">建立行为与约束基线</text>
+      <text x="56" y="1066" font-size="14" fill="#334155">先补缺失测试；记录输入、命令和结果。</text>
+    </g>
+    <g id="node-ambiguity" data-kind="human" data-row="5">
+      <title>用户决定行为或缺陷 — 既有行为不明或发现缺陷时呈现证据。</title>
+      <rect x="860" y="1172" width="360" height="188" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+      <text x="876" y="1196" font-size="12" fill="#c2410c" font-weight="700">人工决策</text>
+      <text x="876" y="1222" font-size="18" font-weight="700">用户决定行为或缺陷</text>
+      <text x="876" y="1246" font-size="14" fill="#334155">既有行为不明或发现缺陷时呈现证据。</text>
+      <text x="876" y="1278" font-size="14" fill="#9a3412">介入条件：业务预期不明、原有缺陷或需改变既</text>
+      <text x="876" y="1298" font-size="14" fill="#9a3412">定行为。</text>
+      <text x="876" y="1318" font-size="14" fill="#9a3412">恢复执行：确认预期后恢复基线；选择修复则单</text>
+      <text x="876" y="1338" font-size="14" fill="#9a3412">列任务。</text>
+    </g>
+    <g id="node-implement" data-kind="ai" data-row="6">
+      <title>分阶段实施重构 — 连续推进已确认范围，保持外部行为。</title>
+      <rect x="40" y="1446" width="360" height="94" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="1470" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="1496" font-size="18" font-weight="700">分阶段实施重构</text>
+      <text x="56" y="1520" font-size="14" fill="#334155">连续推进已确认范围，保持外部行为。</text>
+    </g>
+    <g id="node-verify" data-kind="check" data-row="7">
+      <title>前后对照与差异检查 — 行为、接口和适用性能检查；失败返工。</title>
+      <rect x="450" y="1626" width="360" height="94" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="1650" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="1676" font-size="18" font-weight="700">前后对照与差异检查</text>
+      <text x="466" y="1700" font-size="14" fill="#334155">行为、接口和适用性能检查；失败返工。</text>
+    </g>
+    <g id="node-commit" data-kind="ai" data-row="8">
+      <title>定向提交当前阶段 — 验证通过后本地提交，保护无关修改。</title>
+      <rect x="40" y="1806" width="360" height="94" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="1830" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="1856" font-size="18" font-weight="700">定向提交当前阶段</text>
+      <text x="56" y="1880" font-size="14" fill="#334155">验证通过后本地提交，保护无关修改。</text>
+    </g>
+    <g id="node-rollback" data-kind="check" data-row="9">
+      <title>按阶段回退并验证 — 保护已有工作；核验恢复结果。</title>
+      <rect x="450" y="1986" width="360" height="94" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="2010" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="2036" font-size="18" font-weight="700">按阶段回退并验证</text>
+      <text x="466" y="2060" font-size="14" fill="#334155">保护已有工作；核验恢复结果。</text>
+    </g>
+    <g id="node-done" data-kind="terminal" data-row="10">
+      <title>交付真实结果 — 汇报提交、基线、验证与剩余问题。</title>
+      <rect x="450" y="2166" width="360" height="94" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="2190" font-size="12" fill="#475569" font-weight="700">起点 / 交付</text>
+      <text x="466" y="2216" font-size="18" font-weight="700">交付真实结果</text>
+      <text x="466" y="2240" font-size="14" fill="#334155">汇报提交、基线、验证与剩余问题。</text>
+    </g>
+    <text x="630.0" y="760.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">确认后建立基线</text>
+    <text x="835.0" y="760.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">取消且需恢复</text>
+    <text x="835.0" y="760.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">尚未答复</text>
+    <text x="630.0" y="1120.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">预期不明或发现缺陷</text>
+    <text x="232.0" y="1120.0" text-anchor="start" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">基线充分</text>
+    <text x="425.0" y="1934.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">范围完成</text>
+    <text x="425.0" y="1574.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">完成当前阶段</text>
+    <text x="630.0" y="486.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">审阅方案</text>
+    <text x="642.0" y="2114.0" text-anchor="start" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">核验恢复</text>
+    <text x="425.0" y="306.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">分析并留档</text>
+    <text x="425.0" y="1754.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">通过</text>
+    <text x="642.0" y="1754.0" text-anchor="start" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">需要回退</text>
+    <text x="1280" y="1117.5" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">决定后恢复</text>
+    <text x="1306" y="1027.5" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">等待决定</text>
+    <text x="1332" y="483.5" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">需要调整</text>
+    <text x="1358" y="1638.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">还有阶段</text>
+    <text x="1384" y="1321.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">发现缺陷或需改变范围</text>
+    <text x="1410" y="1548.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">失败返工</text>
+    <text x="1436" y="687.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">收到有效答复</text>
+    <text x="28" y="2356" font-size="12" fill="#64748b">schema_version: 1 · 人工节点必须定义介入条件与恢复位置 · 修改 JSON 后重新生成并执行 --check</text>
+  </g>
+</svg>

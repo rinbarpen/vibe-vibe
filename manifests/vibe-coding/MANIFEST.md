@@ -75,6 +75,8 @@ python3 scripts/render_codegraph_workflow.py --source references/codegraph-workf
 - Choose the [delivery mode](references/delivery-modes.md) for requests spanning prototype/first design, demo, feature delivery and updates, or refactoring. A mode describes the current outcome, not the technology scenario, and does not add mandatory stages to small requests.
 - For design mode follow the [first-design contract](references/design-mode.md): document from the first discussion, present a direction draft, let the user choose whether to prototype, and wait for detailed-design approval before implementation. Split work directly after approval.
 - For demo mode use the [demo contract](references/demo-mode.md): default to internal review and real operation; obtain a decision before creating demo data or entrypoints, show failures honestly, then fix confirmed-scope defects.
+- For feature work follow the [explore/build contract](references/implement-mode.md): confirm the proposed submode and any switch; exploration code is not promoted; verified build work is committed locally.
+- For refactoring follow the [refactoring contract](references/refactor-mode.md): obtain agreement on the overall plan, establish behavior baselines first, separate existing defects, and locally commit verified stages.
 - Record mode, scope, Git base/branch, evidence, decisions and handoff in existing task documents. Use the matching local task branch/worktree; publication, merging and deployment follow their own rules.
 - Visual communication is available in every mode and off by default. Only an explicit task-level opt-in enables creating a visual handoff; it never replaces evidence or a decision record.
 

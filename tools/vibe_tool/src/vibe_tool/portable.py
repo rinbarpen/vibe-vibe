@@ -20,6 +20,12 @@ NATIVE = {
 LEGACY = {'vibe-coding', 'auto-research', 'auto-research-ars', 'ui-testing', 'fund-proposal'}
 
 VIBE_WORKFLOW_ASSETS = (
+    'references/refactor-mode.md',
+    'references/refactor-mode-workflow.json',
+    'references/refactor-mode-workflow.svg',
+    'references/implement-mode.md',
+    'references/implement-mode-workflow.json',
+    'references/implement-mode-workflow.svg',
     'references/demo-mode.md',
     'references/demo-mode-workflow.json',
     'references/demo-mode-workflow.svg',
