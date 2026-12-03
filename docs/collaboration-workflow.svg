@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1598" height="1908" viewBox="0 0 1598 1908" role="img" aria-labelledby="workflow-title workflow-description">
+  <title id="workflow-title">GPT 模型任务协作约定</title>
+  <desc id="workflow-description">适用于 manifest 中使用 GPT 模型的协作流程；业务流程和已约定的高影响决策门另行适用。图描述规则，不代表实际状态。 设计规范示意，不代表实时运行状态。左侧 AI 执行，中间 AI 判定与校验，右侧人工决策；橙色虚线表示返工。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker><marker id="rework-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#c2410c"/></marker></defs>
+  <g font-family="system-ui, -apple-system, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" fill="#0f172a">
+    <rect width="1598" height="1908" fill="#ffffff"/>
+    <text x="28" y="38" font-size="26" font-weight="700">GPT 模型任务协作约定</text>
+    <text x="28" y="70" font-size="14" fill="#475569">适用于 manifest 中使用 GPT 模型的协作流程；业务流程和已约定的高影响决策门另行适用。图描述规则，不代表实际状态。</text>
+    <text x="28" y="94" font-size="13" fill="#64748b">设计规范 · 静态流程示意，不代表执行状态 · 实线：正常流转；橙色虚线：返工</text>
+    <rect x="20" y="128" width="400" height="1714" rx="14" fill="#f8faff" stroke="#e2e8f0"/>
+    <text x="220" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 自主执行</text>
+    <rect x="430" y="128" width="400" height="1714" rx="14" fill="#f6fbf9" stroke="#e2e8f0"/>
+    <text x="630" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 判定 / 校验与起止</text>
+    <rect x="840" y="128" width="400" height="1714" rx="14" fill="#fffbf5" stroke="#e2e8f0"/>
+    <text x="1040" y="157" text-anchor="middle" font-size="16" font-weight="700">人工决策门</text>
+    <path data-from="do" data-to="verify" d="M 220.0,1186 V 1229.0 H 630.0 V 1272" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="gate" data-to="do" d="M 630.0,692 V 735.0 H 220.0 V 1072" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="gate" data-to="human" d="M 630.0,692 V 735.0 H 1040.0 V 778" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="human" data-to="do" d="M 1040.0,986 V 1029.0 H 220.0 V 1072" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="scope" data-to="gate" d="M 220.0,492 V 535.0 H 630.0 V 578" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="start" data-to="scope" d="M 630.0,292 V 335.0 H 220.0 V 378" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="verify" data-to="deliver" d="M 630.0,1386 V 1429.0 H 630.0 V 1672" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="human" data-to="scope" d="M 1220,882.0 H 1270 V 355 H 220.0 V 378" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="repair" data-to="do" d="M 400,1529.0 H 1296 V 1049 H 220.0 V 1072" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="verify" data-to="repair" d="M 810,1329.0 H 1322 V 1449 H 220.0 V 1472" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <g id="node-start" data-kind="terminal" data-row="0">
+      <title>接收任务 — 识别分析或执行交付物，保留用户给定的范围与授权。</title>
+      <rect x="450" y="178" width="360" height="114" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="202" font-size="12" fill="#475569" font-weight="700">起点 / 交付</text>
+      <text x="466" y="228" font-size="18" font-weight="700">接收任务</text>
+      <text x="466" y="252" font-size="14" fill="#334155">识别分析或执行交付物，保留用户给定的范围与</text>
+      <text x="466" y="272" font-size="14" fill="#334155">授权。</text>
+    </g>
+    <g id="node-scope" data-kind="ai" data-row="1">
+      <title>按任务格式整理输入 — 结合请求与项目现状整理目标、范围、验收、预算授权及停止条件；非关键缺项作合理假设。</title>
+      <rect x="40" y="378" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="402" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="428" font-size="18" font-weight="700">按任务格式整理输入</text>
+      <text x="56" y="452" font-size="14" fill="#334155">结合请求与项目现状整理目标、范围、验收、预</text>
+      <text x="56" y="472" font-size="14" fill="#334155">算授权及停止条件；非关键缺项作合理假设。</text>
+    </g>
+    <g id="node-gate" data-kind="check" data-row="2">
+      <title>是否需要人的决定？ — 关键目标、正确性、费用或授权依据不足时提出决策；已有授权不重复确认。</title>
+      <rect x="450" y="578" width="360" height="114" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="602" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="628" font-size="18" font-weight="700">是否需要人的决定？</text>
+      <text x="466" y="652" font-size="14" fill="#334155">关键目标、正确性、费用或授权依据不足时提出</text>
+      <text x="466" y="672" font-size="14" fill="#334155">决策；已有授权不重复确认。</text>
+    </g>
+    <g id="node-human" data-kind="human" data-row="3">
+      <title>提供选项并等待决定 — 先完成无需该决定的准备；说明推荐方案、影响和待决定事项。</title>
+      <rect x="860" y="778" width="360" height="208" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+      <text x="876" y="802" font-size="12" fill="#c2410c" font-weight="700">人工决策</text>
+      <text x="876" y="828" font-size="18" font-weight="700">提供选项并等待决定</text>
+      <text x="876" y="852" font-size="14" fill="#334155">先完成无需该决定的准备；说明推荐方案、影响</text>
+      <text x="876" y="872" font-size="14" fill="#334155">和待决定事项。</text>
+      <text x="876" y="904" font-size="14" fill="#9a3412">介入条件：关键取舍缺依据、缺少高影响操作授</text>
+      <text x="876" y="924" font-size="14" fill="#9a3412">权，或约定的业务决策门。</text>
+      <text x="876" y="944" font-size="14" fill="#9a3412">恢复执行：决定后从受影响的任务步骤继续；目</text>
+      <text x="876" y="964" font-size="14" fill="#9a3412">标或约束变化则重新核对范围。</text>
+    </g>
+    <g id="node-do" data-kind="ai" data-row="4">
+      <title>在范围内完成任务 — 采用相称且可回退的实现；分析请求交付分析，不扩大为实现。</title>
+      <rect x="40" y="1072" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="1096" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="1122" font-size="18" font-weight="700">在范围内完成任务</text>
+      <text x="56" y="1146" font-size="14" fill="#334155">采用相称且可回退的实现；分析请求交付分析，</text>
+      <text x="56" y="1166" font-size="14" fill="#334155">不扩大为实现。</text>
+    </g>
+    <g id="node-verify" data-kind="check" data-row="5">
+      <title>按风险验证与判断 — 使用相关证据检查目标；区分已写入、已执行、检查通过与实际行为。</title>
+      <rect x="450" y="1272" width="360" height="114" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="1296" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="1322" font-size="18" font-weight="700">按风险验证与判断</text>
+      <text x="466" y="1346" font-size="14" fill="#334155">使用相关证据检查目标；区分已写入、已执行、</text>
+      <text x="466" y="1366" font-size="14" fill="#334155">检查通过与实际行为。</text>
+    </g>
+    <g id="node-repair" data-kind="ai" data-row="6">
+      <title>排查、修复或回退 — 在授权和预算内处理失败；有状态变更按项目既有回退入口恢复。</title>
+      <rect x="40" y="1472" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="1496" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="1522" font-size="18" font-weight="700">排查、修复或回退</text>
+      <text x="56" y="1546" font-size="14" fill="#334155">在授权和预算内处理失败；有状态变更按项目既</text>
+      <text x="56" y="1566" font-size="14" fill="#334155">有回退入口恢复。</text>
+    </g>
+    <g id="node-deliver" data-kind="terminal" data-row="7">
+      <title>交付结果和证据 — 达标、达到预算或存在真实阻塞时，面向读者说明结果、验证、限制及恢复条件。</title>
+      <rect x="450" y="1672" width="360" height="114" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="1696" font-size="12" fill="#475569" font-weight="700">起点 / 交付</text>
+      <text x="466" y="1722" font-size="18" font-weight="700">交付结果和证据</text>
+      <text x="466" y="1746" font-size="14" fill="#334155">达标、达到预算或存在真实阻塞时，面向读者说</text>
+      <text x="466" y="1766" font-size="14" fill="#334155">明结果、验证、限制及恢复条件。</text>
+    </g>
+    <text x="425.0" y="1220.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">取得结果</text>
+    <text x="425.0" y="726.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">依据充分</text>
+    <text x="835.0" y="726.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">需要决定</text>
+    <text x="630.0" y="1020.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">决定后继续</text>
+    <text x="425.0" y="526.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">核对范围</text>
+    <text x="425.0" y="326.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">读取请求</text>
+    <text x="642.0" y="1420.0" text-anchor="start" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">达标、预算或阻塞</text>
+    <text x="1280" y="618.5" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">目标变化</text>
+    <text x="1306" y="1289.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">按结果继续</text>
+    <text x="1332" y="1389.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">未达标且可处理</text>
+    <text x="28" y="1882" font-size="12" fill="#64748b">schema_version: 1 · 人工节点必须定义介入条件与恢复位置 · 修改 JSON 后重新生成并执行 --check</text>
+  </g>
+</svg>

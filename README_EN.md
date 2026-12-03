@@ -6,6 +6,8 @@ Install the skills and project rules needed for AI-assisted coding, research, wr
 
 Install a **Skill** for one capability, or choose a **Manifest** for project-level working conventions. Your AI assistant uses the installed resources in the target project.
 
+All manifests include a [GPT-specific collaboration contract](docs/collaboration-contract.md) (Chinese) alongside their domain-specific workflows. See the [GPT collaboration workflow](docs/collaboration-workflow.svg).
+
 ## Let your AI set up the project
 
 Already using an AI harness that reads/writes project files and runs commands, such as Codex or Claude Code? Give it one request in your target project:

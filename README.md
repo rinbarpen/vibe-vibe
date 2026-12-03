@@ -55,6 +55,7 @@ vibe setup vibe-coding ../my-project --harness generic --scenario=fullstack-web 
 - **画图或做可视化**：[按场景选择工具](mine/omnidraw/references/visualization-scenarios.md)。
 - **浏览全部技能**：[中文技能索引](skills/ANNOTATIONS.md)。
 - **维护或创建模板**：[工作流交付规范](docs/manifest-workflow.md)。
+- **了解各模板的 GPT 模型协作约定**：[完整规则](docs/collaboration-contract.md)与[协作流程图](docs/collaboration-workflow.svg)。
 
 科研、学习、写作、办公和游戏制作等模板都在[能力目录](docs/catalog.md)中；不必一次安装全部技能。
 

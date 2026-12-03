@@ -6,6 +6,22 @@ Manifest 是人与 AI 的协作契约。新建 manifest，或修改既有 manife
 
 原则：**默认由 AI 执行；需要新增人的决策时才请求介入；人确认后由 AI 从明确的恢复点继续。** 技术实现存在不确定性时，先由 AI 调研、实验和验证；目标冲突、约定变更或预设高影响边界才触发人工决策。
 
+各 manifest 还包含 [GPT 模型协作约定](collaboration-contract.md)，用于减少不必要的重复防护和提前停止。模型适用范围由该约定说明；它不取代各模板的业务工作流或已约定的高影响决策门。GPT 协作流程见 [SVG](collaboration-workflow.svg) 和[可编辑源](collaboration-workflow.json)，各模板仍以自己的流程图描述具体业务。
+
+从仓库根目录维护和检查 GPT 协作约定：
+
+```bash
+# 修改 docs/collaboration-contract.md 后同步到各模板及仓库入口
+python3 scripts/sync-collaboration-contract.py --write
+# 只读检查所有入口是否一致
+python3 scripts/sync-collaboration-contract.py --check
+# 生成或检查 GPT 协作流程图（检查只需在命令末尾加 --check）
+python3 scripts/render-manifest-workflow.py --source docs/collaboration-workflow.json --output docs/collaboration-workflow.svg
+python3 scripts/render-manifest-workflow.py --source docs/collaboration-workflow.json --output docs/collaboration-workflow.svg --check
+```
+
+入口内保留完整规则，使历史 init/add 与新的 setup 生成的项目都无需依赖本仓库路径。已有项目仍需按原有安装策略显式更新；已有用户指令不会由普通 add 自动覆盖。
+
 ## 1. 必需交付物
 
 推荐布局：

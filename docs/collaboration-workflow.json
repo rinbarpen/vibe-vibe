@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "title": "GPT 模型任务协作约定",
+  "description": "适用于 manifest 中使用 GPT 模型的协作流程；业务流程和已约定的高影响决策门另行适用。图描述规则，不代表实际状态。",
+  "nodes": [
+    {"id":"start","label":"接收任务","kind":"terminal","row":0,"detail":"识别分析或执行交付物，保留用户给定的范围与授权。"},
+    {"id":"scope","label":"按任务格式整理输入","kind":"ai","row":1,"detail":"结合请求与项目现状整理目标、范围、验收、预算授权及停止条件；非关键缺项作合理假设。"},
+    {"id":"gate","label":"是否需要人的决定？","kind":"check","row":2,"detail":"关键目标、正确性、费用或授权依据不足时提出决策；已有授权不重复确认。"},
+    {"id":"human","label":"提供选项并等待决定","kind":"human","row":3,"detail":"先完成无需该决定的准备；说明推荐方案、影响和待决定事项。","trigger":"关键取舍缺依据、缺少高影响操作授权，或约定的业务决策门。","resume":"决定后从受影响的任务步骤继续；目标或约束变化则重新核对范围。"},
+    {"id":"do","label":"在范围内完成任务","kind":"ai","row":4,"detail":"采用相称且可回退的实现；分析请求交付分析，不扩大为实现。"},
+    {"id":"verify","label":"按风险验证与判断","kind":"check","row":5,"detail":"使用相关证据检查目标；区分已写入、已执行、检查通过与实际行为。"},
+    {"id":"repair","label":"排查、修复或回退","kind":"ai","row":6,"detail":"在授权和预算内处理失败；有状态变更按项目既有回退入口恢复。"},
+    {"id":"deliver","label":"交付结果和证据","kind":"terminal","row":7,"detail":"达标、达到预算或存在真实阻塞时，面向读者说明结果、验证、限制及恢复条件。"}
+  ],
+  "edges": [
+    {"from":"start","to":"scope","label":"读取请求","kind":"normal"},
+    {"from":"scope","to":"gate","label":"核对范围","kind":"normal"},
+    {"from":"gate","to":"human","label":"需要决定","kind":"normal"},
+    {"from":"gate","to":"do","label":"依据充分","kind":"normal"},
+    {"from":"human","to":"do","label":"决定后继续","kind":"normal"},
+    {"from":"human","to":"scope","label":"目标变化","kind":"rework"},
+    {"from":"do","to":"verify","label":"取得结果","kind":"normal"},
+    {"from":"verify","to":"repair","label":"未达标且可处理","kind":"rework"},
+    {"from":"repair","to":"do","label":"按结果继续","kind":"rework"},
+    {"from":"verify","to":"deliver","label":"达标、预算或阻塞","kind":"normal"}
+  ]
+}
