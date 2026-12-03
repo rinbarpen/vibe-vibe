@@ -10,3 +10,5 @@ z-humanizer
 omnidraw
 intuit-to-idea
 grill-me
+omnisheet
+omnippt

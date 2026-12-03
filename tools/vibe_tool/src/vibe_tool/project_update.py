@@ -22,7 +22,7 @@ from .installations import (
 )
 from .manifest_update import render_manifest
 from .rollback import checked_path
-from .skill import _is_excluded
+from .skill import _is_excluded, _copy_first_party_bundle
 from .transaction import Change, apply_update, ensure_separate
 from .types import SkillInfo
 
@@ -67,22 +67,12 @@ def _recorded_skill(root: Path, name: str, data: dict) -> SkillInfo | None:
 
 
 def _copy_skill(source: Path, destination: Path) -> None:
+    if source.parent.name == "mine" and source.name in _SKILL_BUNDLES:
+        _copy_first_party_bundle(source, destination, source.parent.parent)
+        return
     def ignore(directory: str, names: list[str]) -> list[str]:
         return [name for name in names if _is_excluded(Path(directory) / name)]
     shutil.copytree(source, destination, symlinks=True, ignore=ignore)
-    # Materialize registered engines recursively, including the writer's
-    # humanizer bundle, so update remains as portable as initial installation.
-    bundles = _SKILL_BUNDLES.get(source.name, {}) if source.parent.name == "mine" else {}
-    for relative, canonical_relative in bundles.items():
-        bundle = source / relative
-        if not bundle.is_symlink():
-            continue
-        canonical = source.parent.parent / canonical_relative
-        if bundle.resolve() != canonical.resolve() or not canonical.is_dir():
-            raise ValueError(f"{source.name}'s {relative} bundle must reference {canonical_relative}")
-        installed_bundle = destination / relative
-        installed_bundle.unlink()
-        _copy_skill(canonical, installed_bundle)
 
 
 def _stage_skill(root: Path, info: SkillInfo, target: Path, staging: Path,

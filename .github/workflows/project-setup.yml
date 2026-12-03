@@ -45,6 +45,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Offline setup, preservation, and rollback tests
         run: python -m unittest discover -s tools/vibe_tool/tests -p test_setup.py -v
+      - name: Portable first-party bundle tests
+        run: python -m unittest discover -s tools/vibe_tool/tests -p test_fund_portable.py -v
       - name: Project registry and coordinated refresh tests
         run: python -m unittest discover -s tools/vibe_tool/tests -p test_projects.py -v
       - name: Harness-independent rules, scope, and migration tests

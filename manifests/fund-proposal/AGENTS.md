@@ -71,7 +71,7 @@ AI 助手在撰写与修改中文基金申请书时的协作角色与工作流�
 ## mine 子技能路由
 
 - 基金正文与大纲使用 `.agents/skills/z-writing/SKILL.md`；润色按需使用 `.agents/skills/z-humanizer/SKILL.md` 的学术路线，保留事实、数据与引文。
-- 图示使用 `.agents/skills/omnidraw/SKILL.md`：流程图按需读取其 `mermaid/SKILL.md`，科研机制图按需读取 `scientific-schematics/SKILL.md`，具体工具和 MCP 可用性另行核实。
+- 图示遵循 **Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.** 先读取 `.agents/skills/omnidraw/references/ui-design.md`，保留必要科学标签、单位和来源，按最终尺寸检查。图示使用 `.agents/skills/omnidraw/SKILL.md`：流程图按需读取其 `mermaid/SKILL.md`，科研机制图按需读取 `scientific-schematics/SKILL.md`，具体工具和 MCP 可用性另行核实。
 - 调研、基金规则和同行审阅继续使用清单中相关基础技能；不向外部服务上传未确认的申报材料。
 
 ## 验收与决策
@@ -88,3 +88,7 @@ AI 助手在撰写与修改中文基金申请书时的协作角色与工作流�
 4. **按证据审查和局部返工**：逐项核对论断、出处、数据、图文与指南；区分已有结果、拟开展研究和推测。不通过时标明章节、问题、依据及修改建议，只重写受影响内容后复核；结构或证据变化时重新审查相关节点。事实、预算、申报选择及最终提交由申请人确认；没有实际批准时保持等待。
 
 这些规则借鉴 auto-research 的探索与节点写作，不引入其论文投稿模板、实验执行、固定引文数量、分支或模型绑定要求。
+
+## 探索与办公文件执行细则
+
+在项目中读取 [选题探索与方案形成](rules/fund-proposal/references/exploration.md) 和 [办公文件交付](rules/fund-proposal/references/office-delivery.md)：明确输入、证据、候选、竞争解释、可行性、申请人决策、章节及返工，不强制重复问答。按所需格式加载 `.agents/skills/omnisheet/SKILL.md`、`.agents/skills/omnippt/SKILL.md`；Word 使用 z-writing 和实际可用的文档引擎。办公软件的安装、重算、格式保真与视觉验收分别核实；缺失时记录 pending，不要求 LibreOffice。

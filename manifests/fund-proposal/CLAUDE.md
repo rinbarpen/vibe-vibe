@@ -62,3 +62,5 @@
 完整工作流、人工确认及验收规则见 [AGENTS.md](AGENTS.md)。项目内流程图位于 `rules/fund-proposal/references/workflow.svg`。
 
 独立业务规则：[`rules/fund-proposal/rules/fund-proposal.md`](rules/fund-proposal/rules/fund-proposal.md)。
+
+探索与办公文件细则见 `rules/fund-proposal/references/exploration.md` 和 `rules/fund-proposal/references/office-delivery.md`；细分 Word、Excel、PowerPoint 的制作与验收，按实际平台能力执行。

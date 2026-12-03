@@ -3,6 +3,10 @@ name: plantuml
 description: PlantUML text-to-diagram for UML diagrams. Class, use case, activity, component, deployment, timing diagrams. Best UML coverage among text-to-diagram tools. Inline code fence generation — zero deps.
 ---
 
+
+## UI/UX 文案约束
+
+**Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.** 用位置、分组、对齐和层级表达关系，删除不提供新信息的副标题、重复说明和装饰性小字；保留必要的标签、单位、图例、来源、风险和科学限定。适用于本子技能直接安装或经 Omnidraw 路由调用；按最终媒介检查可读性和信息完整性。
 # PlantUML
 
 Text-to-diagram for UML and beyond. Best-in-class UML coverage — class, use case, activity, component, deployment, timing, and more.

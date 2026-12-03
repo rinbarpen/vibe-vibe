@@ -14,7 +14,7 @@ from .project_update import _options, _recorded_skill, _stage_records, _stage_sk
 from .rollback import checked_path
 from .setup import STATE, digest, read_state, _merge_import, _import_block
 from .harness_rules import PROJECT_INDEX, hosts, merge_project_index, project_index
-from .skill import _is_excluded
+from .skill import _is_excluded, _copy_first_party_bundle, _BUNDLES
 from .transaction import Change, apply_update, ensure_separate
 
 
@@ -236,8 +236,11 @@ def update_project(root, target, *, manifests=None, skills=None, dry_run=False):
             if state:
                 # Materialize support links just like the portable setup path.
                 shutil.rmtree(change.source)
-                shutil.copytree(info.source_path, change.source, symlinks=False,
-                                ignore=lambda d, ns: [n for n in ns if _is_excluded(Path(d) / n)])
+                if info.source_path.parent.name == 'mine' and info.source_path.name in _BUNDLES:
+                    _copy_first_party_bundle(info.source_path, change.source, root)
+                else:
+                    shutil.copytree(info.source_path, change.source, symlinks=False,
+                                    ignore=lambda d, ns: [n for n in ns if _is_excluded(Path(d) / n)])
             add(change, 'skills')
             mirrored = target / '.claude/skills' / info.name
             mirror_prefix = '.claude/skills/' + info.name + '/'

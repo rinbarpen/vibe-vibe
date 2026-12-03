@@ -3,6 +3,10 @@ name: matplotlib
 description: Programmatic data visualization with Python matplotlib. Bar charts, line charts, scatter plots, heatmaps, error bars, subplots. Publication-quality figures with precise control. Best for data-driven charts and statistical visualizations.
 ---
 
+
+## UI/UX 文案约束
+
+**Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.** 用位置、分组、对齐和层级表达关系，删除不提供新信息的副标题、重复说明和装饰性小字；保留必要的标签、单位、图例、来源、风险和科学限定。适用于本子技能直接安装或经 Omnidraw 路由调用；按最终媒介检查可读性和信息完整性。
 # Matplotlib
 
 Programmatic data visualization in Python. Publication-quality charts with precise control over every element.

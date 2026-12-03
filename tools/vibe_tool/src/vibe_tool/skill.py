@@ -22,6 +22,43 @@ def _is_excluded(path: Path) -> bool:
     return False
 
 
+# Git checkouts without symlink support represent these known first-party
+# bundle links as text files. Resolve only these explicit repository paths.
+_BUNDLES = {
+    "z-writing": {"references/ai-vibe-writing": "skills/ai-vibe-writing",
+                  "references/z-humanizer": "mine/z-humanizer"},
+    "z-humanizer": {"references/unslop": "skills/unslop",
+                    "skills/academic-humanizer": "skills/academic-humanizer",
+                    "skills/humanizer-zh-academic": "skills/humanizer-zh-academic"},
+}
+
+def _copy_first_party_bundle(source: Path, destination: Path, root: Path) -> None:
+    bundles = _BUNDLES.get(source.name, {}) if source.parent == root / "mine" else {}
+    def ignore(directory: str, names: list[str]) -> list[str]:
+        parent = Path(directory)
+        result = [name for name in names if _is_excluded(parent / name)]
+        for name in names:
+            if (parent / name).relative_to(source).as_posix() in bundles:
+                result.append(name)
+        return result
+    shutil.copytree(source, destination, ignore=ignore)
+    for relative, expected in bundles.items():
+        link = source / relative
+        canonical = root / expected
+        if link.is_symlink():
+            valid = link.resolve() == canonical.resolve()
+        elif link.is_file():
+            raw = link.read_text(encoding="utf-8").strip()
+            valid = not Path(raw).is_absolute() and (link.parent / raw).resolve() == canonical.resolve()
+        else:
+            valid = False
+        if not valid or not (canonical / "SKILL.md").is_file():
+            raise ValueError(f"Missing or invalid bundle {link}; expected {canonical}")
+        out = destination / relative
+        out.parent.mkdir(parents=True, exist_ok=True)
+        _copy_first_party_bundle(canonical, out, root)
+
+
 def add_skill(
     skills_root,
     name: str,
@@ -105,10 +142,13 @@ def _install_one(
 
     try:
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(source, dest, ignore=_ignore, dirs_exist_ok=False)
+        if source.parent.name == "mine" and source.name in _BUNDLES:
+            _copy_first_party_bundle(source, dest, source.parent.parent)
+        else:
+            shutil.copytree(source, dest, ignore=_ignore, dirs_exist_ok=False)
         print(f"  COPY  {name}")
         return 0
-    except OSError as e:
+    except (OSError, ValueError) as e:
         print(f"  ERROR {name}: {e}", file=sys.stderr)
         return 1
 

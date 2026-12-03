@@ -3,6 +3,10 @@ name: scientific-schematics
 description: Publication-quality scientific diagrams and schematics via claude-scientific-skills MCP. Mechanism diagrams, experimental setups, research proposals. Journal-specific formatting for Nature, Science, Cell, and Chinese journals.
 ---
 
+
+## UI/UX 文案约束
+
+**Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.** 用位置、分组、对齐和层级表达关系，删除不提供新信息的副标题、重复说明和装饰性小字；保留必要的标签、单位、图例、来源、风险和科学限定。适用于本子技能直接安装或经 Omnidraw 路由调用；按最终媒介检查可读性和信息完整性。
 # Scientific Schematics
 
 Publication-quality scientific diagrams via the `claude-scientific-skills` MCP server.
