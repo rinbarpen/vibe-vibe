@@ -14,6 +14,8 @@ Writing Plan 阶段自动排齐动机图、方法总览、数据图、可视化�
 
 权威阶段树为 `lifecycle/defaults.json`：startup → literature → idea → design → execution → analysis → writing → internal-review → submission → revision → acceptance。以下旧 Phase 名称仅作 aris 能力分组，执行记录一律用阶段树稳定 ID。
 
+已启用研究 Wiki 时，按 [证据回写契约](references/research-wiki.md) 复用 ARIS 记录，在原有 execution/analysis 与 writing/revision 检查点核对本地来源、主张范围及负结果。不得把 Wiki 摘要当原始证据或公开引文。
+
 每个大/小/小小阶段进入、结束、失败、暂停、恢复和计划修订都使用 research_workflow.py checkpoint 留档并本地 Git 提交。阶段完成不等于假设成立。详见 references/lifecycle-runtime.md。
 
 反复修改、返修或重试必须在独立迭代 worktree 中完成；阶段 branch 本身不提供工作目录隔离。先创建 workspace attempt，在其中修改并运行验证命令，通过后才可晋级到阶段目标 branch。失败的 attempt 保留原目录、分支和记录；从可信基线另起新 attempt，不覆盖失败现场。

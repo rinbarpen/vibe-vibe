@@ -1,9 +1,6 @@
 ---
 name: fund-review
 description: 基金本子评审专家技能。整合同行评审、逻辑审计及基金合规性检查能力，负责“毒舌”评审与修改建议。
-dependencies:
-  - skills/claude-scientific-skills/scientific-skills/peer-review/SKILL.md
-  - skills/claude-scientific-skills/scientific-skills/research-grants/SKILL.md
 ---
 
 # 基金本子评审专家 (Fund Review)

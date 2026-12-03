@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "topology": "distributed",
+  "parallelism": 3,
+  "subsystems": [
+    {"id": "order", "owner": "订单组", "responsibility": "确认订单与协调预约", "node": "order-api", "owned_data": ["orders"]},
+    {"id": "inventory", "owner": "库存组", "responsibility": "管理商品可用量和保留量", "node": "inventory-api", "owned_data": ["reservations"]},
+    {"id": "notifications", "owner": "消息组", "responsibility": "消费确认事件并发出通知", "node": "message-worker", "owned_data": ["notification-deliveries"]}
+  ],
+  "interfaces": [
+    {
+      "id": "reserve",
+      "provider": "inventory",
+      "consumer": "order",
+      "contract": "contracts/reservation.openapi.json",
+      "compatibility": "先扩展可选字段；订单新旧客户端共同验证",
+      "failure_handling": "超时则保持待确认；按同一业务操作标识查询或在预算内重试",
+      "test": "库存并行预约和订单超时后恢复的契约测试"
+    },
+    {
+      "id": "confirmed",
+      "provider": "order",
+      "consumer": "notifications",
+      "contract": "contracts/order-confirmed.schema.json",
+      "compatibility": "消费者接受兼容扩展；破坏性变更走独立版本",
+      "failure_handling": "重复投递不重复通知；消费者暂时离线不影响订单确认",
+      "test": "混合版本、重复投递和消费者重启集成测试"
+    }
+  ],
+  "packages": [
+    {"id": "reservation-contract", "subsystem": "inventory", "owner": "架构协调者", "after": [], "writes": ["contracts/reservation.openapi.json"], "locks": [], "acceptance": "双方证据核对契约并通过示例校验", "rollback": "恢复冻结前版本"},
+    {"id": "notification-contract", "subsystem": "order", "owner": "消息组", "after": [], "writes": ["contracts/order-confirmed.schema.json"], "locks": [], "acceptance": "旧消费者兼容测试通过", "rollback": "保留旧事件版本"},
+    {"id": "inventory-implementation", "subsystem": "inventory", "owner": "库存组", "after": ["reservation-contract"], "writes": ["services/inventory"], "locks": [], "acceptance": "并发预约不出现负库存", "rollback": "恢复上一预约实现，保留已确认记录"},
+    {"id": "order-implementation", "subsystem": "order", "owner": "订单组", "after": ["reservation-contract", "notification-contract"], "writes": ["services/order"], "locks": [], "acceptance": "超时后状态正确且确认只产生一次稳定事件", "rollback": "关闭候选路由并核对待确认订单"},
+    {"id": "notification-implementation", "subsystem": "notifications", "owner": "消息组", "after": ["notification-contract"], "writes": ["services/notification"], "locks": [], "acceptance": "重复投递和重启后不重复通知", "rollback": "切回旧消费者并核对处理游标"},
+    {"id": "integration", "subsystem": "order", "owner": "集成验证者", "after": ["inventory-implementation", "order-implementation", "notification-implementation"], "writes": ["tests/integration"], "locks": ["integration-environment"], "acceptance": "验证两个契约的混合版本并演练恢复", "rollback": "恢复测试环境上一已知版本并复测"}
+  ]
+}

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1572" height="1594" viewBox="0 0 1572 1594" role="img" aria-labelledby="workflow-title workflow-description">
+  <title id="workflow-title">研究 Wiki 的可追溯证据回写</title>
+  <desc id="workflow-description">ARIS 保存研究知识；证据索引记录精确来源、适用范围与负结果。全生命周期仍由既有项目记录管理。 设计规范示意，不代表实时运行状态。左侧 AI 执行，中间 AI 判定与校验，右侧人工决策；橙色虚线表示返工。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker><marker id="rework-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#c2410c"/></marker></defs>
+  <g font-family="system-ui, -apple-system, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" fill="#0f172a">
+    <rect width="1572" height="1594" fill="#ffffff"/>
+    <text x="28" y="38" font-size="26" font-weight="700">研究 Wiki 的可追溯证据回写</text>
+    <text x="28" y="70" font-size="14" fill="#475569">ARIS 保存研究知识；证据索引记录精确来源、适用范围与负结果。全生命周期仍由既有项目记录管理。</text>
+    <text x="28" y="94" font-size="13" fill="#64748b">设计规范 · 静态流程示意，不代表执行状态 · 实线：正常流转；橙色虚线：返工</text>
+    <rect x="20" y="128" width="400" height="1400" rx="14" fill="#f8faff" stroke="#e2e8f0"/>
+    <text x="220" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 自主执行</text>
+    <rect x="430" y="128" width="400" height="1400" rx="14" fill="#f6fbf9" stroke="#e2e8f0"/>
+    <text x="630" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 判定 / 校验与起止</text>
+    <rect x="840" y="128" width="400" height="1400" rx="14" fill="#fffbf5" stroke="#e2e8f0"/>
+    <text x="1040" y="157" text-anchor="middle" font-size="16" font-weight="700">人工决策门</text>
+    <path data-from="check" data-to="checkpoint" d="M 630.0,872 V 915.0 H 24 V 1134 H 220.0 V 1158" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="checkpoint" data-to="done" d="M 220.0,1272 V 1315.0 H 630.0 V 1358" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="record" data-to="check" d="M 220.0,672 V 715.0 H 630.0 V 758" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="reuse" data-to="record" d="M 220.0,472 V 515.0 H 220.0 V 558" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="start" data-to="reuse" d="M 630.0,272 V 315.0 H 220.0 V 358" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="check" data-to="repair" d="M 810,815.0 H 1270 V 935 H 220.0 V 958" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="repair" data-to="record" d="M 400,1015.0 H 1296 V 535 H 220.0 V 558" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <g id="node-start" data-kind="terminal" data-row="0">
+      <title>取得阶段性研究产物 — 正式论文、想法、实验记录或已整理的主张。</title>
+      <rect x="450" y="178" width="360" height="94" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="202" font-size="12" fill="#475569" font-weight="700">起点 / 交付</text>
+      <text x="466" y="228" font-size="18" font-weight="700">取得阶段性研究产物</text>
+      <text x="466" y="252" font-size="14" fill="#334155">正式论文、想法、实验记录或已整理的主张。</text>
+    </g>
+    <g id="node-reuse" data-kind="ai" data-row="1">
+      <title>读取 ARIS 并回到原件 — 查询现有 Wiki、query pack 与负结果，不把摘要当原始引用。</title>
+      <rect x="40" y="358" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="382" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="408" font-size="18" font-weight="700">读取 ARIS 并回到原件</text>
+      <text x="56" y="432" font-size="14" fill="#334155">查询现有 Wiki、query pack 与负结果，不把摘</text>
+      <text x="56" y="452" font-size="14" fill="#334155">要当原始引用。</text>
+    </g>
+    <g id="node-record" data-kind="ai" data-row="2">
+      <title>登记关系与证据 — 知识关系沿 ARIS 维护；结论回写按主张关联原始文件、行号和哈希。</title>
+      <rect x="40" y="558" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="582" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="608" font-size="18" font-weight="700">登记关系与证据</text>
+      <text x="56" y="632" font-size="14" fill="#334155">知识关系沿 ARIS 维护；结论回写按主张关联原</text>
+      <text x="56" y="652" font-size="14" fill="#334155">始文件、行号和哈希。</text>
+    </g>
+    <g id="node-check" data-kind="check" data-row="3">
+      <title>核实可追溯性和范围 — 验证路径、行号、原字节；独立检查结论的适用范围及证明与实验状态。</title>
+      <rect x="450" y="758" width="360" height="114" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="782" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="808" font-size="18" font-weight="700">核实可追溯性和范围</text>
+      <text x="466" y="832" font-size="14" fill="#334155">验证路径、行号、原字节；独立检查结论的适用</text>
+      <text x="466" y="852" font-size="14" fill="#334155">范围及证明与实验状态。</text>
+    </g>
+    <g id="node-repair" data-kind="ai" data-row="4">
+      <title>核查漂移或恢复原件 — 源变更时重查实际事实；无有效证据时保留未验证，不刷新哈希冒充校验。</title>
+      <rect x="40" y="958" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="982" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="1008" font-size="18" font-weight="700">核查漂移或恢复原件</text>
+      <text x="56" y="1032" font-size="14" fill="#334155">源变更时重查实际事实；无有效证据时保留未验</text>
+      <text x="56" y="1052" font-size="14" fill="#334155">证，不刷新哈希冒充校验。</text>
+    </g>
+    <g id="node-checkpoint" data-kind="ai" data-row="5">
+      <title>回到现有阶段检查点 — 提交当前证据与适用边界；新一轮检索同时保留负结果。</title>
+      <rect x="40" y="1158" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="1182" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="1208" font-size="18" font-weight="700">回到现有阶段检查点</text>
+      <text x="56" y="1232" font-size="14" fill="#334155">提交当前证据与适用边界；新一轮检索同时保留</text>
+      <text x="56" y="1252" font-size="14" fill="#334155">负结果。</text>
+    </g>
+    <g id="node-done" data-kind="terminal" data-row="6">
+      <title>可检索的研究上下文 — 交给 Writing Plan 或下一轮选题；公开引用另走投稿审计。</title>
+      <rect x="450" y="1358" width="360" height="114" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="1382" font-size="12" fill="#475569" font-weight="700">起点 / 交付</text>
+      <text x="466" y="1408" font-size="18" font-weight="700">可检索的研究上下文</text>
+      <text x="466" y="1432" font-size="14" fill="#334155">交给 Writing Plan 或下一轮选题；公开引用另</text>
+      <text x="466" y="1452" font-size="14" fill="#334155">走投稿审计。</text>
+    </g>
+    <rect x="387.5" y="893.0" width="75.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="425.0" y="906.0" text-anchor="middle" font-size="12" fill="#64748b">完整性复核</text>
+    <rect x="381.0" y="1293.0" width="88.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="425.0" y="1306.0" text-anchor="middle" font-size="12" fill="#64748b">保留作用范围</text>
+    <rect x="394.0" y="693.0" width="62.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="425.0" y="706.0" text-anchor="middle" font-size="12" fill="#64748b">初步证据</text>
+    <rect x="227.0" y="493.0" width="75.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="232.0" y="506.0" text-anchor="start" font-size="12" fill="#64748b">从原件回填</text>
+    <rect x="394.0" y="293.0" width="62.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="425.0" y="306.0" text-anchor="middle" font-size="12" fill="#64748b">定位输入</text>
+    <rect x="1275" y="862.0" width="101.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="1280" y="875.0" text-anchor="start" font-size="12" fill="#c2410c">漂移或范围错误</text>
+    <rect x="1301" y="762.0" width="75.0" height="17" rx="3" fill="#ffffff"/>
+    <text x="1306" y="775.0" text-anchor="start" font-size="12" fill="#c2410c">修复后重查</text>
+    <text x="28" y="1568" font-size="12" fill="#64748b">schema_version: 1 · 人工节点必须定义介入条件与恢复位置 · 修改 JSON 后重新生成并执行 --check</text>
+  </g>
+</svg>

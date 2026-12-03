@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>变更评审台 · Vibe UI</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#review">跳至提案详情</a>
+  <header class="masthead">
+    <div><span class="mark" aria-hidden="true">V</span><strong>变更评审台</strong></div>
+    <span class="demo-label">本地演示</span>
+  </header>
+  <main>
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">VIBE / WORKSPACE</p>
+        <h1>评审队列</h1>
+      </div>
+      <p id="queue-summary"></p>
+    </div>
+    <div class="workspace">
+      <nav aria-label="提案队列">
+        <h2>提案</h2>
+        <ul id="queue"></ul>
+      </nav>
+      <article id="review" aria-labelledby="review-title" tabindex="-1">
+        <header class="review-header">
+          <div>
+            <p id="review-reference" class="eyebrow"></p>
+            <h2 id="review-title"></h2>
+          </div>
+          <span id="review-status" class="status-tag"></span>
+        </header>
+        <dl class="review-facts">
+          <div><dt>拟改内容</dt><dd id="review-change"></dd></div>
+          <div><dt>影响范围</dt><dd id="review-scope"></dd></div>
+        </dl>
+        <details>
+          <summary>证据与恢复</summary>
+          <p id="review-evidence"></p>
+          <p id="review-resume"></p>
+        </details>
+        <p id="decision-result" class="decision-result" hidden></p>
+        <div id="actions" class="actions" hidden>
+          <button type="button" data-decision="revise">请求调整</button>
+          <button type="button" data-decision="approve" class="primary">同意提案</button>
+        </div>
+      </article>
+    </div>
+    <p id="notice" role="status" aria-atomic="true"></p>
+    <noscript>此演示需要 JavaScript 才能显示提案和记录决定。</noscript>
+  </main>
+  <dialog id="decision-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-effect">
+    <form id="decision-form">
+      <p id="dialog-revision" class="eyebrow"></p>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-effect"></p>
+      <label for="decision-note" id="note-label">说明</label>
+      <textarea id="decision-note" maxlength="240" rows="3" aria-describedby="dialog-error"></textarea>
+      <p id="dialog-error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" id="cancel-decision" autofocus>取消</button>
+        <button type="submit" class="primary">记录决定</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

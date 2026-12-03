@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "title": "原型与首轮系统设计",
+  "description": "从讨论开始留档；按用户选择制作原型；详细设计确认后直接拆分。",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "提出项目目标",
+      "kind": "terminal",
+      "row": 0,
+      "detail": "读取已有资料并从首轮讨论留档。"
+    },
+    {
+      "id": "draft",
+      "label": "AI 提出方向草案",
+      "kind": "ai",
+      "row": 1,
+      "detail": "范围、用户任务、必选与可选、风险和假设。"
+    },
+    {
+      "id": "choose",
+      "label": "用户反馈并选下一步",
+      "kind": "human",
+      "row": 2,
+      "detail": "确认方向和分类，选择原型、直接设计或继续讨论。",
+      "trigger": "方向与必选范围需要用户决定。",
+      "resume": "选择原型或设计；调整则回草案；未答复保持等待。"
+    },
+    {
+      "id": "wait",
+      "label": "记录等待与恢复点",
+      "kind": "check",
+      "row": 3,
+      "detail": "只暂停依赖决定的工作，不将沉默视为通过。"
+    },
+    {
+      "id": "prototype",
+      "label": "按选择制作原型",
+      "kind": "ai",
+      "row": 4,
+      "detail": "体验、技术或组合；真实和模拟证据分开。"
+    },
+    {
+      "id": "design",
+      "label": "AI 整体详细设计",
+      "kind": "ai",
+      "row": 5,
+      "detail": "系统边界、接口、数据归属、可行性、风险与回退。"
+    },
+    {
+      "id": "review",
+      "label": "用户确认设计版本",
+      "kind": "human",
+      "row": 6,
+      "detail": "未确认不开发；变更关键范围需重新决定。",
+      "trigger": "详细设计需要整体审阅。",
+      "resume": "确认后拆分；要求调整则回设计；取消按约定回退。"
+    },
+    {
+      "id": "split",
+      "label": "AI 拆分并交接实施",
+      "kind": "ai",
+      "row": 7,
+      "detail": "确定依赖、验收、并行写入范围及 Git 记录。"
+    },
+    {
+      "id": "rollback",
+      "label": "回退并核验",
+      "kind": "check",
+      "row": 8,
+      "detail": "只恢复本次范围，保留已有工作与决定。"
+    },
+    {
+      "id": "done",
+      "label": "交接当前事实",
+      "kind": "terminal",
+      "row": 9,
+      "detail": "记录确认版本、任务和证据；设计不等于已实现。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "draft",
+      "label": "记录目标",
+      "kind": "normal"
+    },
+    {
+      "from": "draft",
+      "to": "choose",
+      "label": "方向草案",
+      "kind": "normal"
+    },
+    {
+      "from": "choose",
+      "to": "draft",
+      "label": "修改草案",
+      "kind": "rework"
+    },
+    {
+      "from": "choose",
+      "to": "wait",
+      "label": "尚未决定",
+      "kind": "normal"
+    },
+    {
+      "from": "wait",
+      "to": "choose",
+      "label": "收到答复",
+      "kind": "rework"
+    },
+    {
+      "from": "choose",
+      "to": "prototype",
+      "label": "选择原型",
+      "kind": "normal"
+    },
+    {
+      "from": "choose",
+      "to": "design",
+      "label": "直接设计",
+      "kind": "normal"
+    },
+    {
+      "from": "prototype",
+      "to": "design",
+      "label": "记录证据与未验证项",
+      "kind": "normal"
+    },
+    {
+      "from": "design",
+      "to": "review",
+      "label": "统一审阅",
+      "kind": "normal"
+    },
+    {
+      "from": "review",
+      "to": "design",
+      "label": "调整设计",
+      "kind": "rework"
+    },
+    {
+      "from": "review",
+      "to": "wait",
+      "label": "等待确认",
+      "kind": "normal"
+    },
+    {
+      "from": "review",
+      "to": "split",
+      "label": "确认后直接拆分",
+      "kind": "normal"
+    },
+    {
+      "from": "review",
+      "to": "rollback",
+      "label": "取消并撤回",
+      "kind": "normal"
+    },
+    {
+      "from": "rollback",
+      "to": "done",
+      "label": "核实恢复",
+      "kind": "normal"
+    },
+    {
+      "from": "split",
+      "to": "done",
+      "label": "关联版本与任务",
+      "kind": "normal"
+    }
+  ]
+}

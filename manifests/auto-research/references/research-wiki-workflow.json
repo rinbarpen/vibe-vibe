@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "title": "研究 Wiki 的可追溯证据回写",
+  "description": "ARIS 保存研究知识；证据索引记录精确来源、适用范围与负结果。全生命周期仍由既有项目记录管理。",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "取得阶段性研究产物",
+      "kind": "terminal",
+      "row": 0,
+      "detail": "正式论文、想法、实验记录或已整理的主张。"
+    },
+    {
+      "id": "reuse",
+      "label": "读取 ARIS 并回到原件",
+      "kind": "ai",
+      "row": 1,
+      "detail": "查询现有 Wiki、query pack 与负结果，不把摘要当原始引用。"
+    },
+    {
+      "id": "record",
+      "label": "登记关系与证据",
+      "kind": "ai",
+      "row": 2,
+      "detail": "知识关系沿 ARIS 维护；结论回写按主张关联原始文件、行号和哈希。"
+    },
+    {
+      "id": "check",
+      "label": "核实可追溯性和范围",
+      "kind": "check",
+      "row": 3,
+      "detail": "验证路径、行号、原字节；独立检查结论的适用范围及证明与实验状态。"
+    },
+    {
+      "id": "repair",
+      "label": "核查漂移或恢复原件",
+      "kind": "ai",
+      "row": 4,
+      "detail": "源变更时重查实际事实；无有效证据时保留未验证，不刷新哈希冒充校验。"
+    },
+    {
+      "id": "checkpoint",
+      "label": "回到现有阶段检查点",
+      "kind": "ai",
+      "row": 5,
+      "detail": "提交当前证据与适用边界；新一轮检索同时保留负结果。"
+    },
+    {
+      "id": "done",
+      "label": "可检索的研究上下文",
+      "kind": "terminal",
+      "row": 6,
+      "detail": "交给 Writing Plan 或下一轮选题；公开引用另走投稿审计。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "reuse",
+      "label": "定位输入",
+      "kind": "normal"
+    },
+    {
+      "from": "reuse",
+      "to": "record",
+      "label": "从原件回填",
+      "kind": "normal"
+    },
+    {
+      "from": "record",
+      "to": "check",
+      "label": "初步证据",
+      "kind": "normal"
+    },
+    {
+      "from": "check",
+      "to": "repair",
+      "label": "漂移或范围错误",
+      "kind": "rework"
+    },
+    {
+      "from": "repair",
+      "to": "record",
+      "label": "修复后重查",
+      "kind": "rework"
+    },
+    {
+      "from": "check",
+      "to": "checkpoint",
+      "label": "完整性复核",
+      "kind": "normal"
+    },
+    {
+      "from": "checkpoint",
+      "to": "done",
+      "label": "保留作用范围",
+      "kind": "normal"
+    }
+  ]
+}

@@ -668,3 +668,19 @@ def test_abbreviated_skill_name_reuses_resolved_canonical_provenance(repo, targe
     ok(cli(repo, "update", "skill", "dem", target))
     assert (target / ".agents/skills/demo/SKILL.md").read_text() == "# Pinned v2\n"
     assert records(target)["skills"]["demo"]["source"] == "manifests/office/skills/demo"
+
+
+def test_fund_manifest_update_installs_missing_required_skill_and_restores(repo, target):
+    manifest = repo / 'manifests/fund-proposal'
+    write(manifest / 'AGENTS.md', '# Fund\n')
+    write(manifest / 'skills.txt', 'fund-review\n')
+    write(manifest / 'skills/fund-review/SKILL.md', '# Review\n')
+    write(target / 'AGENTS.md', '# Old fund\n')
+    result = cli(repo, 'update', 'manifest', 'fund-proposal', target)
+    ok(result)
+    assert (target / '.agents/skills/fund-review/SKILL.md').read_text() == '# Review\n'
+    restore = backups(target)[-1]
+    result = subprocess.run([sys.executable, str(restore)], text=True, capture_output=True)
+    ok(result)
+    assert not (target / '.agents/skills/fund-review').exists()
+    assert (target / 'AGENTS.md').read_text() == '# Old fund\n'

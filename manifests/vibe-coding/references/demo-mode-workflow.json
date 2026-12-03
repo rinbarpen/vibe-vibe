@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "title": "Demo 展示与反馈处理",
+  "description": "内部评审、真实演示、准备门和已确认范围缺陷的修复。",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "接收 Demo 请求",
+      "kind": "terminal",
+      "row": 0,
+      "detail": "默认内部评审，记录版本、环境与受众。"
+    },
+    {
+      "id": "inspect",
+      "label": "检查现有演示资源",
+      "kind": "ai",
+      "row": 1,
+      "detail": "确定路径、数据与限制；记录 Git 状态。"
+    },
+    {
+      "id": "route",
+      "label": "资源是否足够",
+      "kind": "check",
+      "row": 2,
+      "detail": "不足时提出新增方案；足够直接演示。"
+    },
+    {
+      "id": "decision",
+      "label": "决定新增演示资源",
+      "kind": "human",
+      "row": 3,
+      "detail": "确认隔离、真实与模拟、文件及清理方案。",
+      "trigger": "需要新增演示数据或入口。",
+      "resume": "同意或调整后准备；未答复等待；取消按范围回退。"
+    },
+    {
+      "id": "waiting",
+      "label": "记录等待范围",
+      "kind": "check",
+      "row": 4,
+      "detail": "仅暂停受决定影响的操作。"
+    },
+    {
+      "id": "prepare",
+      "label": "按决定准备",
+      "kind": "ai",
+      "row": 5,
+      "detail": "隔离演示数据，保留真实与模拟区别。"
+    },
+    {
+      "id": "demo",
+      "label": "实际操作并如实展示",
+      "kind": "ai",
+      "row": 6,
+      "detail": "失败也展示；缺环境记录未展示内容。"
+    },
+    {
+      "id": "feedback",
+      "label": "分类与拆分反馈",
+      "kind": "ai",
+      "row": 7,
+      "detail": "关联版本；区分缺陷、新建议与待决定事项。"
+    },
+    {
+      "id": "scope",
+      "label": "核对变更范围",
+      "kind": "check",
+      "row": 8,
+      "detail": "已确认范围缺陷自动修复；新增范围等待决定。"
+    },
+    {
+      "id": "repair",
+      "label": "修复并重测",
+      "kind": "ai",
+      "row": 9,
+      "detail": "记录修复、验证与剩余问题。"
+    },
+    {
+      "id": "rollback",
+      "label": "清理或回退并核验",
+      "kind": "check",
+      "row": 10,
+      "detail": "只处理本次资源，保留用户内容。"
+    },
+    {
+      "id": "done",
+      "label": "交付实际结果",
+      "kind": "terminal",
+      "row": 11,
+      "detail": "记录演示、反馈、修复和未解决项。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "inspect",
+      "label": "开始留档",
+      "kind": "normal"
+    },
+    {
+      "from": "inspect",
+      "to": "route",
+      "label": "检查条件",
+      "kind": "normal"
+    },
+    {
+      "from": "route",
+      "to": "demo",
+      "label": "资源足够",
+      "kind": "normal"
+    },
+    {
+      "from": "route",
+      "to": "decision",
+      "label": "需新增数据或入口",
+      "kind": "normal"
+    },
+    {
+      "from": "decision",
+      "to": "waiting",
+      "label": "未回答",
+      "kind": "normal"
+    },
+    {
+      "from": "waiting",
+      "to": "decision",
+      "label": "获得回答",
+      "kind": "rework"
+    },
+    {
+      "from": "decision",
+      "to": "prepare",
+      "label": "同意或调整",
+      "kind": "normal"
+    },
+    {
+      "from": "decision",
+      "to": "rollback",
+      "label": "取消且需恢复",
+      "kind": "normal"
+    },
+    {
+      "from": "prepare",
+      "to": "demo",
+      "label": "准备完成",
+      "kind": "normal"
+    },
+    {
+      "from": "demo",
+      "to": "feedback",
+      "label": "如实记录",
+      "kind": "normal"
+    },
+    {
+      "from": "feedback",
+      "to": "scope",
+      "label": "分类拆分",
+      "kind": "normal"
+    },
+    {
+      "from": "scope",
+      "to": "repair",
+      "label": "已确认范围缺陷",
+      "kind": "normal"
+    },
+    {
+      "from": "scope",
+      "to": "decision",
+      "label": "新范围待决定",
+      "kind": "rework"
+    },
+    {
+      "from": "scope",
+      "to": "done",
+      "label": "无修复或等待决定",
+      "kind": "normal"
+    },
+    {
+      "from": "repair",
+      "to": "repair",
+      "label": "失败返工",
+      "kind": "rework"
+    },
+    {
+      "from": "repair",
+      "to": "done",
+      "label": "重测并留痕",
+      "kind": "normal"
+    },
+    {
+      "from": "rollback",
+      "to": "done",
+      "label": "恢复已核验",
+      "kind": "normal"
+    }
+  ]
+}

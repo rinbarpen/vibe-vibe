@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "example": true,
+  "module": "inventory-search",
+  "environment": "示例：相同测试机器、编译配置和并发度",
+  "workload": "示例：同一去标识数据集、并发 8，固定预热和采样窗口",
+  "profile": "示例：剖析显示热路径反复线性扫描；数值均为合成",
+  "metrics": [
+    {"id": "p95-latency", "unit": "ms", "direction": "lower", "budget": 40, "max_regression_pct": 0},
+    {"id": "throughput", "unit": "rows/s", "direction": "higher", "budget": 10000, "max_regression_pct": 0},
+    {"id": "peak-memory", "unit": "MiB", "direction": "lower", "budget": 128, "max_regression_pct": 10}
+  ],
+  "baseline": {
+    "revision": "example-before",
+    "command": "示例：bench inventory-search --concurrency 8",
+    "correctness": {"passed": true, "evidence": "合成示例；真实使用时填基线测试输出"},
+    "measurements": {"p95-latency": [49, 51, 50], "throughput": [9000, 9200, 9100], "peak-memory": [100, 101, 102]}
+  },
+  "candidate": {
+    "revision": "example-after",
+    "command": "示例：bench inventory-search --concurrency 8",
+    "correctness": {"passed": true, "evidence": "合成示例；真实使用时填同一行为断言与候选测试输出"},
+    "measurements": {"p95-latency": [33, 35, 34], "throughput": [14000, 14100, 14200], "peak-memory": [105, 106, 107]}
+  }
+}

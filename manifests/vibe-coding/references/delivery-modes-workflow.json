@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "title": "四种交付模式与留痕",
+  "description": "按本轮目的选模式；可视化按任务选择，默认关闭。Git 与文档留痕对全部模式生效。",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "本轮请求",
+      "kind": "terminal",
+      "row": 0,
+      "detail": "区分讨论、展示、功能变化与内部结构改进。"
+    },
+    {
+      "id": "route",
+      "label": "确认模式与 Git 任务范围",
+      "kind": "ai",
+      "row": 1,
+      "detail": "四种模式择一，非顺序阶段；核对基线，复用或隔离分支。"
+    },
+    {
+      "id": "design",
+      "label": "原型与首轮系统设计",
+      "kind": "ai",
+      "row": 2,
+      "detail": "可逆原型、方案取舍、边界与待决定事项。"
+    },
+    {
+      "id": "demo",
+      "label": "Demo 展示",
+      "kind": "ai",
+      "row": 3,
+      "detail": "固定演示版本、环境与数据；演练并记反馈。"
+    },
+    {
+      "id": "implement",
+      "label": "功能实现与更新",
+      "kind": "ai",
+      "row": 4,
+      "detail": "按需求增量实现；测试、兼容与回退。"
+    },
+    {
+      "id": "refactor",
+      "label": "重构",
+      "kind": "ai",
+      "row": 5,
+      "detail": "先定不变量，分段改结构，跑前后对照。"
+    },
+    {
+      "id": "verify",
+      "label": "独立核对交付条件",
+      "kind": "check",
+      "row": 6,
+      "detail": "验证失败返原任务；只在必要时等待人。"
+    },
+    {
+      "id": "visual",
+      "label": "可选：生成交流视图",
+      "kind": "ai",
+      "row": 7,
+      "detail": "只在任务明确启用后生成；默认关闭；不代替验收。"
+    },
+    {
+      "id": "human",
+      "label": "决定方向或高影响取舍",
+      "kind": "human",
+      "row": 8,
+      "detail": "依据当前证据和范围作决定；沉默不等于同意。",
+      "trigger": "首轮设计方向、新范围或约定的高影响选择。",
+      "resume": "同意/调整：记录决定与范围后回到核验；取消：按任务边界处理。"
+    },
+    {
+      "id": "waiting",
+      "label": "记录等待范围与恢复点",
+      "kind": "check",
+      "row": 9,
+      "detail": "只暂停依赖该决定的动作；继续独立任务。"
+    },
+    {
+      "id": "record",
+      "label": "提交并留痕",
+      "kind": "ai",
+      "row": 11,
+      "detail": "默认以文字交接，保存本地分支、证据、真实决定和后续。"
+    },
+    {
+      "id": "rollback",
+      "label": "撤回本轮并复验",
+      "kind": "ai",
+      "row": 10,
+      "detail": "只回退本轮；保留已存在的工作和决策记录。"
+    },
+    {
+      "id": "done",
+      "label": "交接当前事实",
+      "kind": "terminal",
+      "row": 12,
+      "detail": "区分已验证、取消及回退；新的模式另列任务。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "route",
+      "label": "确认本轮目标",
+      "kind": "normal"
+    },
+    {
+      "from": "route",
+      "to": "design",
+      "label": "按目标择一",
+      "kind": "normal"
+    },
+    {
+      "from": "route",
+      "to": "demo",
+      "label": "按目标择一",
+      "kind": "normal"
+    },
+    {
+      "from": "route",
+      "to": "implement",
+      "label": "按目标择一",
+      "kind": "normal"
+    },
+    {
+      "from": "route",
+      "to": "refactor",
+      "label": "按目标择一",
+      "kind": "normal"
+    },
+    {
+      "from": "design",
+      "to": "verify",
+      "label": "原型与取舍",
+      "kind": "normal"
+    },
+    {
+      "from": "demo",
+      "to": "verify",
+      "label": "演练",
+      "kind": "normal"
+    },
+    {
+      "from": "implement",
+      "to": "verify",
+      "label": "行为验收",
+      "kind": "normal"
+    },
+    {
+      "from": "refactor",
+      "to": "verify",
+      "label": "不变量对照",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "route",
+      "label": "技术返工：回原模式",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "record",
+      "label": "按任务选择交流形式",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "visual",
+      "label": "按任务选择交流形式",
+      "kind": "normal"
+    },
+    {
+      "from": "visual",
+      "to": "record",
+      "label": "无需新决定",
+      "kind": "normal"
+    },
+    {
+      "from": "visual",
+      "to": "human",
+      "label": "需要针对当前版本决定",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "human",
+      "label": "无需视图亦可决定",
+      "kind": "normal"
+    },
+    {
+      "from": "human",
+      "to": "waiting",
+      "label": "等待答复",
+      "kind": "normal"
+    },
+    {
+      "from": "waiting",
+      "to": "human",
+      "label": "收到有效答复",
+      "kind": "rework"
+    },
+    {
+      "from": "human",
+      "to": "verify",
+      "label": "同意或调整：回核验",
+      "kind": "rework"
+    },
+    {
+      "from": "human",
+      "to": "rollback",
+      "label": "取消且需撤回",
+      "kind": "normal"
+    },
+    {
+      "from": "rollback",
+      "to": "record",
+      "label": "核对恢复，保留留痕",
+      "kind": "normal"
+    },
+    {
+      "from": "record",
+      "to": "done",
+      "label": "交付记录与如实结果",
+      "kind": "normal"
+    }
+  ]
+}

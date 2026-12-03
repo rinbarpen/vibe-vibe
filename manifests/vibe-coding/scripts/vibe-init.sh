@@ -235,7 +235,24 @@ for asset in references/codegraph-workflow.json references/codegraph-workflow.sv
   scripts/structure_contract.py \
   scripts/structure_imports.py \
   scripts/structure_check.py \
-  scripts/vibe-quality-gate.sh; do
+  scripts/vibe-quality-gate.sh \
+  references/demo-mode.md references/demo-mode-workflow.json references/demo-mode-workflow.svg \
+  references/design-mode.md references/design-mode-workflow.json references/design-mode-workflow.svg \
+  references/delivery-modes.md references/delivery-modes-workflow.json references/delivery-modes-workflow.svg \
+  references/delivery-mode.example.json scripts/delivery_mode.py \
+  references/product-discovery.md scripts/product_discovery.py \
+  templates/product-ui/START-HERE.md templates/product-ui/DESIGN.md \
+  templates/product-ui/discovery.md templates/product-ui/behavior.example.json \
+  templates/product-ui/index.html templates/product-ui/styles.css \
+  templates/product-ui/app.js references/docs-lifecycle.md \
+  references/docs-lifecycle.example.json references/docs-lifecycle-workflow.json \
+  references/docs-lifecycle-workflow.svg scripts/docs_lifecycle.py \
+  references/complex-systems.md references/complex-systems.example.json \
+  references/complex-systems-workflow.json references/complex-systems-workflow.svg \
+  references/performance-modules.md references/performance-modules.example.json \
+  references/sensitive-modules.md references/sensitive-modules.example.json \
+  scripts/architecture_delivery.py scripts/performance_module_demo.py references/git-task-plan.example.json \
+  references/git-change-record.example.md scripts/git_task_plan.py; do
   copy_file "$MANIFEST_DIR/$asset" "$TARGET/$asset"
 done
 
@@ -380,7 +397,7 @@ if [[ -d "$MANIFEST_DIR/references/decision-trees" ]]; then
 fi
 
 # Keep relative workflow links valid in legacy reference/command guides.
-for asset in git-collaboration-workflow.json git-collaboration-workflow.svg; do
+for asset in git-collaboration-workflow.json git-collaboration-workflow.svg git-task-plan.example.json git-change-record.example.md; do
   copy_file "$MANIFEST_DIR/references/$asset" "$TARGET/.cursor/references/$asset"
 done
 

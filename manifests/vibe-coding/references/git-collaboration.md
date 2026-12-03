@@ -39,6 +39,21 @@ git branch -d feat/search
 
 已有本地维护 hook 按项目约定使用；模板的可选 POSIX `vibe-post-commit.sh` 默认也不查询 GitHub。只有显式 `--hosted-github` 才执行它的 GitHub 状态查询；安装了 `gh` 本身不启用远程逻辑，Windows 的本地流程不依赖该 shell helper。
 
+## 并行拆分与变更记录
+
+先按验收结果拆分任务，再为每个任务标明写入路径。只把**无依赖且写入范围不重叠**的任务放在同一批：共享配置交给集成任务统一修改，下游等上游验收且合入基线后再开始。不要因 worktree 隔离就并行修改同一份接口或数据迁移。
+
+复制 [任务计划示例](git-task-plan.example.json) 并替换本地基线分支、任务 ID 和仓库相对写入路径。指定一个已存在、无链接且位于现有工作区之外的 worktree 父目录。先预览，核对任务范围和返回的完整 `base_sha`，再应用：
+
+```bash
+python3 scripts/git_task_plan.py ./tasks.json --worktree-root ../project-worktrees
+python3 scripts/git_task_plan.py ./tasks.json --worktree-root ../project-worktrees --apply --expect-base FULL_BASE_SHA
+```
+
+工具从同一个已核对的本地 SHA 创建 `task/<id>` 分支和工作区，不切换当前工作区，不重置既有分支或配置跟踪关系，也不运行发布命令。写入范围用于派工冲突检查，不是权限沙箱。如果批次中途失败，它保留已建工作区并报告已完成项；先运行 `git worktree list` 和 `git branch --list 'task/*'` 核对实际状态，再只处理剩余任务。已确认属于同一任务的现有分支应直接复用，不重复创建。
+
+每个任务用 [变更记录模板](git-change-record.example.md) 关联本地变更、测试证据、产品决定和远程审阅；记录对结论有影响的摘要、出处和 SHA，不复制整段对话或凭据。下游可据此确认依赖已完成、重新审阅新提交或从明确节点恢复。
+
 ## 可选远程路径：按任务范围启用
 
 用户要求提交 PR / MR、关联 Issue 或远程合并时，使用已配置的 remote 和实际托管平台。只读预检也可显式说明意图：

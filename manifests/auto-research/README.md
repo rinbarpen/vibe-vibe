@@ -45,6 +45,17 @@ python3 scripts/render_idea_workflow.py --source references/idea-workflow.json -
 
 此图仅描述 Idea 子流程规则，不表示科研阶段已完成、文献已核验或用户已批准。完整生命周期仍以 `lifecycle/defaults.json` 为准。
 
+## 研究 Wiki 与证据回写
+
+用 ARIS Wiki 复用论文、想法和失败经验；用 [证据索引](references/research-wiki.md) 在现有研究检查点回写主张范围、原件定位和负结果。可在模板或项目根目录直接校验并查询随包的合成示例：
+
+```bash
+python3 scripts/research_wiki.py --ledger templates/RESEARCH_WIKI_LEDGER.json.example check
+python3 scripts/research_wiki.py --ledger templates/RESEARCH_WIKI_LEDGER.json.example query --relation contradicts retry
+```
+
+[证据回写工作流 SVG](references/research-wiki-workflow.svg) · [可编辑源](references/research-wiki-workflow.json)。Wiki 不替代原始证据、Writing Plan 和投稿引用审查。
+
 ## Idea 验证与迭代记录
 
 关键词相近只表示相关，判定“已做过”还要核对研究思路、机制与关键方法是否高度重合。部分实验不佳或 method 失败也不等于完整 idea 无效：逐 claim 记录已测范围、缺项和有效反证；允许按预设决定性条件提前停止，或因资源暂停，但结论严格限定范围。

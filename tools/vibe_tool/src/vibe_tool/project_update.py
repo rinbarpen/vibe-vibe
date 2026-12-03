@@ -86,10 +86,10 @@ def _copy_skill(source: Path, destination: Path) -> None:
 
 
 def _stage_skill(root: Path, info: SkillInfo, target: Path, staging: Path,
-                 data: dict) -> Change:
+                 data: dict, *, allow_missing: bool = False) -> Change:
     relative = Path(".agents/skills") / info.name
     dest = checked_path(target, relative)
-    if not dest.is_dir() or not (dest / "SKILL.md").is_file():
+    if not (allow_missing and not os.path.lexists(dest)) and (not dest.is_dir() or not (dest / "SKILL.md").is_file()):
         raise ValueError(
             f"Skill '{info.name}' is not installed in {target}. "
             f"Use: vibe add skill {info.name} {target}"
@@ -178,7 +178,7 @@ def _dependencies(root: Path, manifest, target: Path, staging: Path,
         recorded = [key for key in data["skills"] if key.lower() == name.lower()]
         if len(recorded) == 1:
             dest = checked_path(target, Path(".agents/skills") / recorded[0])
-            if not os.path.lexists(dest):
+            if not os.path.lexists(dest) and manifest.name != "fund-proposal":
                 print(f"  SKIP  {recorded[0]} (required skill is not installed)")
                 continue
         info = _recorded_skill(root, name, data)
@@ -193,11 +193,11 @@ def _dependencies(root: Path, manifest, target: Path, staging: Path,
                 continue
             info = _recorded_skill(root, info.name, data) or info
         dest = checked_path(target, Path(".agents/skills") / info.name)
-        if not os.path.lexists(dest):
+        if not os.path.lexists(dest) and manifest.name != "fund-proposal":
             print(f"  SKIP  {info.name} (required skill is not installed)")
             continue
         if info.name not in seen:
-            changes.append(_stage_skill(root, info, target, staging, data))
+            changes.append(_stage_skill(root, info, target, staging, data, allow_missing=manifest.name == "fund-proposal"))
             seen.add(info.name)
     return changes
 

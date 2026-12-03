@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "title": "文档修订、留档与复核",
+  "description": "按用途路由文档；已退役原件不可被改写，过时信号须回到事实核对。",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "收到修改或复核请求",
+      "kind": "terminal",
+      "row": 0,
+      "detail": "读者任务、当前入口、已知事实与受影响的版本。"
+    },
+    {
+      "id": "route",
+      "label": "选择写作契约并核对原件",
+      "kind": "ai",
+      "row": 1,
+      "detail": "使用项目文档、科研、体裁写作或办公路线，记录原件和改动范围。"
+    },
+    {
+      "id": "impact",
+      "label": "核对事实与影响",
+      "kind": "check",
+      "row": 2,
+      "detail": "普通修订直接继续；产品承诺、保留期或可见性变化须得到明确决定。"
+    },
+    {
+      "id": "decision",
+      "label": "负责人决定取舍",
+      "kind": "human",
+      "row": 3,
+      "detail": "核对候选处置对读者、历史材料与保留期的影响。",
+      "trigger": "产品承诺、保留期或访问范围变化。",
+      "resume": "确认后交回修订；调整返回核对；撤回则恢复。"
+    },
+    {
+      "id": "wait",
+      "label": "等待决定",
+      "kind": "check",
+      "row": 4,
+      "detail": "只暂停依赖该决定的变更；未回答不视为同意。"
+    },
+    {
+      "id": "write",
+      "label": "修订或保留历史原件",
+      "kind": "ai",
+      "row": 5,
+      "detail": "更新有效入口、库存和替代关系。档案登记日期、原因和字节哈希。"
+    },
+    {
+      "id": "verify",
+      "label": "复查读者路径和库存",
+      "kind": "check",
+      "row": 6,
+      "detail": "运行只读验证。检查日期、来源、历史版本、替代链；按路线复核实际行为。"
+    },
+    {
+      "id": "restore",
+      "label": "恢复本次修订",
+      "kind": "ai",
+      "row": 7,
+      "detail": "按独立版本记录恢复本次入口、原件与库存并重查。"
+    },
+    {
+      "id": "restore-check",
+      "label": "核对恢复范围",
+      "kind": "check",
+      "row": 8,
+      "detail": "确认本次变更已还原、他人的后续修改仍在；范围不符时重新恢复。"
+    },
+    {
+      "id": "done",
+      "label": "交付有效入口或恢复结果",
+      "kind": "terminal",
+      "row": 9,
+      "detail": "记录验证结果与剩余不确定项。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "route",
+      "label": "界定修订",
+      "kind": "normal"
+    },
+    {
+      "from": "route",
+      "to": "impact",
+      "label": "事实和范围",
+      "kind": "normal"
+    },
+    {
+      "from": "impact",
+      "to": "route",
+      "label": "事实待补",
+      "kind": "rework"
+    },
+    {
+      "from": "impact",
+      "to": "decision",
+      "label": "新取舍",
+      "kind": "normal"
+    },
+    {
+      "from": "decision",
+      "to": "wait",
+      "label": "未决定",
+      "kind": "normal"
+    },
+    {
+      "from": "wait",
+      "to": "decision",
+      "label": "收到决定",
+      "kind": "rework"
+    },
+    {
+      "from": "decision",
+      "to": "route",
+      "label": "调整",
+      "kind": "rework"
+    },
+    {
+      "from": "decision",
+      "to": "restore",
+      "label": "撤回",
+      "kind": "rework"
+    },
+    {
+      "from": "decision",
+      "to": "write",
+      "label": "确认",
+      "kind": "normal"
+    },
+    {
+      "from": "impact",
+      "to": "write",
+      "label": "既有范围",
+      "kind": "normal"
+    },
+    {
+      "from": "write",
+      "to": "verify",
+      "label": "核实修订",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "write",
+      "label": "返工",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "done",
+      "label": "检查通过",
+      "kind": "normal"
+    },
+    {
+      "from": "restore",
+      "to": "restore-check",
+      "label": "复验恢复结果",
+      "kind": "normal"
+    },
+    {
+      "from": "restore-check",
+      "to": "restore",
+      "label": "恢复范围不符",
+      "kind": "rework"
+    },
+    {
+      "from": "restore-check",
+      "to": "done",
+      "label": "恢复已验证",
+      "kind": "normal"
+    }
+  ]
+}

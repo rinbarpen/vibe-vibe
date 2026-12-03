@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "title": "复杂系统拆分与并行交付",
+  "description": "先确认功能边界、数据所有权与接口，再按依赖和资源锁分工。按实际触发条件验收分布式行为、性能和支付/认证证据。图描述规则，不表示已执行、已批准或已部署。",
+  "nodes": [
+    {"id": "start", "label": "接收跨子系统的请求", "kind": "terminal", "row": 0, "detail": "输入：目标、不变量、现有边界与运行约束。"},
+    {"id": "design", "label": "确定职责、数据与接口契约", "kind": "ai", "row": 1, "detail": "先区分业务边界与部署拓扑；记录版本兼容、故障和恢复行为。"},
+    {"id": "review_plan", "label": "验证依赖、并行范围和风险", "kind": "check", "row": 2, "detail": "从同一确认版列工作包；核对锁、路径、真实契约与各包回退。"},
+    {"id": "decision", "label": "决定新边界或高影响放行", "kind": "human", "row": 3, "detail": "冻结本次关口对应版本与证据；待决定期间只暂停相关动作。", "trigger": "新业务边界、不兼容契约、变更风险承诺或预设发布关口。", "resume": "定义阶段回到设计；发布阶段重新核对当前候选证据；取消则验证回退。"},
+    {"id": "waiting", "label": "等待实际决定", "kind": "check", "row": 4, "detail": "未收到答复不默认批准；独立工作继续。"},
+    {"id": "dispatch", "label": "按批派工并实现", "kind": "ai", "row": 5, "detail": "协调者确认依赖已验收；仅同时派发写域和共享资源互斥的工作。"},
+    {"id": "package_checks", "label": "验证工作包", "kind": "check", "row": 6, "detail": "分包证据：实际契约、边界行为和回退；按证据解锁后续工作，失败回各包。"},
+    {"id": "integration", "label": "集成及执行专项验证", "kind": "ai", "row": 7, "detail": "真实拓扑测试兼容与恢复；热点用新旧版本实测；支付和认证收集独立检查证据。"},
+    {"id": "acceptance", "label": "核对整体验收和放行条件", "kind": "check", "row": 8, "detail": "核对业务不变量、实际证据与适用的性能预算/专项审查。仅记录齐全不代替审批。"},
+    {"id": "rollback", "label": "恢复已有基线或执行补偿", "kind": "ai", "row": 9, "detail": "只恢复拥有范围；保留真实资金、身份与审计状态并按项目方案补偿。"},
+    {"id": "restore", "label": "检查恢复结果", "kind": "check", "row": 10, "detail": "核对关键行为与适用的状态；恢复失败继续调查。"},
+    {"id": "done", "label": "交付证据或确认取消", "kind": "terminal", "row": 11, "detail": "报告实际证据和未运行项；构建、部署或发布只按项目真实指令执行。"}
+  ],
+  "edges": [
+    {"from": "start", "to": "design", "label": "进入拆分设计", "kind": "normal"},
+    {"from": "design", "to": "review_plan", "label": "有可核对的边界与工作包", "kind": "normal"},
+    {"from": "review_plan", "to": "design", "label": "技术范围或依赖返工", "kind": "rework"},
+    {"from": "review_plan", "to": "decision", "label": "新的业务决定", "kind": "normal"},
+    {"from": "review_plan", "to": "dispatch", "label": "在已有约定内", "kind": "normal"},
+    {"from": "decision", "to": "waiting", "label": "未答复", "kind": "normal"},
+    {"from": "waiting", "to": "decision", "label": "收到答复并核对版本", "kind": "rework"},
+    {"from": "decision", "to": "design", "label": "定义同意或调整，重核契约", "kind": "rework"},
+    {"from": "decision", "to": "acceptance", "label": "重核放行证据", "kind": "normal"},
+    {"from": "decision", "to": "rollback", "label": "取消回退", "kind": "normal"},
+    {"from": "dispatch", "to": "package_checks", "label": "提交实现证据", "kind": "normal"},
+    {"from": "package_checks", "to": "dispatch", "label": "有就绪后继，或专项返工", "kind": "rework"},
+    {"from": "package_checks", "to": "integration", "label": "本轮依赖已验收", "kind": "normal"},
+    {"from": "integration", "to": "acceptance", "label": "提交真实集成与专项结果", "kind": "normal"},
+    {"from": "acceptance", "to": "dispatch", "label": "行为或证据不达标，交原负责人", "kind": "rework"},
+    {"from": "acceptance", "to": "decision", "label": "触发预设高影响关口", "kind": "rework"},
+    {"from": "acceptance", "to": "done", "label": "验收达标，所需决定已生效", "kind": "normal"},
+    {"from": "rollback", "to": "restore", "label": "恢复后复测", "kind": "normal"},
+    {"from": "restore", "to": "rollback", "label": "恢复失败，调查修复", "kind": "rework"},
+    {"from": "restore", "to": "done", "label": "恢复已验证", "kind": "normal"}
+  ]
+}

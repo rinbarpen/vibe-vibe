@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "task": "notification-settings",
+  "mode": "design",
+  "goal": "决定首轮提醒设置的系统边界与用户入口（演练）",
+  "git": {"branch": "task/notification-settings", "base": "0000000000000000000000000000000000000000"},
+  "state": "waiting",
+  "details": {
+    "options": "独立设置页，或在提醒列表内渐进披露；需明确各自适用用户和成本。",
+    "prototype": "用本地静态交互演练查找入口、修改与撤销，不接生产服务。",
+    "decision": "待决定采用哪条用户路径和首轮系统边界。"
+  },
+  "evidence": [],
+  "next": "用户确认方向后更新设计稿与架构决策记录；实现另开任务。"
+}

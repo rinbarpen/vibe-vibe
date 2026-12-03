@@ -58,3 +58,7 @@
 4. **分节撰写 (/draft)**: 高质量学术产出。
 5. **润色优化 (/polish)**: 提升信息密度。
 6. **毒舌评审 (/review)**: 逻辑挑刺与改进。
+
+完整工作流、人工确认及验收规则见 [AGENTS.md](AGENTS.md)。项目内流程图位于 `rules/fund-proposal/references/workflow.svg`。
+
+独立业务规则：[`rules/fund-proposal/rules/fund-proposal.md`](rules/fund-proposal/rules/fund-proposal.md)。

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "task": "在本地演示中提交一项提案决定",
+  "unit": "去重后的任务尝试（模拟）",
+  "steps": ["进入队列", "打开提案", "记录决定"],
+  "groups": [
+    {
+      "id": "first-use",
+      "min_starts": 50,
+      "target_bps": 8000,
+      "max_drop_bps": 250,
+      "baseline": {"kind": "simulated", "source": "示例 A", "window": "模拟基线", "counts": [100, 90, 79]},
+      "candidate": {"kind": "simulated", "source": "示例 B", "window": "模拟候选", "counts": [100, 93, 86]}
+    },
+    {
+      "id": "repeat-use",
+      "min_starts": 50,
+      "target_bps": 8500,
+      "max_drop_bps": 200,
+      "baseline": {"kind": "simulated", "source": "示例 C", "window": "模拟基线", "counts": [100, 98, 92]},
+      "candidate": {"kind": "simulated", "source": "示例 D", "window": "模拟候选", "counts": [100, 99, 88]}
+    }
+  ]
+}

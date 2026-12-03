@@ -1,0 +1,3 @@
+SYNTHETIC FIXTURE ONLY — not a research result.
+Baseline test harness: 40 ms. Batched test harness: 30 ms.
+Retry case in the same harness: 50 ms. The gain did not hold.

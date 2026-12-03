@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1598" height="1882" viewBox="0 0 1598 1882" role="img" aria-labelledby="workflow-title workflow-description">
+  <title id="workflow-title">基金申请书工作流</title>
+  <desc id="workflow-description">人机协作规则，不表示实际进度。 设计规范示意，不代表实时运行状态。左侧 AI 执行，中间 AI 判定与校验，右侧人工决策；橙色虚线表示返工。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker><marker id="rework-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#c2410c"/></marker></defs>
+  <g font-family="system-ui, -apple-system, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" fill="#0f172a">
+    <rect width="1598" height="1882" fill="#ffffff"/>
+    <text x="28" y="38" font-size="26" font-weight="700">基金申请书工作流</text>
+    <text x="28" y="70" font-size="14" fill="#475569">人机协作规则，不表示实际进度。</text>
+    <text x="28" y="94" font-size="13" fill="#64748b">设计规范 · 静态流程示意，不代表执行状态 · 实线：正常流转；橙色虚线：返工</text>
+    <rect x="20" y="128" width="400" height="1688" rx="14" fill="#f8faff" stroke="#e2e8f0"/>
+    <text x="220" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 自主执行</text>
+    <rect x="430" y="128" width="400" height="1688" rx="14" fill="#f6fbf9" stroke="#e2e8f0"/>
+    <text x="630" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 判定 / 校验与起止</text>
+    <rect x="840" y="128" width="400" height="1688" rx="14" fill="#fffbf5" stroke="#e2e8f0"/>
+    <text x="1040" y="157" text-anchor="middle" font-size="16" font-weight="700">人工决策门</text>
+    <path data-from="decide" data-to="outline" d="M 1040.0,726 V 769.0 H 220.0 V 812" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="draft" data-to="review" d="M 220.0,1126 V 1169.0 H 630.0 V 1212" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="evidence" data-to="decide" d="M 220.0,472 V 515.0 H 1040.0 V 558" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="final" data-to="end" d="M 1040.0,1580 V 1623.0 H 630.0 V 1666" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="outline" data-to="draft" d="M 220.0,926 V 969.0 H 220.0 V 1012" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="review" data-to="final" d="M 630.0,1326 V 1369.0 H 1040.0 V 1412" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="start" data-to="evidence" d="M 630.0,272 V 315.0 H 220.0 V 358" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="decide" data-to="evidence" d="M 1220,642.0 H 1270 V 335 H 220.0 V 358" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="final" data-to="draft" d="M 1220,1496.0 H 1296 V 989 H 220.0 V 1012" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="review" data-to="draft" d="M 810,1269.0 H 1322 V 989 H 220.0 V 1012" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <g id="node-start" data-kind="terminal" data-row="0">
+      <title>申报需求 — 收集指南、研究基础和目标</title>
+      <rect x="450" y="178" width="360" height="94" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="202" font-size="12" fill="#475569" font-weight="700">起点 / 交付</text>
+      <text x="466" y="228" font-size="18" font-weight="700">申报需求</text>
+      <text x="466" y="252" font-size="14" fill="#334155">收集指南、研究基础和目标</text>
+    </g>
+    <g id="node-evidence" data-kind="ai" data-row="1">
+      <title>调研与科学问题 — 按需直觉探索，核对指南与原始文献，比较新颖性和证据缺口</title>
+      <rect x="40" y="358" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="382" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="408" font-size="18" font-weight="700">调研与科学问题</text>
+      <text x="56" y="432" font-size="14" fill="#334155">按需直觉探索，核对指南与原始文献，比较新颖</text>
+      <text x="56" y="452" font-size="14" fill="#334155">性和证据缺口</text>
+    </g>
+    <g id="node-decide" data-kind="human" data-row="2">
+      <title>选题决策 — 确认科学问题、范围和取舍</title>
+      <rect x="860" y="558" width="360" height="168" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+      <text x="876" y="582" font-size="12" fill="#c2410c" font-weight="700">人工决策</text>
+      <text x="876" y="608" font-size="18" font-weight="700">选题决策</text>
+      <text x="876" y="632" font-size="14" fill="#334155">确认科学问题、范围和取舍</text>
+      <text x="876" y="664" font-size="14" fill="#9a3412">介入条件：需要确认研究取舍或最终提交版本</text>
+      <text x="876" y="684" font-size="14" fill="#9a3412">恢复执行：继续则进入下一阶段；调整则返回相</text>
+      <text x="876" y="704" font-size="14" fill="#9a3412">关阶段。</text>
+    </g>
+    <g id="node-outline" data-kind="ai" data-row="3">
+      <title>大纲与方案 — z-writing 构建章节计划、证据、图表与技术路线</title>
+      <rect x="40" y="812" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="836" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="862" font-size="18" font-weight="700">大纲与方案</text>
+      <text x="56" y="886" font-size="14" fill="#334155">z-writing 构建章节计划、证据、图表与技术路</text>
+      <text x="56" y="906" font-size="14" fill="#334155">线</text>
+    </g>
+    <g id="node-draft" data-kind="ai" data-row="4">
+      <title>撰写与图示 — z-writing 起草，omnidraw 图示，z-humanizer 按需润色</title>
+      <rect x="40" y="1012" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="1036" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="1062" font-size="18" font-weight="700">撰写与图示</text>
+      <text x="56" y="1086" font-size="14" fill="#334155">z-writing 起草，omnidraw 图示，z-humanizer</text>
+      <text x="56" y="1106" font-size="14" fill="#334155">按需润色</text>
+    </g>
+    <g id="node-review" data-kind="check" data-row="5">
+      <title>评审与形式核验 — 逐章节核对证据、图文、指南与预算；问题局部返工</title>
+      <rect x="450" y="1212" width="360" height="114" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="1236" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="1262" font-size="18" font-weight="700">评审与形式核验</text>
+      <text x="466" y="1286" font-size="14" fill="#334155">逐章节核对证据、图文、指南与预算；问题局部</text>
+      <text x="466" y="1306" font-size="14" fill="#334155">返工</text>
+    </g>
+    <g id="node-final" data-kind="human" data-row="6">
+      <title>定稿确认 — 确认事实、预算与提交版本</title>
+      <rect x="860" y="1412" width="360" height="168" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+      <text x="876" y="1436" font-size="12" fill="#c2410c" font-weight="700">人工决策</text>
+      <text x="876" y="1462" font-size="18" font-weight="700">定稿确认</text>
+      <text x="876" y="1486" font-size="14" fill="#334155">确认事实、预算与提交版本</text>
+      <text x="876" y="1518" font-size="14" fill="#9a3412">介入条件：需要确认研究取舍或最终提交版本</text>
+      <text x="876" y="1538" font-size="14" fill="#9a3412">恢复执行：继续则进入下一阶段；调整则返回相</text>
+      <text x="876" y="1558" font-size="14" fill="#9a3412">关阶段。</text>
+    </g>
+    <g id="node-end" data-kind="terminal" data-row="7">
+      <title>交付 — 交付材料并记录版本</title>
+      <rect x="450" y="1666" width="360" height="94" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="1690" font-size="12" fill="#475569" font-weight="700">起点 / 交付</text>
+      <text x="466" y="1716" font-size="18" font-weight="700">交付</text>
+      <text x="466" y="1740" font-size="14" fill="#334155">交付材料并记录版本</text>
+    </g>
+    <text x="630.0" y="760.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">确认</text>
+    <text x="425.0" y="1160.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">完成草稿</text>
+    <text x="630.0" y="506.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">证据与方案</text>
+    <text x="835.0" y="1614.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">确认</text>
+    <text x="232.0" y="960.0" text-anchor="start" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">形成大纲</text>
+    <text x="835.0" y="1360.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">通过</text>
+    <text x="425.0" y="306.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">开始</text>
+    <text x="1280" y="488.5" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">调整</text>
+    <text x="1306" y="1242.5" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">调整</text>
+    <text x="1332" y="1129.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">不通过：返工</text>
+    <text x="28" y="1856" font-size="12" fill="#64748b">schema_version: 1 · 人工节点必须定义介入条件与恢复位置 · 修改 JSON 后重新生成并执行 --check</text>
+  </g>
+</svg>
