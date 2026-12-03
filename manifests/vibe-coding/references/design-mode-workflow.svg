@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1598" height="2222" viewBox="0 0 1598 2222" role="img" aria-labelledby="workflow-title workflow-description">
+  <title id="workflow-title">原型与首轮系统设计</title>
+  <desc id="workflow-description">从讨论开始留档；按用户选择制作原型；详细设计确认后直接拆分。 设计规范示意，不代表实时运行状态。左侧 AI 执行，中间 AI 判定与校验，右侧人工决策；橙色虚线表示返工。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker><marker id="rework-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#c2410c"/></marker></defs>
+  <g font-family="system-ui, -apple-system, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" fill="#0f172a">
+    <rect width="1598" height="2222" fill="#ffffff"/>
+    <text x="28" y="38" font-size="26" font-weight="700">原型与首轮系统设计</text>
+    <text x="28" y="70" font-size="14" fill="#475569">从讨论开始留档；按用户选择制作原型；详细设计确认后直接拆分。</text>
+    <text x="28" y="94" font-size="13" fill="#64748b">设计规范 · 静态流程示意，不代表执行状态 · 实线：正常流转；橙色虚线：返工</text>
+    <rect x="20" y="128" width="400" height="2028" rx="14" fill="#f8faff" stroke="#e2e8f0"/>
+    <text x="220" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 自主执行</text>
+    <rect x="430" y="128" width="400" height="2028" rx="14" fill="#f6fbf9" stroke="#e2e8f0"/>
+    <text x="630" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 判定 / 校验与起止</text>
+    <rect x="840" y="128" width="400" height="2028" rx="14" fill="#fffbf5" stroke="#e2e8f0"/>
+    <text x="1040" y="157" text-anchor="middle" font-size="16" font-weight="700">人工决策门</text>
+    <path data-from="choose" data-to="design" d="M 1040.0,726 V 769.0 H 24 V 1148 H 220.0 V 1172" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="choose" data-to="prototype" d="M 1040.0,726 V 769.0 H 220.0 V 992" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="choose" data-to="wait" d="M 1040.0,726 V 769.0 H 630.0 V 812" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="design" data-to="review" d="M 220.0,1286 V 1329.0 H 1040.0 V 1372" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="draft" data-to="choose" d="M 220.0,452 V 495.0 H 1040.0 V 538" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="prototype" data-to="design" d="M 220.0,1086 V 1129.0 H 220.0 V 1172" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="review" data-to="rollback" d="M 1040.0,1540 V 1583.0 H 630.0 V 1806" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="review" data-to="split" d="M 1040.0,1540 V 1583.0 H 220.0 V 1626" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="review" data-to="wait" d="M 1220,1456.0 H 1238 V 859.0 H 810" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="rollback" data-to="done" d="M 630.0,1900 V 1943.0 H 630.0 V 1986" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="split" data-to="done" d="M 220.0,1720 V 1763.0 H 434 V 1962 H 630.0 V 1986" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="start" data-to="draft" d="M 630.0,272 V 315.0 H 220.0 V 358" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="choose" data-to="draft" d="M 1220,632.0 H 1270 V 335 H 220.0 V 358" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="review" data-to="design" d="M 1220,1456.0 H 1296 V 1149 H 220.0 V 1172" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="wait" data-to="choose" d="M 810,859.0 H 1322 V 515 H 1040.0 V 538" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <g id="node-start" data-kind="terminal" data-row="0">
+      <title>提出项目目标 — 读取已有资料并从首轮讨论留档。</title>
+      <rect x="450" y="178" width="360" height="94" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="202" font-size="12" fill="#475569" font-weight="700">起点 / 交付</text>
+      <text x="466" y="228" font-size="18" font-weight="700">提出项目目标</text>
+      <text x="466" y="252" font-size="14" fill="#334155">读取已有资料并从首轮讨论留档。</text>
+    </g>
+    <g id="node-draft" data-kind="ai" data-row="1">
+      <title>AI 提出方向草案 — 范围、用户任务、必选与可选、风险和假设。</title>
+      <rect x="40" y="358" width="360" height="94" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="382" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="408" font-size="18" font-weight="700">AI 提出方向草案</text>
+      <text x="56" y="432" font-size="14" fill="#334155">范围、用户任务、必选与可选、风险和假设。</text>
+    </g>
+    <g id="node-choose" data-kind="human" data-row="2">
+      <title>用户反馈并选下一步 — 确认方向和分类，选择原型、直接设计或继续讨论。</title>
+      <rect x="860" y="538" width="360" height="188" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+      <text x="876" y="562" font-size="12" fill="#c2410c" font-weight="700">人工决策</text>
+      <text x="876" y="588" font-size="18" font-weight="700">用户反馈并选下一步</text>
+      <text x="876" y="612" font-size="14" fill="#334155">确认方向和分类，选择原型、直接设计或继续讨</text>
+      <text x="876" y="632" font-size="14" fill="#334155">论。</text>
+      <text x="876" y="664" font-size="14" fill="#9a3412">介入条件：方向与必选范围需要用户决定。</text>
+      <text x="876" y="684" font-size="14" fill="#9a3412">恢复执行：选择原型或设计；调整则回草案；未</text>
+      <text x="876" y="704" font-size="14" fill="#9a3412">答复保持等待。</text>
+    </g>
+    <g id="node-wait" data-kind="check" data-row="3">
+      <title>记录等待与恢复点 — 只暂停依赖决定的工作，不将沉默视为通过。</title>
+      <rect x="450" y="812" width="360" height="94" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="836" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="862" font-size="18" font-weight="700">记录等待与恢复点</text>
+      <text x="466" y="886" font-size="14" fill="#334155">只暂停依赖决定的工作，不将沉默视为通过。</text>
+    </g>
+    <g id="node-prototype" data-kind="ai" data-row="4">
+      <title>按选择制作原型 — 体验、技术或组合；真实和模拟证据分开。</title>
+      <rect x="40" y="992" width="360" height="94" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="1016" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="1042" font-size="18" font-weight="700">按选择制作原型</text>
+      <text x="56" y="1066" font-size="14" fill="#334155">体验、技术或组合；真实和模拟证据分开。</text>
+    </g>
+    <g id="node-design" data-kind="ai" data-row="5">
+      <title>AI 整体详细设计 — 系统边界、接口、数据归属、可行性、风险与回退。</title>
+      <rect x="40" y="1172" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="1196" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="1222" font-size="18" font-weight="700">AI 整体详细设计</text>
+      <text x="56" y="1246" font-size="14" fill="#334155">系统边界、接口、数据归属、可行性、风险与回</text>
+      <text x="56" y="1266" font-size="14" fill="#334155">退。</text>
+    </g>
+    <g id="node-review" data-kind="human" data-row="6">
+      <title>用户确认设计版本 — 未确认不开发；变更关键范围需重新决定。</title>
+      <rect x="860" y="1372" width="360" height="168" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+      <text x="876" y="1396" font-size="12" fill="#c2410c" font-weight="700">人工决策</text>
+      <text x="876" y="1422" font-size="18" font-weight="700">用户确认设计版本</text>
+      <text x="876" y="1446" font-size="14" fill="#334155">未确认不开发；变更关键范围需重新决定。</text>
+      <text x="876" y="1478" font-size="14" fill="#9a3412">介入条件：详细设计需要整体审阅。</text>
+      <text x="876" y="1498" font-size="14" fill="#9a3412">恢复执行：确认后拆分；要求调整则回设计；取</text>
+      <text x="876" y="1518" font-size="14" fill="#9a3412">消按约定回退。</text>
+    </g>
+    <g id="node-split" data-kind="ai" data-row="7">
+      <title>AI 拆分并交接实施 — 确定依赖、验收、并行写入范围及 Git 记录。</title>
+      <rect x="40" y="1626" width="360" height="94" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="1650" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="1676" font-size="18" font-weight="700">AI 拆分并交接实施</text>
+      <text x="56" y="1700" font-size="14" fill="#334155">确定依赖、验收、并行写入范围及 Git 记录。</text>
+    </g>
+    <g id="node-rollback" data-kind="check" data-row="8">
+      <title>回退并核验 — 只恢复本次范围，保留已有工作与决定。</title>
+      <rect x="450" y="1806" width="360" height="94" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="1830" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="1856" font-size="18" font-weight="700">回退并核验</text>
+      <text x="466" y="1880" font-size="14" fill="#334155">只恢复本次范围，保留已有工作与决定。</text>
+    </g>
+    <g id="node-done" data-kind="terminal" data-row="9">
+      <title>交接当前事实 — 记录确认版本、任务和证据；设计不等于已实现。</title>
+      <rect x="450" y="1986" width="360" height="114" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="2010" font-size="12" fill="#475569" font-weight="700">起点 / 交付</text>
+      <text x="466" y="2036" font-size="18" font-weight="700">交接当前事实</text>
+      <text x="466" y="2060" font-size="14" fill="#334155">记录确认版本、任务和证据；设计不等于已实现</text>
+      <text x="466" y="2080" font-size="14" fill="#334155">。</text>
+    </g>
+    <text x="630.0" y="760.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">直接设计</text>
+    <text x="630.0" y="760.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">选择原型</text>
+    <text x="835.0" y="760.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">尚未决定</text>
+    <text x="630.0" y="1320.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">统一审阅</text>
+    <text x="630.0" y="486.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">方向草案</text>
+    <text x="232.0" y="1120.0" text-anchor="start" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">记录证据与未验证项</text>
+    <text x="835.0" y="1574.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">取消并撤回</text>
+    <text x="630.0" y="1574.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">确认后直接拆分</text>
+    <text x="1244" y="1150.5" text-anchor="start" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">等待确认</text>
+    <text x="642.0" y="1934.0" text-anchor="start" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">核实恢复</text>
+    <text x="425.0" y="1754.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">关联版本与任务</text>
+    <text x="425.0" y="306.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">记录目标</text>
+    <text x="1280" y="483.5" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">修改草案</text>
+    <text x="1306" y="1302.5" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">调整设计</text>
+    <text x="1332" y="687.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">收到答复</text>
+    <text x="28" y="2196" font-size="12" fill="#64748b">schema_version: 1 · 人工节点必须定义介入条件与恢复位置 · 修改 JSON 后重新生成并执行 --check</text>
+  </g>
+</svg>

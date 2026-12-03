@@ -19,6 +19,47 @@ NATIVE = {
 }
 LEGACY = {'vibe-coding', 'auto-research', 'auto-research-ars', 'ui-testing', 'fund-proposal'}
 
+VIBE_WORKFLOW_ASSETS = (
+    'references/demo-mode.md',
+    'references/demo-mode-workflow.json',
+    'references/demo-mode-workflow.svg',
+    'references/design-mode.md',
+    'references/design-mode-workflow.json',
+    'references/design-mode-workflow.svg',
+    'references/delivery-modes.md',
+    'references/delivery-modes-workflow.json',
+    'references/delivery-modes-workflow.svg',
+    'references/delivery-mode.example.json',
+    'scripts/delivery_mode.py',
+    'references/product-discovery.md',
+    'scripts/product_discovery.py',
+    'templates/product-ui/START-HERE.md',
+    'templates/product-ui/DESIGN.md',
+    'templates/product-ui/discovery.md',
+    'templates/product-ui/behavior.example.json',
+    'templates/product-ui/index.html',
+    'templates/product-ui/styles.css',
+    'templates/product-ui/app.js',
+    'references/docs-lifecycle.md',
+    'references/docs-lifecycle.example.json',
+    'references/docs-lifecycle-workflow.json',
+    'references/docs-lifecycle-workflow.svg',
+    'scripts/docs_lifecycle.py',
+    'references/complex-systems.md',
+    'references/complex-systems.example.json',
+    'references/complex-systems-workflow.json',
+    'references/complex-systems-workflow.svg',
+    'references/performance-modules.md',
+    'references/performance-modules.example.json',
+    'references/sensitive-modules.md',
+    'references/sensitive-modules.example.json',
+    'scripts/architecture_delivery.py',
+    'scripts/performance_module_demo.py',
+    'references/git-task-plan.example.json',
+    'references/git-change-record.example.md',
+    'scripts/git_task_plan.py',
+)
+
 
 def _copy(src: Path, stage: Path, relative: str | Path, substitutions=None):
     if not src.is_file():
@@ -112,7 +153,7 @@ def _research(src, stage, options):
         _tree(src / directory, stage, directory)
     for name in ('writing_plan.py', 'research_workflow.py', 'stage_contract.py', 'visual_assets.py',
                  'figure_integrity.py', 'table_plan.py',
-                 'table_ablation.py', 'experiment_stats.py', 'figure_smoke.py', 'latex_template_gate.py', 'render_idea_workflow.py'):
+                 'table_ablation.py', 'experiment_stats.py', 'figure_smoke.py', 'latex_template_gate.py', 'render_idea_workflow.py', 'research_wiki.py'):
         _copy(src / 'scripts' / name, stage, 'scripts/' + name)
 
 
@@ -139,7 +180,7 @@ def _vibe(src, stage, target, options):
               'scripts/check_structure.py', 'scripts/structure_contract.py',
               'scripts/structure_imports.py', 'scripts/structure_check.py',
               'scripts/vibe-quality-gate.sh')
-    for relative in assets:
+    for relative in (*assets, *VIBE_WORKFLOW_ASSETS):
         _copy(src / relative, stage, relative)
     for directory in ('language-specs', 'decision-trees'):
         _tree(src / 'references' / directory, stage, '.cursor/references/' + directory)
@@ -147,7 +188,8 @@ def _vibe(src, stage, target, options):
         if (src / f'references/{name}.md').is_file():
             _copy(src / f'references/{name}.md', stage, f'.cursor/references/{name}.md')
     for name in ('docs-readability-workflow.json', 'docs-readability-workflow.svg',
-                 'git-collaboration-workflow.json', 'git-collaboration-workflow.svg'):
+                 'git-collaboration-workflow.json', 'git-collaboration-workflow.svg',
+                 'git-task-plan.example.json', 'git-change-record.example.md'):
         _copy(src / 'references' / name, stage, '.cursor/references/' + name)
     _commands(src / 'commands', stage)
     _tree(src / 'templates', stage, '.cursor/templates')

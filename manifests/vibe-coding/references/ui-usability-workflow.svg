@@ -44,12 +44,12 @@
       <text x="466" y="272" font-size="14" fill="#334155">示规则，不是执行状态。</text>
     </g>
     <g id="node-baseline" data-kind="ai" data-row="1">
-      <title>识别群体与任务基线 — 区分证据与假设；逐群体记录任务结果、基线及不可退化项。</title>
+      <title>识别群体与任务基线 — 明确需求、定义成功结果与计数口径；区分观察和假设，记录各群体基线及不得退化项。</title>
       <rect x="40" y="378" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
       <text x="56" y="402" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
       <text x="56" y="428" font-size="18" font-weight="700">识别群体与任务基线</text>
-      <text x="56" y="452" font-size="14" fill="#334155">区分证据与假设；逐群体记录任务结果、基线及</text>
-      <text x="56" y="472" font-size="14" fill="#334155">不可退化项。</text>
+      <text x="56" y="452" font-size="14" fill="#334155">明确需求、定义成功结果与计数口径；区分观察</text>
+      <text x="56" y="472" font-size="14" fill="#334155">和假设，记录各群体基线及不得退化项。</text>
     </g>
     <g id="node-scope" data-kind="check" data-row="2">
       <title>核对目标与影响边界 — 约定内直接执行；新目标、取舍冲突或预设高影响门交给人决定。</title>
@@ -60,32 +60,32 @@
       <text x="466" y="672" font-size="14" fill="#334155">响门交给人决定。</text>
     </g>
     <g id="node-decision" data-kind="human" data-row="3">
-      <title>处理当前业务决策 — 绑定版本、证据、选项与影响；只暂停依赖此决定的动作。</title>
+      <title>处理当前业务决策 — 展示一个待决定的问题、选项与影响，绑定提案版本、范围和证据；仅暂停依赖该决定的任务。</title>
       <rect x="860" y="778" width="360" height="208" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
       <text x="876" y="802" font-size="12" fill="#c2410c" font-weight="700">人工决策</text>
       <text x="876" y="828" font-size="18" font-weight="700">处理当前业务决策</text>
-      <text x="876" y="852" font-size="14" fill="#334155">绑定版本、证据、选项与影响；只暂停依赖此决</text>
-      <text x="876" y="872" font-size="14" fill="#334155">定的动作。</text>
+      <text x="876" y="852" font-size="14" fill="#334155">展示一个待决定的问题、选项与影响，绑定提案</text>
+      <text x="876" y="872" font-size="14" fill="#334155">版本、范围和证据；仅暂停依赖该决定的任务。</text>
       <text x="876" y="904" font-size="14" fill="#9a3412">介入条件：新目标/约束、取舍冲突或预定义高影</text>
       <text x="876" y="924" font-size="14" fill="#9a3412">响门。</text>
       <text x="876" y="944" font-size="14" fill="#9a3412">恢复执行：同意或调整：核对版本后回到基线；</text>
       <text x="876" y="964" font-size="14" fill="#9a3412">取消：执行并验证回退。</text>
     </g>
     <g id="node-wait" data-kind="check" data-row="4">
-      <title>等待有效回答 — 保存当前范围；未回答不推定同意。收到回答后核对版本与真实状态。</title>
+      <title>等待有效回答 — 沉默、打开对话框、超时不构成同意。收到有效回答时要复核版本与真实状态。</title>
       <rect x="450" y="1072" width="360" height="114" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
       <text x="466" y="1096" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
       <text x="466" y="1122" font-size="18" font-weight="700">等待有效回答</text>
-      <text x="466" y="1146" font-size="14" fill="#334155">保存当前范围；未回答不推定同意。收到回答后</text>
-      <text x="466" y="1166" font-size="14" fill="#334155">核对版本与真实状态。</text>
+      <text x="466" y="1146" font-size="14" fill="#334155">沉默、打开对话框、超时不构成同意。收到有效</text>
+      <text x="466" y="1166" font-size="14" fill="#334155">回答时要复核版本与真实状态。</text>
     </g>
     <g id="node-design" data-kind="ai" data-row="5">
-      <title>按群体比较并调整设计 — 比较默认路径、信息密度、反馈和恢复；必要时先做低成本原型。</title>
+      <title>按群体比较并调整设计 — 按群体比较默认路径、信息密度、任务状态与恢复；必要时从模板或低成本原型开始。</title>
       <rect x="40" y="1272" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
       <text x="56" y="1296" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
       <text x="56" y="1322" font-size="18" font-weight="700">按群体比较并调整设计</text>
-      <text x="56" y="1346" font-size="14" fill="#334155">比较默认路径、信息密度、反馈和恢复；必要时</text>
-      <text x="56" y="1366" font-size="14" fill="#334155">先做低成本原型。</text>
+      <text x="56" y="1346" font-size="14" fill="#334155">按群体比较默认路径、信息密度、任务状态与恢</text>
+      <text x="56" y="1366" font-size="14" fill="#334155">复；必要时从模板或低成本原型开始。</text>
     </g>
     <g id="node-implement" data-kind="ai" data-row="6">
       <title>实现并补针对性测试 — 复用现有组件、项目脚本和测试；保留原版本，准备适用回退入口。</title>
@@ -96,12 +96,12 @@
       <text x="56" y="1566" font-size="14" fill="#334155">准备适用回退入口。</text>
     </g>
     <g id="node-interaction" data-kind="check" data-row="7">
-      <title>逐群体验证操作与结果 — 按角色、数据、设备与输入方式走任务；验证适用的持久化和异常。</title>
+      <title>逐群体验证操作与结果 — 按角色、数据与输入方式走任务；核对状态、取消、错误、重复提交和适用的真实持久化。</title>
       <rect x="450" y="1672" width="360" height="114" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
       <text x="466" y="1696" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
       <text x="466" y="1722" font-size="18" font-weight="700">逐群体验证操作与结果</text>
-      <text x="466" y="1746" font-size="14" fill="#334155">按角色、数据、设备与输入方式走任务；验证适</text>
-      <text x="466" y="1766" font-size="14" fill="#334155">用的持久化和异常。</text>
+      <text x="466" y="1746" font-size="14" fill="#334155">按角色、数据与输入方式走任务；核对状态、取</text>
+      <text x="466" y="1766" font-size="14" fill="#334155">消、错误、重复提交和适用的真实持久化。</text>
     </g>
     <g id="node-dependency" data-kind="ai" data-row="8">
       <title>调查并等待测试前置 — 记录缺失服务、工具或 fixture；技术问题先调查，不伪造通过。</title>

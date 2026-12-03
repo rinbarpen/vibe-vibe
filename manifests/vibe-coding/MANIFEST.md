@@ -43,6 +43,12 @@ python3 scripts/render_codegraph_workflow.py --source references/codegraph-workf
 python3 scripts/render_codegraph_workflow.py --source references/codegraph-workflow.json --output references/codegraph-workflow.svg --check
 ```
 
+## Specialized delivery routes
+
+- [Complex systems design](references/complex-systems.md): identify business responsibilities, data ownership and interface contracts before splitting work; run cross-subsystem verification before accepting integration.
+- [Performance-critical modules](references/performance-modules.md): measure the baseline and compare matched workloads against a budget and correctness checks before adopting changes.
+- [Sensitive modules](references/sensitive-modules.md): apply the dedicated defensive checks for payment and authentication, with review evidence bound to the exact revision before rollout.
+
 ## All 15 Scenarios
 
 | Scenario | Focus | Agent Strategy |
@@ -64,6 +70,13 @@ python3 scripts/render_codegraph_workflow.py --source references/codegraph-workf
 | `wechat-miniprogram` | WeChat Mini Program and AI mode | `ai-mode-skills` + TypeScript reviewer |
 
 ## Core Flow: Task-Sized Engineering Lifecycle
+
+### Work Modes
+- Choose the [delivery mode](references/delivery-modes.md) for requests spanning prototype/first design, demo, feature delivery and updates, or refactoring. A mode describes the current outcome, not the technology scenario, and does not add mandatory stages to small requests.
+- For design mode follow the [first-design contract](references/design-mode.md): document from the first discussion, present a direction draft, let the user choose whether to prototype, and wait for detailed-design approval before implementation. Split work directly after approval.
+- For demo mode use the [demo contract](references/demo-mode.md): default to internal review and real operation; obtain a decision before creating demo data or entrypoints, show failures honestly, then fix confirmed-scope defects.
+- Record mode, scope, Git base/branch, evidence, decisions and handoff in existing task documents. Use the matching local task branch/worktree; publication, merging and deployment follow their own rules.
+- Visual communication is available in every mode and off by default. Only an explicit task-level opt-in enables creating a visual handoff; it never replaces evidence or a decision record.
 
 ### Request Routing (Use the Lightest Suitable Workflow)
 - **Simple request** — For clear, local changes with limited scope, work directly in the codebase using normal vibe-coding iteration. Do not start a planning or workflow skill by default.
@@ -104,6 +117,8 @@ slogans or descriptions that repeat the obvious. Keep necessary form labels,
 accessible names, validation errors, risk warnings, units and essential help.
 
 For changes to UI hierarchy, settings or user workflows, apply the
+[Product discovery and behavior evidence](references/product-discovery.md) separates observed behavior from hypotheses; copy the [interactive UI starter](templates/product-ui/START-HERE.md) to a task-owned project location before adapting it.
+
 [UI usability contract](references/ui-usability.md): keep essential information and
 next actions visible, disclose advanced detail on demand, and verify real task
 outcomes rather than just successful clicks. Segment by task and context, make
@@ -143,6 +158,7 @@ existing test/PR record; do not introduce a mandatory extra project ledger.
 
 ### Phase 8: Maintain
 - Documentation changes follow the [reader-first writing contract](references/readme-guide.md): put the first task and expected result before reference details; preserve project facts and avoid mandatory badges, slogans, or fixed chapter templates.
+- Use the [documentation lifecycle](references/docs-lifecycle.md) for document ownership, review deadlines, archival, and selection of the writing workflow.
 - `/update-docs <target>` performs scoped writing and a real read-only structure/link check; it does not require a human gate for routine prose or pretend source scanning proves correctness. [Documentation workflow](references/docs-readability-workflow.svg) · [Editable source](references/docs-readability-workflow.json). Reproduce/check it with the renderer commands in the writing contract.
 - Keep CLAUDE.md and README.md updated.
 - Process Dependabot PRs, monitor stale issues.
@@ -238,6 +254,7 @@ When the project spans multiple languages:
 - Local Git branches and worktrees are the default collaboration foundation; a remote, hosting account, PR, and Issue number are not prerequisites. Use `<type>/<description>` or optionally `<type>/<issue>-<description>`.
 - A configured remote does not enable publication automatically. Opt into hosted PR/Issue interaction only when requested; reuse an existing Issue or skip Issue linkage. Follow the [local-first collaboration contract](references/git-collaboration.md), [workflow](references/git-collaboration-workflow.svg), and [editable source](references/git-collaboration-workflow.json).
 - Inspect branches, occupied worktrees, and optional remotes without writes/network: `python3 scripts/git_collaboration.py inspect --root .`. The `git-flow` command guide describes execution; inspection itself never creates branches, Issues, PRs, or remote state.
+- For an independent task batch, preview and apply [local worktree planning](references/git-collaboration.md#并行拆分与变更记录); record local/remote decisions and evidence in a [change record](references/git-change-record.example.md). Split dependent or overlapping tasks into later waves.
 - `VERSION` is the canonical SemVer source. Every version-number change must add a meaningful, categorized `CHANGELOG.md` entry in the same change and align existing package metadata.
 - Run `python3 scripts/version_guard.py check --base-ref <base>` for a version bump and `check --tag vX.Y.Z` before release. Use `notes --tag vX.Y.Z --output release_notes.md` for exact notes.
 - `--provider=git|github|gitlab|gitee` selects local Git only or one hosted CI/release pipeline. GitHub is the default; do not install unrelated host pipelines. Optional `scripts/ci.sh` and `scripts/build.sh` are POSIX hooks; deployment is explicit, never implied by a release.

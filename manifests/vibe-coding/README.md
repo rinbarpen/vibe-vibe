@@ -21,11 +21,14 @@ vibe init vibe-coding ./my-app --scenario=fullstack-web --provider=git
 
 | 任务 | 入口 |
 | --- | --- |
-| 本地多分支、可选 PR / Issue | [协作契约](references/git-collaboration.md)；默认本地，remote 和 Issue 均非前提 |
+| 自动拆分本地分支、记录协作、按需 PR / Issue | [协作契约](references/git-collaboration.md)；先预览 worktree 计划，再按需要启用远程操作 |
 | 管理模块、依赖和结构变更 | [代码结构治理](references/code-structure.md)；项目契约、只读检查与可审查存量基线 |
+| 讨论原型、展示 Demo、推进功能或重构 | [四种交付模式](references/delivery-modes.md)；Git 和文档留痕共用，可视化逐任务开启 |
 | 日常功能与修复 | [项目协作规则](MANIFEST.md)；按任务规模选择直接修改或实现流程 |
 | 简化界面、验证真实操作 | [UI/UX 契约](references/ui-usability.md) |
-| 整理 README 与使用说明 | [面向读者的写作约定](references/readme-guide.md) |
+| 理解需求和用户行为 | [产品发现与行为证据](references/product-discovery.md) · [可交互 UI 模板](templates/product-ui/START-HERE.md) |
+| 整理 README、切换写作流程、治理过时文档 | [面向读者的写作约定](references/readme-guide.md) · [文档生命周期](references/docs-lifecycle.md) |
+| 拆分复杂系统、验证高性能或敏感模块 | [系统设计](references/complex-systems.md) · [性能预算和验收](references/performance-modules.md) · [支付与认证专项](references/sensitive-modules.md) |
 | 查场景、参数、托管与依赖 | [安装与配置参考](references/setup-guide.md) |
 
 UI/UX 文案约束：**Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.** 保留必要标签、错误和风险说明。
@@ -44,6 +47,11 @@ UI/UX 文案约束：**Avoid unnecessary secondary labels and descriptions. Let 
 
 - [按用户群体进行 UI 设计与迭代](references/ui-usability.md)：从任务分群和基线出发，用逐群体验收找出退化并调整设计。
 - [UI 操作验收流程图](references/ui-usability-workflow.svg) · [图源](references/ui-usability-workflow.json)
+- [Demo 展示模式](references/demo-mode.md) · [流程图](references/demo-mode-workflow.svg) · [图源](references/demo-mode-workflow.json)
+- [首轮设计模式](references/design-mode.md) · [流程图](references/design-mode-workflow.svg) · [图源](references/design-mode-workflow.json)
+- [多模式交付流程图](references/delivery-modes-workflow.svg) · [图源](references/delivery-modes-workflow.json)
+- [文档生命周期流程图](references/docs-lifecycle-workflow.svg) · [图源](references/docs-lifecycle-workflow.json)
+- [复杂系统交付流程图](references/complex-systems-workflow.svg) · [图源](references/complex-systems-workflow.json)
 - [文档写作与验收流程图](references/docs-readability-workflow.svg) · [图源](references/docs-readability-workflow.json)
 - [本地多分支与可选 PR / Issue 流程图](references/git-collaboration-workflow.svg) · [图源](references/git-collaboration-workflow.json)
 - [代码结构治理流程图](references/code-structure-workflow.svg) · [图源](references/code-structure-workflow.json)
@@ -61,6 +69,10 @@ UI/UX 文案约束：**Avoid unnecessary secondary labels and descriptions. Let 
 ```bash
 python3 scripts/render_codegraph_workflow.py --source references/ui-usability-workflow.json --output references/ui-usability-workflow.svg
 python3 scripts/render_codegraph_workflow.py --source references/ui-usability-workflow.json --output references/ui-usability-workflow.svg --check
+python3 scripts/render_codegraph_workflow.py --source references/docs-lifecycle-workflow.json --output references/docs-lifecycle-workflow.svg
+python3 scripts/render_codegraph_workflow.py --source references/docs-lifecycle-workflow.json --output references/docs-lifecycle-workflow.svg --check
+python3 scripts/render_codegraph_workflow.py --source references/complex-systems-workflow.json --output references/complex-systems-workflow.svg
+python3 scripts/render_codegraph_workflow.py --source references/complex-systems-workflow.json --output references/complex-systems-workflow.svg --check
 python3 scripts/render_codegraph_workflow.py --source references/docs-readability-workflow.json --output references/docs-readability-workflow.svg
 python3 scripts/render_codegraph_workflow.py --source references/docs-readability-workflow.json --output references/docs-readability-workflow.svg --check
 python3 scripts/render_codegraph_workflow.py --source references/codegraph-workflow.json --output references/codegraph-workflow.svg

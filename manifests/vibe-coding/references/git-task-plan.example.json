@@ -1,0 +1,7 @@
+{
+  "base": "main",
+  "tasks": [
+    {"id": "search-ui", "writes": ["web/search", "tests/search_ui"]},
+    {"id": "search-index", "writes": ["services/indexer", "tests/indexer"]}
+  ]
+}

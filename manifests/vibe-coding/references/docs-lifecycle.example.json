@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "documents": [
+    {
+      "id": "readme-guide",
+      "path": "references/readme-guide.md",
+      "owner": "docs-maintainer",
+      "route": "vibe-coding",
+      "status": "active",
+      "last_reviewed": "2026-12-02",
+      "review_by": "2027-03-02"
+    }
+  ]
+}

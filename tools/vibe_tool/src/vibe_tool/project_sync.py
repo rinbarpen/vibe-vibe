@@ -217,6 +217,9 @@ def update_project(root, target, *, manifests=None, skills=None, dry_run=False):
                         info = None
                 if info and (target / '.agents/skills' / info.name / 'SKILL.md').is_file():
                     skill_infos[info.name] = info
+                elif manifest.name == 'fund-proposal':
+                    info = info or resolve_skill(roots, dependency)
+                    skill_infos[info.name] = info
                 else:
                     print('  SKIP  ' + dependency + ' (required skill not installed; use setup/add to install)')
         for name in selected_skills:
@@ -228,7 +231,8 @@ def update_project(root, target, *, manifests=None, skills=None, dry_run=False):
                 continue
             skill_infos[info.name] = info
         for index, info in enumerate(skill_infos.values()):
-            change = _stage_skill(root, info, target, stage / f'skill-{index}', updated)
+            change = _stage_skill(root, info, target, stage / f'skill-{index}', updated,
+                                  allow_missing=any(m == 'fund-proposal' for m in selected_manifests) and info.name in resolve_manifest(root / 'manifests', 'fund-proposal').required_skills)
             if state:
                 # Materialize support links just like the portable setup path.
                 shutil.rmtree(change.source)

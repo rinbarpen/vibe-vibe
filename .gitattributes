@@ -1,2 +1,4 @@
 # Generated SVGs are byte-checked; preserve canonical LF on every platform.
 *.svg text eol=lf
+# Auto-Research's example ledger hashes the original fixture bytes.
+manifests/auto-research/templates/RESEARCH_WIKI_EVIDENCE.txt.example text eol=lf

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "example": true,
+  "revision": "example-revision",
+  "environment": "合成示例（没有项目运行证据）",
+  "author": "example-author",
+  "reviewer": "example-reviewer",
+  "domains": ["payment", "auth"],
+  "checks": [
+    {"id": "trust-boundaries", "result": "not_run", "evidence": ""},
+    {"id": "secrets-and-audit", "result": "not_run", "evidence": ""},
+    {"id": "failure-and-recovery", "result": "not_run", "evidence": ""},
+    {"id": "amount-and-order", "result": "not_run", "evidence": ""},
+    {"id": "idempotency", "result": "not_run", "evidence": ""},
+    {"id": "provider-events", "result": "not_run", "evidence": ""},
+    {"id": "refund-and-reconciliation", "result": "not_run", "evidence": ""},
+    {"id": "identity-and-permissions", "result": "not_run", "evidence": ""},
+    {"id": "session-and-revocation", "result": "not_run", "evidence": ""},
+    {"id": "credential-and-rate-controls", "result": "not_run", "evidence": ""},
+    {"id": "mfa-and-account-recovery", "result": "not_run", "evidence": ""}
+  ]
+}

@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f7f2;
+  --surface: #fff;
+  --ink: #18261d;
+  --muted: #48574e;
+  --line: #c7d0c9;
+  --accent: #234c39;
+  --accent-ink: white;
+  --selected: #edf4ee;
+  --pending: #fff0d7;
+  --pending-ink: #794508;
+  --focus: #125ec3;
+  font: 100%/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); margin: 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip-link { background: var(--surface); color: var(--ink); padding: .5rem 1rem; position: absolute; top: -5rem; left: 1rem; }
+.skip-link:focus { top: 1rem; }
+.masthead { background: var(--ink); color: white; padding: .8rem clamp(1rem, 5vw, 4rem); display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.masthead > div { display: flex; align-items: center; gap: .75rem; }
+.mark { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid #bfdbc5; font-family: ui-monospace, monospace; }
+.demo-label { font-size: .85rem; color: #d6e7da; }
+main { max-width: 76rem; margin: 0 auto; padding: clamp(1rem, 5vw, 4rem); }
+.page-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin: 0 0 1.25rem; }
+h1, h2 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.04em; }
+h2 { font-size: 1.3rem; }
+p { margin: .5rem 0; }
+.eyebrow { font: 600 .78rem/1.4 ui-monospace, monospace; letter-spacing: .1em; color: var(--muted); }
+#queue-summary { font-variant-numeric: tabular-nums; color: var(--muted); }
+.workspace {
+  display: grid; grid-template-columns: minmax(13rem, 2fr) minmax(0, 4fr);
+  background: var(--surface); border: 1px solid var(--line); border-radius: .75rem;
+}
+nav { border-inline-end: 1px solid var(--line); padding: 1.15rem; min-width: 0; }
+nav h2 { color: var(--muted); font-size: .95rem; margin: 0 0 .75rem; }
+#queue { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+button {
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: .35rem;
+  min-height: 2.75rem; padding: .45rem .8rem; font: inherit; font-weight: 600; cursor: pointer;
+}
+button:hover { background: var(--selected); }
+#queue button { text-align: left; width: 100%; display: grid; gap: .15rem; border-color: transparent; }
+#queue button[aria-current="true"] { background: var(--selected); border-color: var(--accent); }
+.queue-state { font-weight: 400; color: var(--muted); font-size: .85rem; }
+#review { padding: clamp(1rem, 3vw, 2rem); min-width: 0; }
+.review-header { display: flex; align-items: start; justify-content: space-between; gap: .75rem; }
+.review-header h2 { font-size: clamp(1.25rem, 3vw, 2rem); overflow-wrap: anywhere; }
+.status-tag { font-size: .85rem; border-radius: .3rem; padding: .35rem .5rem; background: var(--selected); white-space: nowrap; }
+.status-tag[data-state="pending"] { background: var(--pending); color: var(--pending-ink); }
+.review-facts { margin: 1rem 0; }
+.review-facts div { padding: .65rem 0; border-bottom: 1px solid var(--line); }
+dt { font-weight: 600; }
+dd { color: var(--muted); margin: .25rem 0 0; }
+details { margin: 1rem 0; }
+summary { color: var(--accent); font-weight: 600; cursor: pointer; min-height: 2.75rem; padding: .55rem 0; }
+details p { color: var(--muted); }
+.actions { display: flex; justify-content: end; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.primary { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.primary:hover { background: #19392a; }
+.decision-result { background: var(--selected); padding: .75rem; overflow-wrap: anywhere; }
+#notice { color: var(--muted); min-height: 1.5rem; }
+dialog {
+  width: min(30rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto;
+  border: 1px solid var(--line); border-radius: .75rem; color: var(--ink); background: var(--surface); padding: 1.25rem;
+}
+dialog::backdrop { background: rgb(24 38 29 / .55); }
+label { display: block; font-weight: 600; margin-top: 1rem; }
+textarea { border: 1px solid var(--muted); border-radius: .35rem; color: var(--ink); background: var(--surface); font: inherit; width: 100%; padding: .4rem; resize: vertical; }
+#dialog-error { color: #a22022; }
+@media (max-width: 42rem) {
+  .page-heading { display: block; }
+  .workspace { grid-template-columns: 1fr; }
+  nav { border-inline-end: 0; border-bottom: 1px solid var(--line); }
+}

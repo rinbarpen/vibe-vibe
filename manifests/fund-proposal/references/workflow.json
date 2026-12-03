@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "title": "基金申请书工作流",
+  "description": "人机协作规则，不表示实际进度。",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "申报需求",
+      "kind": "terminal",
+      "row": 0,
+      "detail": "收集指南、研究基础和目标"
+    },
+    {
+      "id": "evidence",
+      "label": "调研与科学问题",
+      "kind": "ai",
+      "row": 1,
+      "detail": "按需直觉探索，核对指南与原始文献，比较新颖性和证据缺口"
+    },
+    {
+      "id": "decide",
+      "label": "选题决策",
+      "kind": "human",
+      "row": 2,
+      "detail": "确认科学问题、范围和取舍",
+      "trigger": "需要确认研究取舍或最终提交版本",
+      "resume": "继续则进入下一阶段；调整则返回相关阶段。"
+    },
+    {
+      "id": "outline",
+      "label": "大纲与方案",
+      "kind": "ai",
+      "row": 3,
+      "detail": "z-writing 构建章节计划、证据、图表与技术路线"
+    },
+    {
+      "id": "draft",
+      "label": "撰写与图示",
+      "kind": "ai",
+      "row": 4,
+      "detail": "z-writing 起草，omnidraw 图示，z-humanizer 按需润色"
+    },
+    {
+      "id": "review",
+      "label": "评审与形式核验",
+      "kind": "check",
+      "row": 5,
+      "detail": "逐章节核对证据、图文、指南与预算；问题局部返工"
+    },
+    {
+      "id": "final",
+      "label": "定稿确认",
+      "kind": "human",
+      "row": 6,
+      "detail": "确认事实、预算与提交版本",
+      "trigger": "需要确认研究取舍或最终提交版本",
+      "resume": "继续则进入下一阶段；调整则返回相关阶段。"
+    },
+    {
+      "id": "end",
+      "label": "交付",
+      "kind": "terminal",
+      "row": 7,
+      "detail": "交付材料并记录版本"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "evidence",
+      "label": "开始",
+      "kind": "normal"
+    },
+    {
+      "from": "evidence",
+      "to": "decide",
+      "label": "证据与方案",
+      "kind": "normal"
+    },
+    {
+      "from": "decide",
+      "to": "outline",
+      "label": "确认",
+      "kind": "normal"
+    },
+    {
+      "from": "decide",
+      "to": "evidence",
+      "label": "调整",
+      "kind": "rework"
+    },
+    {
+      "from": "outline",
+      "to": "draft",
+      "label": "形成大纲",
+      "kind": "normal"
+    },
+    {
+      "from": "draft",
+      "to": "review",
+      "label": "完成草稿",
+      "kind": "normal"
+    },
+    {
+      "from": "review",
+      "to": "draft",
+      "label": "不通过：返工",
+      "kind": "rework"
+    },
+    {
+      "from": "review",
+      "to": "final",
+      "label": "通过",
+      "kind": "normal"
+    },
+    {
+      "from": "final",
+      "to": "draft",
+      "label": "调整",
+      "kind": "rework"
+    },
+    {
+      "from": "final",
+      "to": "end",
+      "label": "确认",
+      "kind": "normal"
+    }
+  ]
+}

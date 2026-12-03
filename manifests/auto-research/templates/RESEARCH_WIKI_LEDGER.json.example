@@ -1,0 +1,38 @@
+{
+  "fixture_only": true,
+  "wiki_index": {
+    "schema_version": 1,
+    "claims": [
+      {
+        "id": "batch-latency",
+        "claim": "Batching reduced the synthetic fixture latency.",
+        "scope": "The synthetic test harness only; a retry is a distinct condition.",
+        "proof_status": "not-applicable",
+        "evidence": [
+          {
+            "kind": "experiment",
+            "relation": "supports",
+            "path": "templates/RESEARCH_WIKI_EVIDENCE.txt.example",
+            "sha256": "281050ceaff5eab1f47f7ba4b9b9881b32307d9986032a47dc3b9bc3ce1090e5",
+            "lines": [
+              2,
+              2
+            ],
+            "note": "Synthetic baseline comparison."
+          },
+          {
+            "kind": "experiment",
+            "relation": "contradicts",
+            "path": "templates/RESEARCH_WIKI_EVIDENCE.txt.example",
+            "sha256": "281050ceaff5eab1f47f7ba4b9b9881b32307d9986032a47dc3b9bc3ce1090e5",
+            "lines": [
+              3,
+              3
+            ],
+            "note": "Synthetic retry case; retain as a negative result."
+          }
+        ]
+      }
+    ]
+  }
+}
