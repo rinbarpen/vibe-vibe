@@ -52,7 +52,7 @@ LibreOffice 有 Windows 和 macOS 版本，但不是这两个系统的预装前�
 
 [六类基金框架目录](templates/families/catalog.md) 涵盖国自然、国社科、教育部人文社科、国家重点研发、省市科技和省市社科；均为规划框架，不是官方申请书。每项申请需核对当年官方指南、系统和原件；不同申请保存在各自目录，重要记录追加到 `MANIFEST.md`。
 
-可复制 [LaTeX 工作稿](templates/latex/README.md) 到申请目录，用安装后的 Python 工具 `rules/fund-proposal/scripts/fund_documents.py doctor` 检查 XeLaTeX、Pandoc 等工具；按照该说明构建 PDF 和 DOCX。两个文件都来自同一个 `.tex` 源，DOCX 并非从 PDF 反向识别。预存原件，使用新输出目录；真实 Word 模板格式、字段、公式、图表、引用和页面需要目标应用复核。文档引擎与中文字体缺失时明确记录，不代表已完成排版验收。
+以官方 DOCX 模板或现有文档的工作副本为基准，完成正文、图表、字段及版式，再由该 DOCX 导出 PDF 并逐页对照。可选 [LaTeX 工作稿](templates/latex/README.md) 先转换为 DOCX 候选；处理模板、引用宏和排版后再从 DOCX 导出最终 PDF，LaTeX 直接生成的 PDF 仅供参考。[DOCX 字体与排版验收](references/docx-layout.md) 说明纸张、字体、段落、表格和文本框间距的检查。没有指定 LibreOffice 作为必需软件。
 
 [六类配图和红色待补充约定](references/figure-plan.md)：应用场景照片、研究目标、研究内容、关键问题、方法及设备示意，缺失材料用红色且带文字的待补充标记，不伪造现场照片或设备。
 

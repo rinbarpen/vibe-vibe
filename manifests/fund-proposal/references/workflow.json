@@ -35,23 +35,23 @@
     },
     {
       "id": "draft",
-      "label": "写作、配图与红字",
+      "label": "编辑 DOCX 与配图",
       "kind": "ai",
       "row": 8,
-      "detail": "示意图优先 GPT Image；真实照片与数据核验，缺失处标红"
+      "detail": "编辑 DOCX 工作副本，缺失事实标红并检查目标字体"
     },
     {
       "id": "review",
-      "label": "评审与形式核验",
+      "label": "检查 DOCX 与字段",
       "kind": "check",
       "row": 9,
-      "detail": "检查图像来源与科学关系、真实数据、红字及最终页面"
+      "detail": "核对模板、字体、框间距、图表、公式和引文字段"
     },
     {
       "id": "final",
       "label": "定稿确认",
       "kind": "human",
-      "row": 10,
+      "row": 12,
       "detail": "确认事实、预算与提交版本",
       "trigger": "需确认事实、预算和提交版本",
       "resume": "确认后交付；调整则返工。"
@@ -60,7 +60,7 @@
       "id": "end",
       "label": "交付",
       "kind": "terminal",
-      "row": 11,
+      "row": 13,
       "detail": "交付材料并记录版本"
     },
     {
@@ -90,6 +90,20 @@
       "kind": "check",
       "row": 2,
       "detail": "材料缺失时记录待验，独立研究可继续"
+    },
+    {
+      "id": "export",
+      "label": "由 DOCX 导出 PDF",
+      "kind": "ai",
+      "row": 10,
+      "detail": "从核验后的当前 DOCX 版本导出 PDF 并记录哈希"
+    },
+    {
+      "id": "pdfreview",
+      "label": "逐页对照 PDF",
+      "kind": "check",
+      "row": 11,
+      "detail": "逐页比对字体字号、页边距、段落、文本框、图表与最终 DOCX"
     }
   ],
   "edges": [
@@ -122,12 +136,6 @@
       "to": "draft",
       "label": "不通过：返工",
       "kind": "rework"
-    },
-    {
-      "from": "review",
-      "to": "final",
-      "label": "通过",
-      "kind": "normal"
     },
     {
       "from": "final",
@@ -193,6 +201,30 @@
       "from": "official",
       "to": "evidence",
       "label": "有效或待核验",
+      "kind": "normal"
+    },
+    {
+      "from": "review",
+      "to": "export",
+      "label": "通过",
+      "kind": "normal"
+    },
+    {
+      "from": "export",
+      "to": "pdfreview",
+      "label": "导出完成",
+      "kind": "normal"
+    },
+    {
+      "from": "pdfreview",
+      "to": "draft",
+      "label": "不一致：返工",
+      "kind": "rework"
+    },
+    {
+      "from": "pdfreview",
+      "to": "final",
+      "label": "一致",
       "kind": "normal"
     }
   ]

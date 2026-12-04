@@ -1,34 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1676" height="2222" viewBox="0 0 1676 2222" role="img" aria-labelledby="workflow-title workflow-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1702" height="2542" viewBox="0 0 1702 2542" role="img" aria-labelledby="workflow-title workflow-description">
   <title id="workflow-title">基金申请书工作流</title>
   <desc id="workflow-description">人机协作规则，不表示实际进度。 设计规范示意，不代表实时运行状态。左侧 AI 执行，中间 AI 判定与校验，右侧人工决策；橙色虚线表示返工。</desc>
   <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker><marker id="rework-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#c2410c"/></marker></defs>
   <g font-family="system-ui, -apple-system, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" fill="#0f172a">
-    <rect width="1676" height="2222" fill="#ffffff"/>
+    <rect width="1702" height="2542" fill="#ffffff"/>
     <text x="28" y="38" font-size="26" font-weight="700">基金申请书工作流</text>
     <text x="28" y="74" font-size="13" fill="#64748b">实线：正常流转；橙色虚线：返工</text>
-    <rect x="20" y="108" width="400" height="2048" rx="14" fill="#f8faff" stroke="#e2e8f0"/>
+    <rect x="20" y="108" width="400" height="2368" rx="14" fill="#f8faff" stroke="#e2e8f0"/>
     <text x="220" y="137" text-anchor="middle" font-size="16" font-weight="700">AI 自主执行</text>
-    <rect x="430" y="108" width="400" height="2048" rx="14" fill="#f6fbf9" stroke="#e2e8f0"/>
+    <rect x="430" y="108" width="400" height="2368" rx="14" fill="#f6fbf9" stroke="#e2e8f0"/>
     <text x="630" y="137" text-anchor="middle" font-size="16" font-weight="700">AI 判定 / 校验与起止</text>
-    <rect x="840" y="108" width="400" height="2048" rx="14" fill="#fffbf5" stroke="#e2e8f0"/>
+    <rect x="840" y="108" width="400" height="2368" rx="14" fill="#fffbf5" stroke="#e2e8f0"/>
     <text x="1040" y="137" text-anchor="middle" font-size="16" font-weight="700">人工决策门</text>
     <path data-from="candidates" data-to="feasibility" d="M 220.0,872 V 915.0 H 630.0 V 958" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
     <path data-from="choose" data-to="official" d="M 220.0,392 V 435.0 H 630.0 V 478" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
     <path data-from="decide" data-to="outline" d="M 1040.0,1246 V 1289.0 H 220.0 V 1332" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
     <path data-from="draft" data-to="review" d="M 220.0,1566 V 1609.0 H 630.0 V 1652" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
     <path data-from="evidence" data-to="candidates" d="M 220.0,712 V 755.0 H 220.0 V 798" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="export" data-to="pdfreview" d="M 220.0,1886 V 1929.0 H 630.0 V 1972" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
     <path data-from="feasibility" data-to="decide" d="M 630.0,1032 V 1075.0 H 1040.0 V 1118" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-    <path data-from="final" data-to="end" d="M 1040.0,1940 V 1983.0 H 630.0 V 2026" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="final" data-to="end" d="M 1040.0,2260 V 2303.0 H 630.0 V 2346" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
     <path data-from="official" data-to="evidence" d="M 630.0,552 V 595.0 H 220.0 V 638" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
     <path data-from="outline" data-to="draft" d="M 220.0,1406 V 1449.0 H 220.0 V 1492" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-    <path data-from="review" data-to="final" d="M 630.0,1726 V 1769.0 H 1040.0 V 1812" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="pdfreview" data-to="final" d="M 630.0,2046 V 2089.0 H 1040.0 V 2132" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="review" data-to="export" d="M 630.0,1726 V 1769.0 H 220.0 V 1812" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
     <path data-from="start" data-to="choose" d="M 630.0,232 V 275.0 H 220.0 V 318" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
     <path data-from="decide" data-to="evidence" d="M 1220,1182.0 H 1270 V 615 H 220.0 V 638" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
     <path data-from="feasibility" data-to="candidates" d="M 810,995.0 H 1296 V 775 H 220.0 V 798" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
     <path data-from="feasibility" data-to="evidence" d="M 810,995.0 H 1322 V 615 H 220.0 V 638" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
-    <path data-from="final" data-to="draft" d="M 1220,1876.0 H 1348 V 1469 H 220.0 V 1492" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="final" data-to="draft" d="M 1220,2196.0 H 1348 V 1469 H 220.0 V 1492" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
     <path data-from="official" data-to="choose" d="M 810,515.0 H 1374 V 295 H 220.0 V 318" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
-    <path data-from="review" data-to="draft" d="M 810,1689.0 H 1400 V 1469 H 220.0 V 1492" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="pdfreview" data-to="draft" d="M 810,2009.0 H 1400 V 1469 H 220.0 V 1492" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="review" data-to="draft" d="M 810,1689.0 H 1426 V 1469 H 220.0 V 1492" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
     <g id="node-start" data-kind="terminal" data-row="0">
       <title>申报需求 — 收集指南、研究基础和目标</title>
       <rect x="450" y="158" width="360" height="74" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
@@ -72,37 +75,49 @@
       <text x="56" y="1364" font-size="18" font-weight="700">规划正文与六类图</text>
     </g>
     <g id="node-draft" data-kind="ai" data-row="8">
-      <title>写作、配图与红字 — 示意图优先 GPT Image；真实照片与数据核验，缺失处标红</title>
+      <title>编辑 DOCX 与配图 — 编辑 DOCX 工作副本，缺失事实标红并检查目标字体</title>
       <rect x="40" y="1492" width="360" height="74" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-      <text x="56" y="1524" font-size="18" font-weight="700">写作、配图与红字</text>
+      <text x="56" y="1524" font-size="18" font-weight="700">编辑 DOCX 与配图</text>
     </g>
     <g id="node-review" data-kind="check" data-row="9">
-      <title>评审与形式核验 — 检查图像来源与科学关系、真实数据、红字及最终页面</title>
+      <title>检查 DOCX 与字段 — 核对模板、字体、框间距、图表、公式和引文字段</title>
       <rect x="450" y="1652" width="360" height="74" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
-      <text x="466" y="1684" font-size="18" font-weight="700">评审与形式核验</text>
+      <text x="466" y="1684" font-size="18" font-weight="700">检查 DOCX 与字段</text>
     </g>
-    <g id="node-final" data-kind="human" data-row="10">
+    <g id="node-export" data-kind="ai" data-row="10">
+      <title>由 DOCX 导出 PDF — 从核验后的当前 DOCX 版本导出 PDF 并记录哈希</title>
+      <rect x="40" y="1812" width="360" height="74" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="1844" font-size="18" font-weight="700">由 DOCX 导出 PDF</text>
+    </g>
+    <g id="node-pdfreview" data-kind="check" data-row="11">
+      <title>逐页对照 PDF — 逐页比对字体字号、页边距、段落、文本框、图表与最终 DOCX</title>
+      <rect x="450" y="1972" width="360" height="74" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="2004" font-size="18" font-weight="700">逐页对照 PDF</text>
+    </g>
+    <g id="node-final" data-kind="human" data-row="12">
       <title>定稿确认 — 确认事实、预算与提交版本</title>
-      <rect x="860" y="1812" width="360" height="128" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
-      <text x="876" y="1844" font-size="18" font-weight="700">定稿确认</text>
-      <text x="876" y="1880" font-size="14" fill="#9a3412">介入条件：需确认事实、预算和提交版本</text>
-      <text x="876" y="1900" font-size="14" fill="#9a3412">恢复执行：确认后交付；调整则返工。</text>
+      <rect x="860" y="2132" width="360" height="128" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+      <text x="876" y="2164" font-size="18" font-weight="700">定稿确认</text>
+      <text x="876" y="2200" font-size="14" fill="#9a3412">介入条件：需确认事实、预算和提交版本</text>
+      <text x="876" y="2220" font-size="14" fill="#9a3412">恢复执行：确认后交付；调整则返工。</text>
     </g>
-    <g id="node-end" data-kind="terminal" data-row="11">
+    <g id="node-end" data-kind="terminal" data-row="13">
       <title>交付 — 交付材料并记录版本</title>
-      <rect x="450" y="2026" width="360" height="74" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
-      <text x="466" y="2058" font-size="18" font-weight="700">交付</text>
+      <rect x="450" y="2346" width="360" height="74" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="2378" font-size="18" font-weight="700">交付</text>
     </g>
     <text x="630.0" y="1280.0" text-anchor="middle" font-size="12" fill="#64748b">确认</text>
     <text x="835.0" y="1066.0" text-anchor="middle" font-size="12" fill="#64748b">可供选择</text>
-    <text x="835.0" y="1974.0" text-anchor="middle" font-size="12" fill="#64748b">确认</text>
+    <text x="835.0" y="2294.0" text-anchor="middle" font-size="12" fill="#64748b">确认</text>
     <text x="425.0" y="586.0" text-anchor="middle" font-size="12" fill="#64748b">有效或待核验</text>
-    <text x="835.0" y="1760.0" text-anchor="middle" font-size="12" fill="#64748b">通过</text>
+    <text x="835.0" y="2080.0" text-anchor="middle" font-size="12" fill="#64748b">一致</text>
+    <text x="425.0" y="1760.0" text-anchor="middle" font-size="12" fill="#64748b">通过</text>
     <text x="1280" y="898.5" text-anchor="start" font-size="12" fill="#c2410c">调整</text>
     <text x="1306" y="885.0" text-anchor="start" font-size="12" fill="#c2410c">修订方案</text>
     <text x="1332" y="805.0" text-anchor="start" font-size="12" fill="#c2410c">证据不足</text>
-    <text x="1358" y="1672.5" text-anchor="start" font-size="12" fill="#c2410c">调整</text>
+    <text x="1358" y="1832.5" text-anchor="start" font-size="12" fill="#c2410c">调整</text>
     <text x="1384" y="405.0" text-anchor="start" font-size="12" fill="#c2410c">类型有误</text>
-    <text x="1410" y="1579.0" text-anchor="start" font-size="12" fill="#c2410c">不通过：返工</text>
+    <text x="1410" y="1739.0" text-anchor="start" font-size="12" fill="#c2410c">不一致：返工</text>
+    <text x="1436" y="1579.0" text-anchor="start" font-size="12" fill="#c2410c">不通过：返工</text>
   </g>
 </svg>

@@ -216,3 +216,5 @@
 写作配图及红色待补充要求见 `rules/fund-proposal/references/figure-plan.md`。
 
 生成类示意图默认优先 GPT Image；真实场景照片、数据和可编辑要求遵循 `rules/fund-proposal/references/figure-plan.md`。
+
+默认先完成 DOCX 工作副本及格式/字段校验，再由该 DOCX 导出 PDF；字体、文本框及间距要求见 `rules/fund-proposal/references/docx-layout.md`。
