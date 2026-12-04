@@ -265,7 +265,7 @@ def test_script_arguments_are_real_tokens_and_tutor_target_first(tmp_path, monke
         assert "-o Team With Spaces" not in cmd
 
 
-@pytest.mark.parametrize("name", ["tutor", "ui-testing", "fund-proposal", "auto-research-ars"])
+@pytest.mark.parametrize("name", ["tutor", "ui-testing", "fund-proposal"])
 def test_scripts_without_dry_run_support_are_not_executed(tmp_path, monkeypatch, name):
     root = repo(tmp_path)
     template = manifest(root, name)

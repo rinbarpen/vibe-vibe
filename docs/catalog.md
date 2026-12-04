@@ -129,7 +129,6 @@ Manifest 是项目级配置包，通常包含 `CLAUDE.md`、`AGENTS.md`、规则
 | --- | --- |
 | `vibe-coding` | 通用软件工程全生命周期 |
 | `auto-research` | 文献、实验、论文与图表自动化 |
-| `auto-research-ars` | 基于 ARS 的多阶段科研流水线 |
 | `fund-proposal` | 基金申请与项目建议书 |
 | `git-manager` | Git 仓库与镜像管理 |
 | `tutor` | 对话式学习导师：教材/主题辅导、自动图文笔记与学习记录 |

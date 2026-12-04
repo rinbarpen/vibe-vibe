@@ -173,13 +173,14 @@ def render(workflow):
     font = "system-ui, -apple-system, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif"
     card_width, lane_pitch, left, gap = 360, 410, 40, 86
     title_lines = _wrap(workflow["title"], 76)
-    desc_lines = _wrap(workflow["description"], 138)
+    desc_lines = []  # Description remains available to assistive technology.
     header_bottom = 36 + len(title_lines) * 32 + len(desc_lines) * 20 + 40
     content_top = header_bottom + 50
     row_heights, text_lines = {}, {}
     for node in nodes:
         label = _wrap(node["label"], 33)
-        detail = _wrap(node["detail"], 43)
+        # Details remain in the accessible title; layout and labels carry the visual hierarchy.
+        detail = []
         extra = []
         if node["kind"] == "human":
             extra = _wrap("介入条件：" + node["trigger"], 43) + _wrap("恢复执行：" + node["resume"], 43)
@@ -209,7 +210,7 @@ def render(workflow):
     for line in desc_lines:
         add(f'    <text x="28" y="{y}" font-size="14" fill="#475569">{esc(line)}</text>')
         y += 20
-    add(f'    <text x="28" y="{y + 4}" font-size="13" fill="#64748b">设计规范 · 静态流程示意，不代表执行状态 · 实线：正常流转；橙色虚线：返工</text>')
+    add(f'    <text x="28" y="{y + 4}" font-size="13" fill="#64748b">实线：正常流转；橙色虚线：返工</text>')
     for lane, label in enumerate(("AI 自主执行", "AI 判定 / 校验与起止", "人工决策门")):
         x = 20 + lane * lane_pitch
         add(f'    <rect x="{x}" y="{header_bottom}" width="400" height="{cursor - header_bottom - 30}" rx="14" fill="{("#f8faff", "#f6fbf9", "#fffbf5")[lane]}" stroke="#e2e8f0"/>')
@@ -244,7 +245,8 @@ def render(workflow):
             else:
                 path = f"M {source_center},{sy + sh} V {mid_y} H {target_center} V {ty}"
             anchor_x = (source_center + target_center) / 2
-            edge_labels.append((anchor_x + (12 if source_center == target_center else 0), mid_y - 9, edge["label"], color, "start" if source_center == target_center else "middle"))
+            if sum(1 for candidate in edges if candidate["from"] == edge["from"]) > 1:
+                edge_labels.append((anchor_x + (12 if source_center == target_center else 0), mid_y - 9, edge["label"], color, "start" if source_center == target_center else "middle"))
         else:
             # Same-row or upward normal edges remain supported via a gutter.
             rail = max(sx + sw, tx + tw) + 18
@@ -259,8 +261,7 @@ def render(workflow):
         add(f'    <g id="node-{esc(node["id"])}" data-kind="{node["kind"]}" data-row="{node["row"]}">')
         add(f'      <title>{esc(node["label"] + " — " + node["detail"])}</title>')
         add(f'      <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{26 if node["kind"] == "terminal" else 10}" fill="{fill}" stroke="{border}" stroke-width="1.8"/>')
-        add(f'      <text x="{x + 16}" y="{y + 24}" font-size="12" fill="{border}" font-weight="700">{badge}</text>')
-        line_y = y + 50
+        line_y = y + 32
         for line in label:
             add(f'      <text x="{x + 16}" y="{line_y}" font-size="18" font-weight="700">{esc(line)}</text>')
             line_y += 24
@@ -275,8 +276,7 @@ def render(workflow):
         add('    </g>')
     for x, y, label, color, anchor in edge_labels:
         for i, line in enumerate(_wrap(label, 23)):
-            add(f'    <text x="{x}" y="{y + i * 17}" text-anchor="{anchor}" font-size="12" fill="{color}" stroke="#ffffff" stroke-width="4" paint-order="stroke">{esc(line)}</text>')
-    add(f'    <text x="28" y="{height - 26}" font-size="12" fill="#64748b">schema_version: 1 · 人工节点必须定义介入条件与恢复位置 · 修改 JSON 后重新生成并执行 --check</text>')
+            add(f'    <text x="{x}" y="{y + i * 17}" text-anchor="{anchor}" font-size="12" fill="{color}">{esc(line)}</text>')
     add('  </g>\n</svg>')
     return "\n".join(parts) + "\n"
 

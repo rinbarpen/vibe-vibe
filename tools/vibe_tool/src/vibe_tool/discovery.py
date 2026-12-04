@@ -110,6 +110,12 @@ def discover_skills(*roots: Path) -> list[SkillInfo]:
 
 def resolve_manifest(manifests_dir: Path, name: str) -> ManifestInfo:
     """Look up a single manifest by name. Raises ValueError with candidates."""
+    if name.lower() == "auto-research-ars":
+        raise ValueError(
+            "Manifest 'auto-research-ars' has been discontinued. "
+            "Existing project files are unchanged; review 'auto-research' separately "
+            "before choosing whether to configure it. No automatic migration is performed."
+        )
     if name.lower() == "knowledge-learning":
         raise ValueError(
             "Manifest 'knowledge-learning' has been renamed to 'tutor'.\n"

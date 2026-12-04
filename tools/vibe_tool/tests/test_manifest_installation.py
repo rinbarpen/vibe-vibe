@@ -97,7 +97,6 @@ class ScriptDelegationTests(unittest.TestCase):
                             f"--cloud={values['cloud']}", "-f"],
             "github-enterprise": [*identity, "-f"],
             "auto-research": identity[:-2] + ["-f"],
-            "auto-research-ars": ["-f"],
             "tutor": ["--scenario", values["scenario"], "--force"],
             # The UI installer overwrites templates already and has no force flag.
             "ui-testing": [f"--scenario={values['scenario']}"],
@@ -138,7 +137,7 @@ class ScriptDelegationTests(unittest.TestCase):
         self.assertEqual(rc, 17)
 
     def test_dry_run_never_executes_scripts_without_a_native_preview(self):
-        for name in ("github-enterprise", "auto-research-ars", "tutor", "ui-testing",
+        for name in ("github-enterprise", "tutor", "ui-testing",
                      "fund-proposal", "unmapped-fixture"):
             with self.subTest(manifest=name):
                 output = io.StringIO()

@@ -51,7 +51,6 @@ Version selection: `MAJOR.MINOR.PATCH` — a major update increments MAJOR and r
 ├── manifests/               # Project initialization templates (CLAUDE.md + AGENTS.md + rules + scenarios)
 │   ├── vibe-coding/         # Core full-stack development lifecycle manifest
 │   ├── auto-research/       # Automated research pipeline
-│   ├── auto-research-ars/   # Auto research with ARS integration
 │   ├── fund-proposal/       # Grant proposal writing
 │   ├── market-analysis/     # Market research & competitive analysis
 │   ├── novel-writing/       # Fiction writing

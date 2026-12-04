@@ -17,7 +17,7 @@ NATIVE = {
     'unity-game': 'scripts/install_manifest.py',
     'game-design': 'scripts/install_manifest.py',
 }
-LEGACY = {'vibe-coding', 'auto-research', 'auto-research-ars', 'ui-testing', 'fund-proposal'}
+LEGACY = {'vibe-coding', 'auto-research', 'ui-testing', 'fund-proposal'}
 
 VIBE_WORKFLOW_ASSETS = (
     'references/refactor-mode.md',
@@ -123,9 +123,6 @@ def _render_raw(manifest, stage: Path, target: Path, options: dict[str, str]):
         _vibe(src, stage, target, options)
     elif name == 'auto-research':
         _research(src, stage, options)
-    elif name == 'auto-research-ars':
-        for directory in ('references', 'templates'):
-            _tree(src / directory, stage, directory)
     elif name == 'ui-testing':
         subst = {'{{UI_TESTING_MANIFEST}}': src.as_posix()}
         _tree(src / 'rules', stage, '.cursor/rules', subst)

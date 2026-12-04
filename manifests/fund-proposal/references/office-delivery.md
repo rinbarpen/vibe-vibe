@@ -14,3 +14,7 @@
 ## 图文和演示的 UI/UX 文案约束
 
 **Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.** 图示、演示和表格按媒介读取 `.agents/skills/omnidraw/references/ui-design.md`、`.agents/skills/omnippt/SKILL.md` 或 `.agents/skills/omnisheet/SKILL.md` 中适用约束；让位置、分组、对齐和层级表达关系，删除不提供新信息的副标题、重复说明与装饰性小字。必要的单位、图例、来源、风险和科学限定必须保留；视觉简化不改变数据或结论。按实际最终尺寸或视图渲染检查可读、遮挡、裁切和层级，未检查记录待验。
+
+## Word 字段与宏
+
+DOCX 的文献采用 Word 原生 CITATION/BIBLIOGRAPHY 或既有文献管理器；图表编号与正文引用采用 SEQ、书签和 REF，保留真实数据及目标应用的引用行为。不能把静态编号或 Pandoc citeproc 文字当成动态字段。LaTeX 的受支持引用和图注交接见 `rules/fund-proposal/templates/latex/README.md`；将文献录入 Word 当前源列表后，在独立副本执行 `FundFields.bas`，再核查字段及全页。该模块只处理其自有标记，保留已有文献管理器字段。Word 宏运行证据与静态源码存在分开记录；DOCX 保留字段而非 VBA，需自带宏时使用 DOCM/DOTM。无桌面 Word 或缺少来源时标记待验，不声称已完成宏处理。

@@ -13,7 +13,7 @@ cd "$PROJECT_ROOT"
 echo "Initializing Fund Proposal project (Fund_Craft_Pro) from: $MANIFEST_DIR"
 
 # 1. 创建项目目录结构
-mkdir -p draft outline refs assets final rules/fund-proposal/rules rules/fund-proposal/references rules/fund-proposal/commands
+mkdir -p draft outline refs assets final rules/fund-proposal/rules rules/fund-proposal/references rules/fund-proposal/commands rules/fund-proposal/scripts
 
 # 2. 复制核心配置文件
 [ ! -f CLAUDE.md ] && cp "$MANIFEST_DIR/CLAUDE.md" CLAUDE.md && echo "Created CLAUDE.md"
@@ -24,6 +24,10 @@ mkdir -p draft outline refs assets final rules/fund-proposal/rules rules/fund-pr
 for file in "$MANIFEST_DIR"/references/* "$MANIFEST_DIR"/scripts/render_workflow.py; do
     [ -e "rules/fund-proposal/references/$(basename "$file")" ] || cp "$file" rules/fund-proposal/references/
 done
+for file in "$MANIFEST_DIR/scripts/fund_documents.py" "$MANIFEST_DIR/scripts/fund_fields.lua"; do
+    [ -e "rules/fund-proposal/scripts/$(basename "$file")" ] || cp "$file" rules/fund-proposal/scripts/
+done
+[ -d rules/fund-proposal/templates ] || cp -R "$MANIFEST_DIR/templates" rules/fund-proposal/templates
 [ -e rules/fund-proposal/commands/COMMANDS.md ] || cp "$MANIFEST_DIR/commands/COMMANDS.md" rules/fund-proposal/commands/
 
 # 4. 创建初始大纲文件

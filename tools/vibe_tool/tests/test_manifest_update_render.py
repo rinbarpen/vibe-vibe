@@ -60,8 +60,12 @@ def test_render_every_manifest_never_writes_project(tmp_path: Path, name: str) -
     assert Path("CLAUDE.md") in paths
     assert Path("AGENTS.md") in paths
     assert (Path("MANIFEST.md") in paths) == (name == "vibe-coding")
+    # rules/<manifest>/ is a managed static bundle, not project documentation.
+    # Its supporting README files are updateable; project-owned files remain protected.
     assert not any(path.name in {"README.md", "CONTRIBUTING.md", "VERSION", "CHANGELOG.md", ".gitkeep"}
-                   for path in paths)
+                   and not path.is_relative_to(Path("rules") / name) for path in paths)
+    if name == "fund-proposal":
+        assert Path("rules/fund-proposal/templates/latex/README.md") in paths
     assert not any(path.parts[0] in {".auto-research", ".vibe-tool", "notes", "outline", ".git"}
                    for path in paths)
     assert not (stage / ".git").exists()

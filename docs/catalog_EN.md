@@ -131,7 +131,6 @@ Templates can declare required Skills in `skills.txt`; `init/add manifest` insta
 | --- | --- |
 | `vibe-coding` | General software engineering lifecycle |
 | `auto-research` | Literature, experiments, papers, and figures |
-| `auto-research-ars` | ARS-based multi-stage research pipeline |
 | `fund-proposal` | Grant applications and project proposals |
 | `git-manager` | Git repository and mirror management |
 | `tutor` | Conversational tutoring for textbooks or topics, illustrated notes, and learning records |

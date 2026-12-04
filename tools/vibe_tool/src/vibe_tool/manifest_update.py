@@ -243,6 +243,4 @@ def _is_resource(name: str, relative: Path, options: dict[str, str]) -> bool:
         return any(_under(relative, Path(root)) for root in (
             ".github", "scripts", "references", "templates", "writing", "lifecycle",
         ))
-    if name == "auto-research-ars":
-        return any(_under(relative, Path(root)) for root in ("references", "templates"))
     return False

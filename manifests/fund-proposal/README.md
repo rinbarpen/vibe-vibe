@@ -21,7 +21,7 @@ setup 不需要 Bash。安装后用 `vibe project list` 查看登记名，再通
 
 工作流：确认申报指南与研究基础 → 查证文献、提出科学问题 → 申请人确认方向 → 大纲与研究方案 → 分节撰写与绘图 → AI 评审及形式检查，不通过则返工 → 申请人确认事实、预算与提交版本 → 交付并记录。指南有歧义、材料缺失或目标改变时暂停相应决策，补齐后从对应阶段继续。`/init` 等名称是对话阶段提示，不保证宿主注册了斜杠命令。
 
-`mine/` 子技能分工：`z-writing` 负责大纲与章节写作，`z-humanizer` 按需做学术语域润色，`omnidraw` 负责图示路由（流程图用随包 `mermaid`，机制示意图按需用 `scientific-schematics`）。它们的子资源随对应 skill 复制；所选外部工具或 MCP 仍需按任务检查。
+`mine/` 子技能分工：`z-writing` 负责大纲与章节写作，`z-humanizer` 按需做学术语域润色，`omnidraw` 负责图示路由（生成类示意图优先 GPT Image；Mermaid 或 scientific-schematics 按实际条件作为备选）。它们的子资源随对应 skill 复制；所选外部工具或 MCP 仍需按任务检查。
 
 借鉴 auto-research：按需直觉成题、核对原始文献与新颖性、按章节维护轻量写作计划、按证据审查并局部返工；不继承论文投稿或实验执行的专用门槛。章节计划写入 `outline/skeleton.md`，产物仍只登记在 `MANIFEST.md`。
 
@@ -47,3 +47,13 @@ LibreOffice 有 Windows 和 macOS 版本，但不是这两个系统的预装前�
 细则：[选题探索与方案形成](references/exploration.md) · [Word、Excel、PowerPoint 与 PDF 交付](references/office-delivery.md)。办公 skills 提供按需路由，不表示目标应用的自动化、重算或渲染已通过平台验证。
 
 图示和演示遵循 vibe-coding 的 UI/UX 文案约束：**Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.** 通过层级和布局解释关系，同时保留必要科学标签、单位与来源；具体适配随 `omnidraw` 的 `references/ui-design.md` 安装。
+
+## 多模板和 LaTeX 输出
+
+[六类基金框架目录](templates/families/catalog.md) 涵盖国自然、国社科、教育部人文社科、国家重点研发、省市科技和省市社科；均为规划框架，不是官方申请书。每项申请需核对当年官方指南、系统和原件；不同申请保存在各自目录，重要记录追加到 `MANIFEST.md`。
+
+可复制 [LaTeX 工作稿](templates/latex/README.md) 到申请目录，用安装后的 Python 工具 `rules/fund-proposal/scripts/fund_documents.py doctor` 检查 XeLaTeX、Pandoc 等工具；按照该说明构建 PDF 和 DOCX。两个文件都来自同一个 `.tex` 源，DOCX 并非从 PDF 反向识别。预存原件，使用新输出目录；真实 Word 模板格式、字段、公式、图表、引用和页面需要目标应用复核。文档引擎与中文字体缺失时明确记录，不代表已完成排版验收。
+
+[六类配图和红色待补充约定](references/figure-plan.md)：应用场景照片、研究目标、研究内容、关键问题、方法及设备示意，缺失材料用红色且带文字的待补充标记，不伪造现场照片或设备。
+
+基金示意图默认优先使用当前宿主实际可用的 GPT Image 图像工具；真实场景照片和精确数据图仍以实际素材、数据及可复现方法为准，不以生成内容冒充证据。工具不可用或用户指定其他工具时记录实际路线。

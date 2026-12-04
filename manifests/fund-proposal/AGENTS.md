@@ -93,6 +93,12 @@ AI 助手在撰写与修改中文基金申请书时的协作角色与工作流�
 
 在项目中读取 [选题探索与方案形成](rules/fund-proposal/references/exploration.md) 和 [办公文件交付](rules/fund-proposal/references/office-delivery.md)：明确输入、证据、候选、竞争解释、可行性、申请人决策、章节及返工，不强制重复问答。按所需格式加载 `.agents/skills/omnisheet/SKILL.md`、`.agents/skills/omnippt/SKILL.md`；Word 使用 z-writing 和实际可用的文档引擎。办公软件的安装、重算、格式保真与视觉验收分别核实；缺失时记录 pending，不要求 LibreOffice。
 
+## 多模板与 LaTeX 交付
+
+使用 `rules/fund-proposal/templates/families/catalog.md` 按用户明确的类别、年份和地区选择六类写作框架；具体适用版本、正式目录和格式以用户提供或主管部门当年的原件为准。无资料时记录待核验，不将框架当作官方申请书。每份申请在 `applications/<申请标识>/` 下独立保留选择、官方来源与核验日期、原件、计划和草稿；原件只读、修改在副本，现有项目不强制迁移；产物和用户决定仍追加至 `MANIFEST.md`。对在线表单和系统生成字段标记待填报，不假称已上传。
+
+按需将 `rules/fund-proposal/templates/latex/` 复制到申请目录写作；已有 Word/Markdown/LaTeX 不强制更换。用 `rules/fund-proposal/scripts/fund_documents.py doctor` 检查环境；`build <源.tex> --output-dir <新目录> --target both` 从相同源生成 PDF 与 DOCX，避免 PDF 反向识别。检查构建记录、图表、参考文献、公式、编号和最终页面，官方模板须按实际应用能力单独核验；工具无法证明其保真，未完成检查标记待验。用户决定是否采纳和提交，不擅自操作申报系统。
+
 <!-- vibe:collaboration-contract:begin -->
 ## GPT 模型协作约定
 
@@ -238,3 +244,9 @@ AI 助手在撰写与修改中文基金申请书时的协作角色与工作流�
 请依据上述要求直接推进。一般实现细节由你结合项目现状决定；缺失信息确实影响目标、授权、关键正确性或显著成本时，再向我提出具体问题。最终交付实际结果、验证证据和必要限制。
 ```
 <!-- vibe:collaboration-contract:end -->
+
+Word 引文与图表编号按 `rules/fund-proposal/templates/latex/README.md` 交接；生成 DOCX 是宏运行前的候选稿，实际运行 Word 宏及核验字段后方可称为宏处理。图文约束需检查实际成图并返工，而非只写在生成提示词中。
+
+基金本子的大纲必须按 [六类图与红字待补充约定](rules/fund-proposal/references/figure-plan.md) 规划应用场景照片、研究目标、研究内容、拟解决关键问题、研究方法和实验设备；缺失事实、素材或待申请人决定之处，原位使用红色 `【待补充：具体内容】`，补齐核验后移除并复核。
+
+基金本子的生成类示意图默认优先 GPT Image：按 `rules/fund-proposal/references/figure-plan.md` 和 `.agents/skills/omnidraw/gpt-image-2/SKILL.md` 使用当前宿主实际可用工具，并在成图后核对科学关系、必要文字和最终尺寸；真实场景照片和精确数据图按该规则保留真实来源及数据。

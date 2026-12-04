@@ -44,10 +44,6 @@ _SCRIPT_FLAG_MAP: dict[str, dict[str, str]] = {
         "force": "-f",
         "dry_run": "-n",
     },
-    "auto-research-ars": {
-        "force": "-f",
-        "dry_run": "-n",
-    },
     "tutor": {
         "scenario": "--scenario {value}",
         "force": "--force",

@@ -14,77 +14,85 @@
       "id": "evidence",
       "label": "研究基础与文献",
       "kind": "ai",
-      "row": 1,
+      "row": 3,
       "detail": "核对指南与来源，整理基础、约束和证据缺口"
     },
     {
       "id": "decide",
       "label": "选题决策",
       "kind": "human",
-      "row": 4,
+      "row": 6,
       "detail": "确认科学问题、范围和取舍",
-      "trigger": "需要确认研究取舍或最终提交版本",
-      "resume": "继续则进入下一阶段；调整则返回相关阶段。"
+      "trigger": "需选择研究方向或权衡风险",
+      "resume": "确认后规划；调整则回到调研。"
     },
     {
       "id": "outline",
-      "label": "大纲与方案",
+      "label": "规划正文与六类图",
       "kind": "ai",
-      "row": 5,
-      "detail": "z-writing 构建章节计划、证据、图表与技术路线"
+      "row": 7,
+      "detail": "规划场景照片、目标、内容、问题、方法与设备，记录来源和红色待补充"
     },
     {
       "id": "draft",
-      "label": "写作与办公文件",
+      "label": "写作、配图与红字",
       "kind": "ai",
-      "row": 6,
-      "detail": "按需制作正文、图表、预算表与演示；核查目标应用能力"
+      "row": 8,
+      "detail": "示意图优先 GPT Image；真实照片与数据核验，缺失处标红"
     },
     {
       "id": "review",
       "label": "评审与形式核验",
       "kind": "check",
-      "row": 7,
-      "detail": "检查科学论证、引用、公式和目标格式；缺能力保持待验"
+      "row": 9,
+      "detail": "检查图像来源与科学关系、真实数据、红字及最终页面"
     },
     {
       "id": "final",
       "label": "定稿确认",
       "kind": "human",
-      "row": 8,
+      "row": 10,
       "detail": "确认事实、预算与提交版本",
-      "trigger": "需要确认研究取舍或最终提交版本",
-      "resume": "继续则进入下一阶段；调整则返回相关阶段。"
+      "trigger": "需确认事实、预算和提交版本",
+      "resume": "确认后交付；调整则返工。"
     },
     {
       "id": "end",
       "label": "交付",
       "kind": "terminal",
-      "row": 9,
+      "row": 11,
       "detail": "交付材料并记录版本"
     },
     {
       "id": "candidates",
       "label": "候选与竞争解释",
       "kind": "ai",
-      "row": 2,
+      "row": 4,
       "detail": "建立科学问题、假说、预测与文献对照"
     },
     {
       "id": "feasibility",
       "label": "论证与可行性检查",
       "kind": "check",
-      "row": 3,
+      "row": 5,
       "detail": "核对研究基础、反证、资源和风险；缺证据返回调研"
+    },
+    {
+      "id": "choose",
+      "label": "选择基金模板",
+      "kind": "ai",
+      "row": 1,
+      "detail": "按类型、年份、地区选框架并保留官方原件"
+    },
+    {
+      "id": "official",
+      "label": "核验官方材料",
+      "kind": "check",
+      "row": 2,
+      "detail": "材料缺失时记录待验，独立研究可继续"
     }
   ],
   "edges": [
-    {
-      "from": "start",
-      "to": "evidence",
-      "label": "开始",
-      "kind": "normal"
-    },
     {
       "from": "decide",
       "to": "outline",
@@ -161,6 +169,30 @@
       "from": "feasibility",
       "to": "decide",
       "label": "可供选择",
+      "kind": "normal"
+    },
+    {
+      "from": "start",
+      "to": "choose",
+      "label": "选择",
+      "kind": "normal"
+    },
+    {
+      "from": "choose",
+      "to": "official",
+      "label": "核验",
+      "kind": "normal"
+    },
+    {
+      "from": "official",
+      "to": "choose",
+      "label": "类型有误",
+      "kind": "rework"
+    },
+    {
+      "from": "official",
+      "to": "evidence",
+      "label": "有效或待核验",
       "kind": "normal"
     }
   ]

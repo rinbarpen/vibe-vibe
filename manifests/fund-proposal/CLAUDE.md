@@ -65,6 +65,8 @@
 
 探索与办公文件细则见 `rules/fund-proposal/references/exploration.md` 和 `rules/fund-proposal/references/office-delivery.md`；细分 Word、Excel、PowerPoint 的制作与验收，按实际平台能力执行。
 
+多类型申请框架及 LaTeX 交付见 `rules/fund-proposal/templates/families/catalog.md` 和 `rules/fund-proposal/templates/latex/README.md`，业务规则以 AGENTS.md 为准。
+
 <!-- vibe:collaboration-contract:begin -->
 ## GPT 模型协作约定
 
@@ -210,3 +212,7 @@
 请依据上述要求直接推进。一般实现细节由你结合项目现状决定；缺失信息确实影响目标、授权、关键正确性或显著成本时，再向我提出具体问题。最终交付实际结果、验证证据和必要限制。
 ```
 <!-- vibe:collaboration-contract:end -->
+
+写作配图及红色待补充要求见 `rules/fund-proposal/references/figure-plan.md`。
+
+生成类示意图默认优先 GPT Image；真实场景照片、数据和可编辑要求遵循 `rules/fund-proposal/references/figure-plan.md`。
