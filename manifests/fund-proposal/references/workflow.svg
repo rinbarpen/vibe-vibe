@@ -75,14 +75,14 @@
       <text x="56" y="1364" font-size="18" font-weight="700">规划正文与六类图</text>
     </g>
     <g id="node-draft" data-kind="ai" data-row="8">
-      <title>编辑 DOCX 与配图 — 编辑 DOCX 工作副本，缺失事实标红并检查目标字体</title>
+      <title>编辑 DOCX 与配图 — 副本写作及定点修复；行内变量与公式保持可编辑，缺失事实标红</title>
       <rect x="40" y="1492" width="360" height="74" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
       <text x="56" y="1524" font-size="18" font-weight="700">编辑 DOCX 与配图</text>
     </g>
     <g id="node-review" data-kind="check" data-row="9">
-      <title>检查 DOCX 与字段 — 核对模板、字体、框间距、图表、公式和引文字段</title>
+      <title>分级审查 DOCX — 核查模板、版式、行内与独立公式及字段；记录问题并复审</title>
       <rect x="450" y="1652" width="360" height="74" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
-      <text x="466" y="1684" font-size="18" font-weight="700">检查 DOCX 与字段</text>
+      <text x="466" y="1684" font-size="18" font-weight="700">分级审查 DOCX</text>
     </g>
     <g id="node-export" data-kind="ai" data-row="10">
       <title>由 DOCX 导出 PDF — 从核验后的当前 DOCX 版本导出 PDF 并记录哈希</title>
@@ -90,7 +90,7 @@
       <text x="56" y="1844" font-size="18" font-weight="700">由 DOCX 导出 PDF</text>
     </g>
     <g id="node-pdfreview" data-kind="check" data-row="11">
-      <title>逐页对照 PDF — 逐页比对字体字号、页边距、段落、文本框、图表与最终 DOCX</title>
+      <title>逐页对照 PDF — 逐页核对 DOCX 与 PDF：字体、公式、表格、图文、框间距和分页</title>
       <rect x="450" y="1972" width="360" height="74" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
       <text x="466" y="2004" font-size="18" font-weight="700">逐页对照 PDF</text>
     </g>
@@ -110,14 +110,14 @@
     <text x="835.0" y="1066.0" text-anchor="middle" font-size="12" fill="#64748b">可供选择</text>
     <text x="835.0" y="2294.0" text-anchor="middle" font-size="12" fill="#64748b">确认</text>
     <text x="425.0" y="586.0" text-anchor="middle" font-size="12" fill="#64748b">有效或待核验</text>
-    <text x="835.0" y="2080.0" text-anchor="middle" font-size="12" fill="#64748b">一致</text>
-    <text x="425.0" y="1760.0" text-anchor="middle" font-size="12" fill="#64748b">通过</text>
+    <text x="835.0" y="2080.0" text-anchor="middle" font-size="12" fill="#64748b">逐页通过</text>
+    <text x="425.0" y="1760.0" text-anchor="middle" font-size="12" fill="#64748b">通过或待验预览</text>
     <text x="1280" y="898.5" text-anchor="start" font-size="12" fill="#c2410c">调整</text>
     <text x="1306" y="885.0" text-anchor="start" font-size="12" fill="#c2410c">修订方案</text>
     <text x="1332" y="805.0" text-anchor="start" font-size="12" fill="#c2410c">证据不足</text>
     <text x="1358" y="1832.5" text-anchor="start" font-size="12" fill="#c2410c">调整</text>
     <text x="1384" y="405.0" text-anchor="start" font-size="12" fill="#c2410c">类型有误</text>
     <text x="1410" y="1739.0" text-anchor="start" font-size="12" fill="#c2410c">不一致：返工</text>
-    <text x="1436" y="1579.0" text-anchor="start" font-size="12" fill="#c2410c">不通过：返工</text>
+    <text x="1436" y="1579.0" text-anchor="start" font-size="12" fill="#c2410c">必须改：修复复审</text>
   </g>
 </svg>

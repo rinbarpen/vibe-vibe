@@ -252,3 +252,5 @@ Word 引文与图表编号按 `rules/fund-proposal/templates/latex/README.md` �
 基金本子的生成类示意图默认优先 GPT Image：按 `rules/fund-proposal/references/figure-plan.md` 和 `.agents/skills/omnidraw/gpt-image-2/SKILL.md` 使用当前宿主实际可用工具，并在成图后核对科学关系、必要文字和最终尺寸；真实场景照片和精确数据图按该规则保留真实来源及数据。
 
 最终 DOCX 及其 PDF 的字体、字号、纸张页边距、段落行距、表格/文本框内外间距、对象位置和逐页对照按 `rules/fund-proposal/references/docx-layout.md` 执行；未验项目保持 pending。
+
+格式 review、问题分级与修改复审，以及行内变量和独立公式的 LaTeX/MathML 到 Word 原生公式要求，见 `rules/fund-proposal/references/format-review.md`。`/review` 区分学术评审与格式审查，修改后复审最终 DOCX 和其导出的 PDF。

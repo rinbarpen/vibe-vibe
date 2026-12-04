@@ -26,3 +26,7 @@ description: 基金本子学术主笔技能。整合科学写作、中文排版�
 ## 图位与待补充标记
 
 按 `rules/fund-proposal/references/figure-plan.md` 为六类图规划图位、文字引用和依据。缺信息、照片、设备或需人确认处，原位标红并写 `【待补充：具体内容】`，不虚构事实；补齐、核实后移除标记并恢复正文样式，提交前逐项检查。
+
+## 数学表达
+
+行内单个数学变量与独立公式都按 `rules/fund-proposal/references/format-review.md` 处理；LaTeX 源使用数学模式，DOCX 使用可编辑原生公式，区分数学变量与普通缩写/单位，不改变符号语义。

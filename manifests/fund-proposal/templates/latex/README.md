@@ -24,3 +24,5 @@ DOCX 可以保存运行宏生成的字段，但不能存放 VBA 宏本身；需�
 BibTeX 文献需在 LaTeX 源中声明，例如 `\bibliographystyle{plain}` 和 `\bibliography{refs}`；`.bib` 文件相对源目录解析。可追加 `--bibliography applications/example/refs.bib` 将该文件哈希记入构建记录；此参数不会自动写入 Word 文献源。
 
 以最终 DOCX 为输入导出 PDF：优先使用实际安装的 Word/WPS；如明确选择 LibreOffice，可运行 `PYTHON rules/fund-proposal/scripts/fund_documents.py export-docx-pdf path/to/final.docx --output-dir path/to/new-output --engine libreoffice`。该工具不更新或验证 Word 域，存在 `[[FUND_...]]` 标记时停止；PDF 仍需按 `rules/fund-proposal/references/docx-layout.md` 逐页核对。
+
+行内变量也使用数学模式（如 `\(p\)`、`\(t_e\)`），独立公式使用 `\[...\]`；交接 DOCX 后按 `rules/fund-proposal/references/format-review.md` 检查可编辑原生公式及目标应用中的显示。

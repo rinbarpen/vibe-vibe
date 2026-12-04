@@ -38,14 +38,14 @@
       "label": "编辑 DOCX 与配图",
       "kind": "ai",
       "row": 8,
-      "detail": "编辑 DOCX 工作副本，缺失事实标红并检查目标字体"
+      "detail": "副本写作及定点修复；行内变量与公式保持可编辑，缺失事实标红"
     },
     {
       "id": "review",
-      "label": "检查 DOCX 与字段",
+      "label": "分级审查 DOCX",
       "kind": "check",
       "row": 9,
-      "detail": "核对模板、字体、框间距、图表、公式和引文字段"
+      "detail": "核查模板、版式、行内与独立公式及字段；记录问题并复审"
     },
     {
       "id": "final",
@@ -103,7 +103,7 @@
       "label": "逐页对照 PDF",
       "kind": "check",
       "row": 11,
-      "detail": "逐页比对字体字号、页边距、段落、文本框、图表与最终 DOCX"
+      "detail": "逐页核对 DOCX 与 PDF：字体、公式、表格、图文、框间距和分页"
     }
   ],
   "edges": [
@@ -134,7 +134,7 @@
     {
       "from": "review",
       "to": "draft",
-      "label": "不通过：返工",
+      "label": "必须改：修复复审",
       "kind": "rework"
     },
     {
@@ -206,7 +206,7 @@
     {
       "from": "review",
       "to": "export",
-      "label": "通过",
+      "label": "通过或待验预览",
       "kind": "normal"
     },
     {
@@ -224,7 +224,7 @@
     {
       "from": "pdfreview",
       "to": "final",
-      "label": "一致",
+      "label": "逐页通过",
       "kind": "normal"
     }
   ]

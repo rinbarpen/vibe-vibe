@@ -297,3 +297,26 @@ def test_latex_default_build_is_docx_only(tmp_path):
     assert r.returncode == 0, r.stderr
     assert (tmp_path / 'out/main.docx').is_file()
     assert not (tmp_path / 'out/main.pdf').exists()
+
+
+def test_inline_math_variables_become_editable_word_math(tmp_path):
+    if not mod.shutil.which("pandoc"):
+        pytest.skip("pandoc absent")
+    source = tmp_path / "inline.tex"
+    source.write_text(r"""\documentclass{article}
+\begin{document}
+对谓词 \(p\) 维护状态 \(B_t(p)=(v,c,t_e,m,q)\)，其中 \(v\)、\(c\) 和 \(t_e\) 是变量，PVC 是缩写。
+\end{document}
+""", encoding="utf-8")
+    run = subprocess.run([sys.executable, str(SCRIPT), "build", str(source), "--output-dir", str(tmp_path / "out"), "--target", "docx"], capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    from zipfile import ZipFile
+    import xml.etree.ElementTree as ET
+    with ZipFile(tmp_path / "out/inline.docx") as z:
+        root = ET.fromstring(z.read("word/document.xml"))
+    ns = {"m": "http://schemas.openxmlformats.org/officeDocument/2006/math", "w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+    formulas = root.findall(".//m:oMath", ns)
+    assert ["".join(node.itertext()) for node in formulas] == ["p", "Bt(p)=(v,c,te,m,q)", "v", "c", "te"]
+    assert len(formulas[1].findall(".//m:sSub", ns)) == 2
+    assert formulas[-1].find(".//m:sSub", ns) is not None
+    assert any("PVC" in (node.text or "") for node in root.findall(".//w:t", ns))

@@ -218,3 +218,5 @@
 生成类示意图默认优先 GPT Image；真实场景照片、数据和可编辑要求遵循 `rules/fund-proposal/references/figure-plan.md`。
 
 默认先完成 DOCX 工作副本及格式/字段校验，再由该 DOCX 导出 PDF；字体、文本框及间距要求见 `rules/fund-proposal/references/docx-layout.md`。
+
+格式审查及修改复审、行内数学变量与可编辑 Word 公式见 `rules/fund-proposal/references/format-review.md`，业务规则以 AGENTS.md 为准。
