@@ -96,3 +96,36 @@ Subtle abstract background for slide: [color scheme], soft gradient with [geomet
 ```
 Seamless [type] texture: [description — marble, wood, fabric, geometric], [colors], tileable, high contrast details, photographic quality for [use case — UI, print, 3D material].
 ```
+
+---
+
+## Academic Paper Figure (De-AI Top-Conf Style)
+
+Follow [academic-figure-craft.md](../../references/academic-figure-craft.md) before filling placeholders. Pick one 2022–2025 Best Paper paradigm (A: Patch/Token Capsule like MAE/VGGT; B: 3D Perspective + Mechanism Matrix like VAR/OmniMotion; C: Visual-Overlay Pipeline like UniAD/SAM 2; D: Mechanism + Evidence Split like Gated Attention/AlphaEdit; E: Loop/Bezier Flow like CollabLLM/VideoPoet).
+
+```text
+Create a publication-style [FIGURE TYPE: method overview / architecture / teaser] for [TARGET VENUE], on a pure flat white background (#FFFFFF), wide double-column landscape layout.
+
+Visual paradigm & layout:
+- Follow [PARADIGM A/B/C/D/E] visual grammar.
+- Compress conventional stages ([STANDARD MODULES]) into lightweight borderless light-gray bars (#F2F3F5) or thin-outline capsules; dedicate visual weight and visible internal mechanism to [CORE CONTRIBUTION].
+- Represent inputs and intermediate states as concrete visual objects ([REALISTIC THUMBNAIL / PATCH GRID / 3D FEATURE PYRAMID / TOKEN STRIPS / MASK MATRIX]) instead of generic text boxes.
+- Do NOT draw a uniform grid of equal-sized rounded pastel/macaron cards. No heavy clumsy black borders around every box, no 3D bevels, no drop shadows.
+
+Scientific topology & comparison:
+- Narrative structure: [ALIGNED BASELINE VS PROPOSED PATHS OR STAGE 1 | STAGE 2 SPLIT].
+- Exact data flow: [NODES, ARROWS, BRANCHES, MERGES].
+- Core mechanism detail: [INTERNAL OPERATION / MASK / ROUTING / PROJECTION].
+- Do NOT invent modules, arrows, numbers, or experimental results.
+
+Color & grayscale hierarchy:
+- Keep 80-90% neutral palette (white, light gray, charcoal); reserve 1-2 controlled accent hues ([ACCENT 1] for [CATEGORY], [ACCENT 2] for [CORE FOCUS]).
+- Hue distinguishes category, saturation emphasizes the core contribution, and luminance/shape must preserve clear hierarchy when converted to grayscale.
+
+Exact visible-text whitelist:
+["LABEL 1", "LABEL 2", "LABEL 3", ...]
+Render ONLY these exact labels with the specified spelling and capitalization at [LOCATIONS]. No extra words, secondary gray subtitles, hyperparameter dumps, fake text lines, or watermarks. Typography: crisp publication serif/sans, refined scale (not oversized bold slide headers).
+```
+
+After generation, run `python3 ../../scripts/grayscale_check.py <output.png>` to inspect grayscale luminance hierarchy, text whitelist fidelity, and arrow connectivity; apply targeted edits for any broken lines or label errors.
+

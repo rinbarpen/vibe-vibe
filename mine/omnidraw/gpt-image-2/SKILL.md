@@ -51,9 +51,10 @@ export OPENAI_API_KEY="sk-..."
 - Logo and icon generation
 - Visual concept exploration
 - Storyboarding and mood boards
-- When detailed prompt following matters (DALL-E 3 excels)
+- Academic paper methodology figures / teasers (first-pass raster draft following [academic-figure-craft.md](../references/academic-figure-craft.md) with strict visible-text whitelist and grayscale QA)
+- When detailed prompt following matters
 
-**Not for**: precise diagrams (use [mermaid](../mermaid/SKILL.md)), text-heavy output, specific fonts. For faster/cheaper: [nano-banana](../nano-banana/SKILL.md).
+**Not for**: quantitative data charts with exact axes/error bars (use [matplotlib](../matplotlib/SKILL.md)), text-heavy prose cards, or unverified experimental numbers. For faster/cheaper: [nano-banana](../nano-banana/SKILL.md).
 
 ## Cost
 

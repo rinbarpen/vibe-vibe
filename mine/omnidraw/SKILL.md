@@ -50,11 +50,11 @@ Routes drawing requests to the right sub-skill based on **what you need** and **
 
 ## 科研主图参考图
 
-当任务是 CS/ML 论文的 Figure 1、teaser、方法总览或图形摘要时，先判定图型（`framework`、`pipeline`、`architecture`、`conceptual`、`teaser`、`taxonomy`），再按相同图型检索 [Top-Conf Figure Gallery 在线画廊](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/)；[仓库与数据说明](https://github.com/qwdwqfwq/topconf-paper-figure-gallery)。它是**版式参考库**，不是科学内容来源或默认绘图引擎。
+当任务是 CS/ML 论文的 Figure 1、teaser、方法总览或图形摘要时，先读随包的 [科研主图去 AI 味规范与顶会范式参考](references/academic-figure-craft.md)，按论文形态在 2022–2025 顶会 Best Paper 五大流派（极简切片与 Token 胶囊流、3D 透视 + 微缩机理矩阵、场景可视化叠层流、机理 + 实证同色联排、交互闭环/曲线流）中选定视觉语法；再判定图型（`framework`、`pipeline`、`architecture`、`conceptual`、`teaser`、`taxonomy`），按相同图型检索 [Top-Conf Figure Gallery 在线画廊](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/)；[仓库与数据说明](https://github.com/qwdwqfwq/topconf-paper-figure-gallery)。它是**版式参考库**，不是科学内容来源或默认绘图引擎。
 
-从参考图仅提炼布局、元素组织、配色和视觉层级，形成可核对的视觉契约；科学对象、箭头关系、标签和数值必须来自当前论文材料。然后用 ccf-visual-composer 按领域 × 图型 × 目标模型编译绘图 prompt，需要可编辑 PPTX 时再交给 figure2pptx 重建。避免跨图型混用参考图，也不要照搬单张参考图的内容或构图。
+从参考图仅提炼布局、元素组织、配色和视觉层级，形成可核对的视觉契约；科学对象、箭头关系、标签和数值必须来自当前论文材料。然后用 ccf-visual-composer 或 [gpt-image-2](gpt-image-2/SKILL.md) 按领域 × 图型 × 目标模型编译绘图 prompt，需要可编辑 PPTX 时再交给 figure2pptx 重建。避免跨图型混用参考图，也不要照搬单张参考图的内容或构图。
 
-**科研主图文字规则：**先列出图内实际需要的短标签白名单，生成提示词时明确要求只呈现这些标签。不要用小号灰字、灰色横线、模糊段落或伪文字来填充文档卡片、输入框、输出框；无文字内容的区域保留留白或使用有语义的图形符号。出图后逐区检查，若出现上述占位文字，清除并重新生成或在可编辑重建阶段删除，不能作为最终图交付。
+**科研主图文字与灰度验收规则：**先列出图内实际需要的短标签白名单，生成提示词时明确要求只呈现这些标签。禁止均质马卡龙圆角卡片与等权平铺；不要用小号灰字、灰色横线、模糊段落或伪文字来填充文档卡片、输入框、输出框；无文字内容的区域保留留白或使用有语义的图形符号。出图后运行 `python3 scripts/grayscale_check.py <figure.png>` 生成彩色/黑白灰度并排图，逐区检查去色后的明度层级、拓扑连线与白名单文字，若出现灰度一片死灰、断线或占位文字，必须局部修图或重建后再交付。
 
 ## 数据统计图参考与复现
 
@@ -207,6 +207,8 @@ VSDX conversion via Draw.io is no longer part of Omnidraw. Choose an available t
 
 ## Template Reference
 
+- [references/academic-figure-craft.md](references/academic-figure-craft.md) — 去 AI 味核心公理、2022–2025 顶会 Best Paper 五大视觉范式、GPT-Image 白名单编译与黑白灰度验收协议
+- [scripts/grayscale_check.py](scripts/grayscale_check.py) — 一键生成论文图彩色/黑白灰度并排验收图与明度分布摘要
 - [references/visualization-scenarios.md](references/visualization-scenarios.md) — Scene selection, exact install identifiers, optional dependency boundaries, and combined delivery
 - [references/routing-matrix.md](references/routing-matrix.md) — Full 50+ row decision table with tool capability comparison
 - [templates/scenario-prompts.md](templates/scenario-prompts.md) — Copy-paste dispatch prompts for 15+ scenarios
