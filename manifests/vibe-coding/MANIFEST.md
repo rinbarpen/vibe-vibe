@@ -171,7 +171,7 @@ existing test/PR record; do not introduce a mandatory extra project ledger.
 
 | Domain | Agent/Skill | Trigger |
 |--------|-------------|---------|
-| **UI Design** | `design-taste-frontend`, `awesome-design-md`, `frontend-design`, `canvas-design`, `ui-ux-pro-max-skill` | "design a component", "make this look good" |
+| **UI Design** | `ui-interaction-design` for contextual interaction design or review; existing visual skills for styling and design-system references | "design a task flow", "improve failure recovery", "review UI accessibility" |
 | **Frontend** | `frontend-patterns` | "set up the frontend", "state management", "routing" |
 | **Backend** | `backend-patterns`, `api-design` | "design the API", "database schema", "auth flow" |
 | **Performance** | `performance-optimizer` | "this is slow", "optimize", "profile", "bottleneck" |

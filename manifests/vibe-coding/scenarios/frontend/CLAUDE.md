@@ -14,6 +14,7 @@ Pure frontend application without backend dependency.
 
 | Skill | Use When |
 |-------|----------|
+| `ui-interaction-design` | Task journeys, context-specific requirements, accessibility, recovery, and acceptance |
 | `design-taste-frontend` | Anti-slop landing pages, portfolios, and redesigns with distinctive visual direction |
 | `awesome-design-md` | Brand-specific DESIGN.md references for visual language, typography, color, and layout direction |
 | `frontend-design` | Production-grade, opinionated UI with distinctive visual design |

@@ -80,12 +80,12 @@
       <text x="466" y="1166" font-size="14" fill="#334155">回答时要复核版本与真实状态。</text>
     </g>
     <g id="node-design" data-kind="ai" data-row="5">
-      <title>按群体比较并调整设计 — 按群体比较默认路径、信息密度、任务状态与恢复；必要时从模板或低成本原型开始。</title>
+      <title>按群体比较并调整设计 — 按群体比较默认路径与信息密度；按需用 ui-interaction-design 确定要求、任务状态及恢复。</title>
       <rect x="40" y="1272" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
       <text x="56" y="1296" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
       <text x="56" y="1322" font-size="18" font-weight="700">按群体比较并调整设计</text>
-      <text x="56" y="1346" font-size="14" fill="#334155">按群体比较默认路径、信息密度、任务状态与恢</text>
-      <text x="56" y="1366" font-size="14" fill="#334155">复；必要时从模板或低成本原型开始。</text>
+      <text x="56" y="1346" font-size="14" fill="#334155">按群体比较默认路径与信息密度；按需用 ui-int</text>
+      <text x="56" y="1366" font-size="14" fill="#334155">eraction-design 确定要求、任务状态及恢复。</text>
     </g>
     <g id="node-implement" data-kind="ai" data-row="6">
       <title>实现并补针对性测试 — 复用现有组件、项目脚本和测试；保留原版本，准备适用回退入口。</title>

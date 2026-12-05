@@ -3,6 +3,7 @@
 domain-dispatcher
 language-advisor
 lifecycle-orchestrator
+ui-interaction-design
 vibe-coding
 
 # Frontend scenario design skill (Anthropic upstream; disambiguated discovery name).

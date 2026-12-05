@@ -4,6 +4,8 @@ import hashlib
 import io
 import json
 import os
+import re
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -11,7 +13,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from vibe_tool.discovery import discover_manifests, resolve_manifest
+from vibe_tool.discovery import discover_manifests, resolve_manifest, resolve_skill
 from vibe_tool.portable import render
 from vibe_tool.setup import STATE, check, setup
 
@@ -71,6 +73,42 @@ class SetupTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(check(self.target), 0)
         self.assertEqual(snapshot(self.target), before)
+
+    def test_vibe_coding_installs_and_routes_contextual_ui_skill(self):
+        name = 'ui-interaction-design'
+        real = resolve_manifest(ROOT / 'manifests', 'vibe-coding')
+        self.assertEqual(real.required_skills.count(name), 1)
+        source = resolve_skill((ROOT / 'skills', ROOT / 'mine', real.path / 'skills'), name)
+        self.assertEqual(source.source_path, real.path / 'skills' / name)
+
+        # Retain real manifest and bundled dependencies; skip external
+        # submodules in the offline portable-setup fixture used by CI.
+        manifest = self.repo / 'manifests/vibe-coding'
+        shutil.copytree(real.path, manifest)
+        (manifest / 'skills.txt').write_text(
+            'domain-dispatcher\n' + name + '\n', encoding='utf-8')
+        options = {'agent': 'both', 'provider': 'git', 'scenario': 'frontend'}
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(setup(self.repo, 'vibe-coding', self.target, dry_run=True, **options), 0)
+            self.assertFalse(self.target.exists())
+            self.assertEqual(setup(self.repo, 'vibe-coding', self.target, **options), 0)
+            before = snapshot(self.target)
+            self.assertEqual(check(self.target), 0)
+            self.assertEqual(snapshot(self.target), before)
+
+        for host in ('.agents', '.claude'):
+            skills = self.target / host / 'skills'
+            entry = skills / name / 'SKILL.md'
+            links = re.findall(r'\]\((references/[^)#]+)', entry.read_text(encoding='utf-8'))
+            self.assertEqual(set(links), {
+                p.relative_to(source.source_path).as_posix()
+                for p in (source.source_path / 'references').glob('*.md')
+            })
+            for rel in ('SKILL.md', *links):
+                self.assertEqual((entry.parent / rel).read_bytes(),
+                                 (source.source_path / rel).read_bytes(), rel)
+            dispatcher = (skills / 'domain-dispatcher/SKILL.md').read_text(encoding='utf-8')
+            self.assertIn(f'`{name}` for contextual design and review', dispatcher)
 
     def test_agent_specific_imports(self):
         for host, present, absent in (('codex', 'AGENTS.md', 'CLAUDE.md'), ('claude', 'CLAUDE.md', 'AGENTS.md')):

@@ -38,7 +38,7 @@ FORMAL = {name for names in GROUPS.values() for name in names}
 EXISTING = {
     "domain-dispatcher", "language-advisor", "lifecycle-orchestrator", "vibe-coding",
     "anthropics-skills-canvas-design", "wxa-skills-generate", "wxa-skills-validate",
-    "wxa-skills-eval",
+    "wxa-skills-eval", "ui-interaction-design",
 }
 
 
@@ -51,7 +51,7 @@ def test_formal_bundle_is_complete_and_excludes_maintenance_and_beta() -> None:
         assert {p.parent.name for p in (SUBMODULE / "skills" / group).glob("*/SKILL.md")} == set(names)
     required = required_skills()
     assert len(FORMAL) == 31
-    assert len(required) == len(set(required)) == 39
+    assert len(required) == len(set(required)) == 40
     assert set(required) == FORMAL | EXISTING
 
 

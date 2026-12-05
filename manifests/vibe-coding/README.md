@@ -25,11 +25,14 @@ vibe init vibe-coding ./my-app --scenario=fullstack-web --provider=git
 | 管理模块、依赖和结构变更 | [代码结构治理](references/code-structure.md)；项目契约、只读检查与可审查存量基线 |
 | 讨论原型、展示 Demo、推进功能或重构 | [四种交付模式](references/delivery-modes.md)；Git 和文档留痕共用，可视化逐任务开启 |
 | 日常功能与修复 | [项目协作规则](MANIFEST.md)；按任务规模选择直接修改或实现流程 |
+| 设计或评审产品界面与交互 | 使用 `ui-interaction-design`，给出实际使用者、任务和环境；先判断适用要求，再决定布局、状态与恢复。 |
 | 简化界面、验证真实操作 | [UI/UX 契约](references/ui-usability.md) |
 | 理解需求和用户行为 | [产品发现与行为证据](references/product-discovery.md) · [可交互 UI 模板](templates/product-ui/START-HERE.md) |
 | 整理 README、切换写作流程、治理过时文档 | [面向读者的写作约定](references/readme-guide.md) · [文档生命周期](references/docs-lifecycle.md) |
 | 拆分复杂系统、验证高性能或敏感模块 | [系统设计](references/complex-systems.md) · [性能预算和验收](references/performance-modules.md) · [支付与认证专项](references/sensitive-modules.md) |
 | 查场景、参数、托管与依赖 | [安装与配置参考](references/setup-guide.md) |
+
+示例：「使用 `ui-interaction-design` 评审值班员在断网后确认设备状态的流程，列出必选与条件必选要求及验收方法。」旧项目若尚未安装该技能，更新模板后再运行 `vibe add manifest vibe-coding <项目目录>`（不加 `--force`），补齐新增依赖。
 
 UI/UX 文案约束：**Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.** 保留必要标签、错误和风险说明。
 
