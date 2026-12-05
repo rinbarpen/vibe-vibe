@@ -16,6 +16,18 @@ Already using an AI harness that reads/writes project files and runs commands, s
 
 The AI follows the [setup contract](BOOTSTRAP.md): inspect the environment, select or author the workflow, preview and install, then verify resources and report rollback. The setup entry uses Python 3.10+ standard libraries on Windows, macOS, and Linux; no Bash or globally installed CLI is needed. The AI handles missing Git/Python prerequisites first. Configuration does not replace the actual application, research, or writing task.
 
+## Recommended multi-model workflow
+
+For tasks that need planning, implementation, and review, use **Gemini-Neon or Opus-5.5 to coordinate, and GPT to execute**. The coordinating model defines the goal, constraints, and acceptance criteria, delegates the work, and reviews the evidence. GPT reads the project rules, changes files, runs checks in the actual project environment, and reports changes, commands, results, and unverified items.
+
+The user retains decisions on facts, significant trade-offs, and submission. Choose the names actually offered by your client; these are suggested roles, not a claim that this repository provides the models or automatic orchestration.
+
+1. In an environment with access to the project and required tools, have the coordinating model read the project rules and give GPT a specific task, scope, acceptance criteria, and content to preserve.
+2. Delegate through a client that supports GPT, or manually copy the task to a GPT session and return its actual results and validation evidence to the coordinator.
+3. The coordinator checks the acceptance criteria and sends concrete findings back for fixes and retesting. The user decides when goals must change or essential access is missing.
+
+For example, validating Word equation editing and macros requires GPT to have actual access to desktop Word on Windows or macOS. When the models run on different machines, transfer the files and results explicitly. Linux file-structure checks do not demonstrate Word equation editing or VBA execution. Confirm the clients' and model providers' data-handling policies before sharing unpublished application materials. See the [common multi-model contract](docs/multi-llm-contract.md) and [workflow](docs/multi-llm-workflow.svg) used by all manifests.
+
 ## Use the CLI manually
 
 You need Git, Python 3.10+, and [uv](https://docs.astral.sh/uv/). Run:

@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "title": "跨模型协作流程",
+  "description": "所有 Manifest 的可选协作层；不表示模型已被调用，也不替代业务流程。",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "任务与项目规则",
+      "kind": "terminal",
+      "row": 0,
+      "detail": "读取任务、业务流程及授权"
+    },
+    {
+      "id": "plan",
+      "label": "主 Agent 定义任务",
+      "kind": "ai",
+      "row": 1,
+      "detail": "明确目标、验收、依赖和可写范围"
+    },
+    {
+      "id": "capability",
+      "label": "检查宿主与模型",
+      "kind": "check",
+      "row": 2,
+      "detail": "检查实际委派能力、模型、工具、预算和数据权限"
+    },
+    {
+      "id": "delegate",
+      "label": "选择模型并派工",
+      "kind": "ai",
+      "row": 3,
+      "detail": "为独立任务实际派工并记录真实标识；返回结果与证据"
+    },
+    {
+      "id": "serial",
+      "label": "串行或手动交接",
+      "kind": "ai",
+      "row": 4,
+      "detail": "不支持跨模型时记录实际方式；模型身份必需时等待选择"
+    },
+    {
+      "id": "verify",
+      "label": "主 Agent 集成复核",
+      "kind": "check",
+      "row": 5,
+      "detail": "核查结果、证据和业务要求；失败返回执行者"
+    },
+    {
+      "id": "human",
+      "label": "必要时等待用户决定",
+      "kind": "human",
+      "row": 6,
+      "detail": "目标变更、身份或权限不可替代时等待",
+      "trigger": "需要新决策或必需条件缺失",
+      "resume": "决定后从受影响步骤继续"
+    },
+    {
+      "id": "end",
+      "label": "交付与记录",
+      "kind": "terminal",
+      "row": 7,
+      "detail": "报告实际模型、运行结果、证据及未验证项"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "plan",
+      "label": "接收",
+      "kind": "normal"
+    },
+    {
+      "from": "plan",
+      "to": "capability",
+      "label": "核对",
+      "kind": "normal"
+    },
+    {
+      "from": "capability",
+      "to": "delegate",
+      "label": "可实际委派",
+      "kind": "normal"
+    },
+    {
+      "from": "capability",
+      "to": "serial",
+      "label": "上支可委派 / 下支串行",
+      "kind": "normal"
+    },
+    {
+      "from": "delegate",
+      "to": "verify",
+      "label": "返回证据",
+      "kind": "normal"
+    },
+    {
+      "from": "serial",
+      "to": "verify",
+      "label": "可继续",
+      "kind": "normal"
+    },
+    {
+      "from": "serial",
+      "to": "human",
+      "label": "身份或权限必需",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "delegate",
+      "label": "失败：修复",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "serial",
+      "label": "串行返工",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "human",
+      "label": "需决策",
+      "kind": "normal"
+    },
+    {
+      "from": "human",
+      "to": "plan",
+      "label": "调整后继续",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "end",
+      "label": "通过或有记录的阻塞",
+      "kind": "normal"
+    },
+    {
+      "from": "human",
+      "to": "end",
+      "label": "取消",
+      "kind": "normal"
+    }
+  ]
+}

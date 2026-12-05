@@ -7,6 +7,9 @@ on:
       - 'scripts/setup-project.py'
       - 'scripts/render-manifest-workflow.py'
       - 'scripts/sync-collaboration-contract.py'
+      - 'scripts/sync-multi-llm-contract.py'
+      - 'docs/multi-llm-contract.md'
+      - 'docs/multi-llm-workflow.*'
       - 'docs/collaboration-contract.md'
       - 'docs/collaboration-workflow.*'
       - 'AGENTS.md'
@@ -22,6 +25,9 @@ on:
       - 'scripts/setup-project.py'
       - 'scripts/render-manifest-workflow.py'
       - 'scripts/sync-collaboration-contract.py'
+      - 'scripts/sync-multi-llm-contract.py'
+      - 'docs/multi-llm-contract.md'
+      - 'docs/multi-llm-workflow.*'
       - 'docs/collaboration-contract.md'
       - 'docs/collaboration-workflow.*'
       - 'AGENTS.md'
@@ -71,6 +77,10 @@ jobs:
         run: python -m unittest discover -s tools/vibe_tool/tests -p test_collaboration_contract.py -v
       - name: Read-only collaboration contract drift check
         run: python scripts/sync-collaboration-contract.py --check
+      - name: Read-only multi-model contract and workflow checks
+        run: |
+          python scripts/sync-multi-llm-contract.py --check
+          python scripts/render-manifest-workflow.py --source docs/multi-llm-workflow.json --output docs/multi-llm-workflow.svg --check
       - name: Read-only collaboration workflow drift check
         run: python scripts/render-manifest-workflow.py --source docs/collaboration-workflow.json --output docs/collaboration-workflow.svg --check
       - name: Read-only workflow drift check

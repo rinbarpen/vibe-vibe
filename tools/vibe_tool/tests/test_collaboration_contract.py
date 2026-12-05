@@ -21,6 +21,8 @@ from vibe_tool.setup import setup
 ROOT = Path(__file__).resolve().parents[3]
 SYNC = ROOT / 'scripts/sync-collaboration-contract.py'
 CONTRACT = (ROOT / 'docs/collaboration-contract.md').read_text(encoding='utf-8').strip()
+MULTI = (ROOT / 'docs/multi-llm-contract.md').read_text(encoding='utf-8').strip()
+MULTI_SYNC = ROOT / 'scripts/sync-multi-llm-contract.py'
 
 
 class CollaborationContractTests(unittest.TestCase):
@@ -29,6 +31,32 @@ class CollaborationContractTests(unittest.TestCase):
         self.assertIn('不根据工具、客户端或 harness 名称猜测模型', CONTRACT)
         self.assertIn('其他模型继续遵循项目原有契约', CONTRACT)
         self.assertIn('不改变更高优先级的指令、宿主权限和实际授权边界', CONTRACT)
+
+    def test_multi_model_sync_drift_and_restore(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'docs').mkdir(); (root / 'manifests/example').mkdir(parents=True)
+            (root / 'docs/multi-llm-contract.md').write_text('Model-neutral rules.\n', encoding='utf-8')
+            entry = root / 'manifests/example/AGENTS.md'
+            entry.write_bytes(b'# Existing\r\n')
+            command = [sys.executable, str(MULTI_SYNC), '--root', str(root)]
+            before = entry.read_bytes()
+            self.assertEqual(subprocess.run(command + ['--check'], capture_output=True).returncode, 1)
+            self.assertEqual(entry.read_bytes(), before)
+            self.assertEqual(subprocess.run(command + ['--write'], capture_output=True).returncode, 0)
+            written = entry.read_bytes()
+            self.assertTrue(written.startswith(before))
+            self.assertNotIn(b'\n', written.replace(b'\r\n', b''))
+            self.assertEqual(subprocess.run(command + ['--check'], capture_output=True).returncode, 0)
+            self.assertEqual(entry.read_bytes(), written)
+            entry.write_bytes(written.replace(b'Model-neutral rules.', b'Drift.'))
+            self.assertEqual(subprocess.run(command + ['--check'], capture_output=True).returncode, 1)
+            self.assertEqual(subprocess.run(command + ['--write'], capture_output=True).returncode, 0)
+            self.assertEqual(entry.read_bytes(), written)
+            entry.write_bytes(written.replace(b'<!-- vibe:multi-llm-contract:end -->', b''))
+            malformed = entry.read_bytes()
+            self.assertEqual(subprocess.run(command + ['--write'], capture_output=True).returncode, 2)
+            self.assertEqual(entry.read_bytes(), malformed)
 
     def test_each_task_template_contains_all_requested_fields(self):
         template = '''本次任务：
@@ -67,6 +95,7 @@ class CollaborationContractTests(unittest.TestCase):
                          next(manifest.path / name for name in ('AGENTS.md', 'CLAUDE.md', 'PROJECT_RULES.md')
                               if (manifest.path / name).is_file()))
                 self.assertIn(CONTRACT, entry.read_text(encoding='utf-8'))
+                self.assertIn(MULTI, entry.read_text(encoding='utf-8'))
 
     def test_sync_detects_missing_and_drift_without_modifying_other_content(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -103,6 +132,7 @@ class CollaborationContractTests(unittest.TestCase):
                 entries = [name for name in ('AGENTS.md', 'CLAUDE.md') if (stage / name).is_file()]
                 for relative in (*entries, f'rules/{manifest.name}/CONTRACT.md'):
                     self.assertIn(CONTRACT, (stage / relative).read_text(encoding='utf-8'), relative)
+                    self.assertIn(MULTI, (stage / relative).read_text(encoding='utf-8'), relative)
 
     def test_crlf_entries_remain_crlf_and_check_without_drift(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -132,6 +162,7 @@ class CollaborationContractTests(unittest.TestCase):
                 for name in ('AGENTS.md', 'CLAUDE.md'):
                     self.assertIn(Path(name), resources)
                     self.assertIn(CONTRACT, (stage / name).read_text(encoding='utf-8'))
+                    self.assertIn(MULTI, (stage / name).read_text(encoding='utf-8'))
 
     def test_setup_legacy_init_add_update_and_restore(self):
         with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()):
@@ -144,6 +175,7 @@ class CollaborationContractTests(unittest.TestCase):
                     for relative in (f'AGENTS.vibe-{manifest}.md', f'CLAUDE.vibe-{manifest}.md',
                                      f'rules/{manifest}/CONTRACT.md'):
                         self.assertIn(CONTRACT, (target / relative).read_text(encoding='utf-8'))
+                        self.assertIn(MULTI, (target / relative).read_text(encoding='utf-8'))
                 first = base / 'legacy-init'
                 self.assertEqual(init_manifest(ROOT / 'manifests', 'git-manager', first), 0)
                 self.assertIn(CONTRACT, (first / 'AGENTS.md').read_text(encoding='utf-8'))
@@ -157,6 +189,7 @@ class CollaborationContractTests(unittest.TestCase):
                 (second / 'AGENTS.md').write_bytes(old)
                 self.assertEqual(update_manifest(ROOT, 'git-manager', second), 0)
                 self.assertIn(CONTRACT, (second / 'AGENTS.md').read_text(encoding='utf-8'))
+                self.assertIn(MULTI, (second / 'AGENTS.md').read_text(encoding='utf-8'))
                 restore = next((second / '.vibe-tool/backups').glob('*/restore.py'))
                 result = subprocess.run([sys.executable, str(restore)], capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

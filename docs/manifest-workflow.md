@@ -8,6 +8,15 @@ Manifest 是人与 AI 的协作契约。新建 manifest，或修改既有 manife
 
 各 manifest 还包含 [GPT 模型协作约定](collaboration-contract.md)，用于减少不必要的重复防护和提前停止。模型适用范围由该约定说明；它不取代各模板的业务工作流或已约定的高影响决策门。GPT 协作流程见 [SVG](collaboration-workflow.svg) 和[可编辑源](collaboration-workflow.json)，各模板仍以自己的流程图描述具体业务。
 
+各 manifest 还内嵌模型无关的[多模型协作约定](multi-llm-contract.md)，用于按宿主实际能力设置主 Agent、选择子 Agent 和交接；[通用流程图](multi-llm-workflow.svg)及[可编辑源](multi-llm-workflow.json)是业务流程之上的可选协作层。生成与只读检查：
+
+```bash
+python3 scripts/sync-multi-llm-contract.py --write
+python3 scripts/sync-multi-llm-contract.py --check
+python3 scripts/render-manifest-workflow.py --source docs/multi-llm-workflow.json --output docs/multi-llm-workflow.svg
+python3 scripts/render-manifest-workflow.py --source docs/multi-llm-workflow.json --output docs/multi-llm-workflow.svg --check
+```
+
 从仓库根目录维护和检查 GPT 协作约定：
 
 ```bash
