@@ -43,6 +43,8 @@ def test_academic_figure_craft_and_script_install_standalone(tmp_path: Path) -> 
     for paper in ("MAE", "VGGT", "VAR", "UniAD", "Gated Attention", "AlphaEdit"):
         assert paper in craft_md
     assert script_path.is_file()
+    assert (installed / "VERSION").read_text(encoding="utf-8").strip() == "0.1.0"
+    assert "## [0.1.0]" in (installed / "CHANGELOG.md").read_text(encoding="utf-8")
 
 
 def test_grayscale_check_script_generates_qa_outputs(tmp_path: Path) -> None:

@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.8.1] - 2026-12-05
+
+### Added
+- 为 `mine/omnidraw` 增加与根目录同构的独立 `VERSION`（`0.1.0`）和 `CHANGELOG.md`，并可使用 `version_guard.py --root mine/omnidraw` 校验。
+
 ## [0.8.0] - 2026-12-05
 
 ### Added
