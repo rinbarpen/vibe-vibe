@@ -34,17 +34,19 @@
 
 ### Anti-defensive writing
 
-上游仓库提供中英文两个 skill 目录，作为一个 Git 子模块管理：
+上游仓库提供中英文两个可选审计 Skill；下列路径相对于单独获取的上游 checkout，并非本项目安装路径：
 
 - 中文：`skills/anti-defensive-writing/SKILL.md`
 - English: `skills/anti-defensive-writing-en/SKILL.md`
 - Upstream: <https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill>
 
-初始化或更新：
+需要时先克隆到项目外的独立目录（目标目录不存在时）：
 
 ```bash
-git submodule update --init -- skills/anti-defensive-writing
+git clone https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill.git /path/to/anti-defensive-writing
 ```
+
+将路径替换为实际 checkout；具体宿主的 Skill 安装与启用方式按宿主约定处理。
 
 在研究场景中，该 skill 是**可选审计器**而不是自动改写器。只有 Writing Plan
 明确打开 `defensive_writing.audit: true` 时才运行；审计报告记录命中的句子、主张

@@ -66,7 +66,7 @@ Writing Plan 阶段自动排齐动机图、方法总览、数据图、可视化�
 7. 在 `.auto-research/writing/latex/template-manifest.json` 登记官方模板路径、版本、来源和 sha256；根据官方投稿要求生成实际文件清单，不能用自制 style 替换缺失模板
 8. 正文及其图、表、图注不展示 95% CI；继续按研究方案计算及留档，需对外呈现时放附录或补充材料
 9. 草稿形成后，先按段落语言运行 `mine/z-humanizer` 的 academic/journal/conference 路由，保留事实、数字、引用 key、LaTeX 命令和术语
-10. 需要写作原则审计时，按语言调用 `skills/anti-defensive-writing/SKILL.md` 或 `skills/anti-defensive-writing-en/SKILL.md`；默认不开启自动防御性写作改写
+10. 需要写作原则审计时，按 README 在单独获取的上游 checkout 中按语言调用对应 Skill；默认不开启自动防御性写作改写
 11. 运行 `writing_plan.py review`，只局部重写 `warning`、`fail` 或 `blocked_missing_evidence` 节点；结构变化后回到步骤 3
 12. 使用 `mine/paper-version-manager init` 初始化版本追踪（v1）
 13. 投稿前完整评审默认并行启动三路独立 reviewer：`paper-review`、`academic-paper-reviewer` 和 gptweb review；三者均直接读取原始论文与附录，各自使用 fresh session，互不传递摘要或评审意见。目标期刊/会议已知时，先检索其官方 reviewer-guidelines/review form/CFP，再提供 venue、年份/track 与来源 URL，生成要求快照并应用特异化 rubric；流程、API 配置和 prompt 见 `references/multi-review.md`

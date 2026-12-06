@@ -51,7 +51,7 @@
 若确需展示，记录在 Writing Plan 并放入附录或补充材料。
 
 草稿形成后，`mine/z-humanizer` 按中英文和 academic/journal/conference 域处理；
-需要时才运行 `skills/anti-defensive-writing` 的中文或 English skill 做审计。两者
+需要时才从按 README 单独获取的上游 checkout 运行中文或 English skill 做审计。两者
 都保留事实、数字、引用 key、LaTeX 命令和术语，不代替 `paper-review` 的证据审查。
 
 ### aris + paper-review + paperreview

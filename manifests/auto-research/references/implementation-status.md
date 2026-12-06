@@ -5,7 +5,7 @@
 - 新项目叶节点完成门：输出存在且非空、JSON 可解析、契约与产物哈希绑定、逐项审查声明、指定节点人工批准字段、检查点登记和Git快照。
 - 原有 Writing Plan、实验矩阵/统计、阶段记录与Git恢复工具保留。
 - Research 写作规则：LaTeX 引擎、正文及其图表不展示 95% CI、防御性写作默认关闭、中英文路由、官方模板 style 不可变。
-- `anti-defensive-writing` 以 Git 子模块管理，包含中文/英文目录；`mine/z-humanizer` 已接入 research 写作节点。
+- `anti-defensive-writing` 是需单独获取的可选中英文审计器；`mine/z-humanizer` 已接入 research 写作节点。
 - `latex_template_gate.py` 可从官方 venue requirements 生成模板哈希清单并验证必需文件与 `.cls`/`.sty`/`.bst` 完整性。
 
 ## 检查边界

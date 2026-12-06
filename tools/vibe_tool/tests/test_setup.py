@@ -110,6 +110,55 @@ class SetupTests(unittest.TestCase):
             dispatcher = (skills / 'domain-dispatcher/SKILL.md').read_text(encoding='utf-8')
             self.assertIn(f'`{name}` for contextual design and review', dispatcher)
 
+    def test_auto_research_resolves_pinned_aris_skills_and_restores_project(self):
+        # Offline fixture: keep the real dependency declaration and template,
+        # while constructing colliding ARIS host variants without submodules.
+        real = resolve_manifest(ROOT / 'manifests', 'auto-research')
+        destination = self.repo / 'manifests/auto-research'
+        shutil.copytree(real.path, destination, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+        names = resolve_manifest(self.repo / 'manifests', 'auto-research').required_skills
+        self.assertNotIn('anti-defensive-writing', names)
+        aris = [name for name in names if name.startswith('aris/skills/')]
+        self.assertIn('aris/skills/research-lit', aris)
+        self.assertIn('aris/skills/paper-write', aris)
+        for name in names:
+            source = self.repo / 'skills' / (name if '/' in name else 'fixture/' + name)
+            source.mkdir(parents=True, exist_ok=True)
+            (source / 'SKILL.md').write_text('---\nname: ' + source.name + '\ndescription: Fixture\n---\n', encoding='utf-8')
+        for name in aris:
+            other = self.repo / 'skills/aris/skills/skills-codex' / name.rsplit('/', 1)[1]
+            other.mkdir(parents=True)
+            (other / 'SKILL.md').write_text('---\nname: variant\ndescription: Different host\n---\n', encoding='utf-8')
+        self.target.mkdir()
+        (self.target / 'user-data.txt').write_text('preserve', encoding='utf-8')
+        registry = self.root / 'registry/projects.json'
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(setup(self.repo, 'auto-research', self.target, agent='both', dry_run=True), 0)
+            self.assertEqual(list(self.target.iterdir()), [self.target / 'user-data.txt'])
+            self.assertEqual(setup(self.repo, 'auto-research', self.target, agent='both'), 0)
+            self.assertEqual(check(self.target), 0)
+        for name in aris:
+            canonical = name.replace('/', '-')
+            for host in ('.agents', '.claude'):
+                self.assertEqual((self.target / host / 'skills' / canonical / 'SKILL.md').read_bytes(),
+                                 (self.repo / 'skills' / name / 'SKILL.md').read_bytes())
+        records = json.loads((self.target / '.vibe-tool/installations.json').read_text(encoding='utf-8'))
+        self.assertEqual(records['skills']['aris-skills-research-lit']['source'], 'skills/aris/skills/research-lit')
+        backup = next((self.target / '.vibe-tool/backups').glob('*/restore.py'))
+        result = subprocess.run([sys.executable, str(backup)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual((self.target / 'user-data.txt').read_text(encoding='utf-8'), 'preserve')
+        self.assertFalse((self.target / '.agents/skills/aris-skills-research-lit').exists())
+        self.assertFalse((self.target / '.vibe-setup.json').exists())
+
+    def test_auto_research_missing_required_dependency_fails_before_writing(self):
+        real = resolve_manifest(ROOT / 'manifests', 'auto-research')
+        destination = self.repo / 'manifests/auto-research'
+        shutil.copytree(real.path, destination, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+        with self.assertRaisesRegex(ValueError, 'not found'):
+            setup(self.repo, 'auto-research', self.target, agent='generic')
+        self.assertFalse(self.target.exists())
+
     def test_agent_specific_imports(self):
         for host, present, absent in (('codex', 'AGENTS.md', 'CLAUDE.md'), ('claude', 'CLAUDE.md', 'AGENTS.md')):
             with self.subTest(host=host):

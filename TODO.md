@@ -28,6 +28,6 @@
 - [x] 3D 建模构建操作：复用 [3D 精细建模工作室](mine/3d-modeling-studio/SKILL.md) 的构建、检查与交付流程。
 - [x] game-design 游戏设计：复用 [游戏设计 manifest](manifests/game-design/README.md) 的多引擎工作流和工作包。
 
-## 仍需处理
+## 安装兼容
 
-- [ ] 修复 Auto-Research 通用一键安装的既有必需 Skill 名称歧义和缺失。Wiki 随模板分发；已验证 legacy 安装、证据检查和独立 ARIS 初始化。
+- [x] 修复 Auto-Research 通用一键安装的必需 Skill 名称歧义和缺失：ARIS 依赖采用精确来源；可选写作审计器按需单独获取，不再阻断默认安装。

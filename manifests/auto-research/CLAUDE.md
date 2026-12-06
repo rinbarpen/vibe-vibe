@@ -179,7 +179,7 @@ aris/figure-spec + aris/paper-illustration：图规格 (JSON) → 确定性 SVG 
 - Writing Plan 职责边界：planner 修改原始 YAML；resolver 生成无继承/无 profile/无 merge marker 的节点配置；writer 一次写一个节点；reviewer 只依据 resolved node plan 检查，不增加要求
 - Research 写作默认使用 LaTeX；正文及其图、表、图注不展示 95% CI。保留计算和记录，需对外呈现时放附录或补充材料。
 - 期刊/会议官方模板是唯一排版基线；`.cls`、`.sty`、字体、参考文献样式以及模板 table/figure styles 均不可修改。缺少文件时记录缺项，不以自制 style 替代。
-- 研究场景先接入 `mine/z-humanizer` 的中英文 academic/journal/conference 路由；`anti-defensive-writing` 的中英文目录由 `skills/anti-defensive-writing` 子模块管理，默认作为可选审计器而非自动改写器。
+- 研究场景先接入 `mine/z-humanizer` 的中英文 academic/journal/conference 路由；`anti-defensive-writing` 的中英文目录需按 README 单独获取，默认是可选审计器，不是安装必需依赖或自动改写器。
 
 ## 全生命周期运行契约
 

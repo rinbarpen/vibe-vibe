@@ -2,36 +2,37 @@
 # One skill name per line; '#' starts a comment.
 # Installed by `vibe add manifest auto-research` / `vibe init auto-research`.
 
-# aris research workflow (skills/aris, skills/ACRS, ...)
+# ARIS uses explicit id_paths to keep each default source unambiguous;
+# the installed directory name is the slash-separated path joined by hyphens.
 grill-me
-research-lit
+aris/skills/research-lit
 # Human-intuition-led idea exploration (optional invocation, installed by default).
 intuit-to-idea
-idea-discovery
-novelty-check
-research-refine
-experiment-plan
-experiment-bridge
-run-experiment
-monitor-experiment
-analyze-results
-result-to-claim
-ablation-planner
+aris/skills/idea-discovery
+aris/skills/novelty-check
+aris/skills/research-refine
+aris/skills/experiment-plan
+aris/skills/experiment-bridge
+aris/skills/run-experiment
+aris/skills/monitor-experiment
+aris/skills/analyze-results
+aris/skills/result-to-claim
+aris/skills/ablation-planner
 
 # paper writing & review
-paper-plan
-paper-figure
-paper-write
-paper-compile
-auto-review-loop
-auto-paper-improvement-loop
-citation-audit
-paper-claim-audit
-rebuttal
+aris/skills/paper-plan
+aris/skills/paper-figure
+aris/skills/paper-write
+aris/skills/paper-compile
+aris/skills/auto-review-loop
+aris/skills/auto-paper-improvement-loop
+aris/skills/citation-audit
+aris/skills/paper-claim-audit
+aris/skills/rebuttal
 
 # figures
-figure-spec
-paper-illustration
+aris/skills/figure-spec
+aris/skills/paper-illustration
 
 # maintained multi-perspective paper review
 academic-paper-reviewer
@@ -42,5 +43,4 @@ paper-version-manager
 export-paper-zip
 z-humanizer
 
-# writing audit (skills/anti-defensive-writing submodule)
-anti-defensive-writing
+# Optional anti-defensive-writing audit is not installed by default; see README.

@@ -11,7 +11,7 @@
 - **paperreview** — 自动论文评审（4 轮自主评审循环、数值声明校验、引用校验）
 - **autofigure** — 自动图表生成（确定性 SVG 架构图、AI 插图、数据驱动图表）
 - **nature-figure** — `skills/nature-skills` 上游子模块中的 Nature 级论文绘图技能，依赖同仓库 `nature-shared`；用于高质量数据图、多面板结果图和 venue-aware figure QA
-- **anti-defensive-writing** — 中英文 anti-defensive writing skill，作为可选写作审计器管理（根目录 `skills/anti-defensive-writing` Git 子模块）
+- **anti-defensive-writing** — 中英文 anti-defensive writing skill，作为可选写作审计器，按需单独获取，默认安装不包含
 - **z-humanizer** — `mine/z-humanizer` 的中英文 academic/journal/conference humanization，先接入 research 写作节点
 
 ## 使用方式
@@ -112,17 +112,19 @@ vibe update
 
 `vibe list skills` 会递归发现该 skill；`vibe update` 会把它纳入批量更新。评审产物应写入研究项目的 `outputs/`，不要写回子模块目录。
 
-### anti-defensive-writing 子模块
+### ARIS 依赖与工具定位
 
-上游仓库同时提供中文 `skills/anti-defensive-writing` 与英文
-`skills/anti-defensive-writing-en`。在本仓库中作为一个子模块管理：
+默认依赖使用 `aris/skills/<名称>` 精确路径，安装目录名称为 `aris-skills-<名称>`，避免与 ARIS 的其他宿主版本同名冲突。Skill 的前置元数据名称仍以随包 `SKILL.md` 为准，具体调用方式取决于 AI 宿主；可查看 `.agents/skills/aris-skills-<名称>/SKILL.md`。这些依赖要求本仓库已按项目配置初始化 ARIS 子模块；安装只复制 Skill，不启动实验或安装 ARIS 的运行工具。Skill 若需要上游 `tools/` 辅助脚本，按 ARIS 约定将 `ARIS_REPO` 指向实际可访问的 `skills/aris` checkout，或按其说明配置工具路径；不同宿主分别确认该路径可访问。
+
+### 可选写作审计器
+
+`anti-defensive-writing` 是可选外部审计器，不属于默认必需依赖。本仓库没有该路径的 Git 子模块；需要时，在项目外单独克隆上游，按段落语言读取其 `skills/anti-defensive-writing/SKILL.md` 或 `skills/anti-defensive-writing-en/SKILL.md`，并按实际本地路径调整 Writing Plan。默认不开启自动改写：
 
 ```bash
-git submodule update --init -- skills/anti-defensive-writing
+git clone https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill.git /path/to/anti-defensive-writing
 ```
 
-研究场景默认不启用防御性写作；需要审计时按段落语言选择对应目录。写作事实、
-数字、引用 key、LaTeX 命令和术语由 `mine/z-humanizer` 保留，审计器不改模板样式。
+使用实际目标路径替换命令中的 `/path/to/anti-defensive-writing`；勿覆盖已有目录。审计不代替证据审查，不擅自扩张结论或删除合理局限。
 
 内部工具：research_workflow.py 的 init/status/route/checkpoint/resume；experiment_stats.py 的 design-review/expand/gate/summarize。不新增 vibe 公共命令。每个阶段事件 Git 留档，中间规划与日志持续保存；投稿回执、评审、返修、转投及录用记录纳入同一周期。初始化只安装资源，不启动云资源、模型或正式投稿。
 
