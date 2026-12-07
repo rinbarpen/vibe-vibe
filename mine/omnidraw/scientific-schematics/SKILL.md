@@ -13,7 +13,7 @@ Publication-quality scientific diagrams via the `claude-scientific-skills` MCP s
 
 ## Dependency
 
-- **MCP server**: `claude-scientific-skills` configured in root `mcp.json` at `https://mcp.k-dense.ai/claude-scientific-skills/mcp`
+- **MCP server**: `claude-scientific-skills` is optional; check whether the current host actually exposes the needed tool. A repository configuration alone does not establish availability.
 
 ## When to Use
 

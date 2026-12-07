@@ -9,7 +9,7 @@ description: Image generation via OpenAI GPT-Image-2 / DALL-E 3 API. Illustratio
 **Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.** 用位置、分组、对齐和层级表达关系，删除不提供新信息的副标题、重复说明和装饰性小字；保留必要的标签、单位、图例、来源、风险和科学限定。适用于本子技能直接安装或经 Omnidraw 路由调用；按最终媒介检查可读性和信息完整性。
 # GPT-Image-2 / DALL-E 3
 
-Generate images via OpenAI's image generation API. Requires an OpenAI API key.
+Prefer the current host’s available image-generation tool, which may not require a separately supplied key. For a direct API call, verify the current official API documentation and credentials. The legacy DALL-E example below is historical and is not a verified GPT-Image-2 contract.
 
 ## Setup
 

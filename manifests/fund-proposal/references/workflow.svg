@@ -70,19 +70,19 @@
       <text x="876" y="1206" font-size="14" fill="#9a3412">恢复执行：确认后规划；调整则回到调研。</text>
     </g>
     <g id="node-outline" data-kind="ai" data-row="7">
-      <title>规划正文与六类图 — 规划场景照片、目标、内容、问题、方法与设备，记录来源和红色待补充</title>
+      <title>正文、照片、结构／流程 — 规划正文与照片、结构、流程等配图，记录来源与缺项</title>
       <rect x="40" y="1332" width="360" height="74" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-      <text x="56" y="1364" font-size="18" font-weight="700">规划正文与六类图</text>
+      <text x="56" y="1364" font-size="18" font-weight="700">正文、照片、结构／流程</text>
     </g>
     <g id="node-draft" data-kind="ai" data-row="8">
-      <title>编辑 DOCX 与配图 — 副本写作及定点修复；行内变量与公式保持可编辑，缺失事实标红</title>
+      <title>编辑 DOCX 与按图制图 — 副本写作、按图意选工具制图；缺失事实标红</title>
       <rect x="40" y="1492" width="360" height="74" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-      <text x="56" y="1524" font-size="18" font-weight="700">编辑 DOCX 与配图</text>
+      <text x="56" y="1524" font-size="18" font-weight="700">编辑 DOCX 与按图制图</text>
     </g>
     <g id="node-review" data-kind="check" data-row="9">
-      <title>分级审查 DOCX — 核查模板、版式、行内与独立公式及字段；记录问题并复审</title>
+      <title>审查图意、版式与字段 — 检查图意、最终尺寸、模板与字段；问题返回修改</title>
       <rect x="450" y="1652" width="360" height="74" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
-      <text x="466" y="1684" font-size="18" font-weight="700">分级审查 DOCX</text>
+      <text x="466" y="1684" font-size="18" font-weight="700">审查图意、版式与字段</text>
     </g>
     <g id="node-export" data-kind="ai" data-row="10">
       <title>由 DOCX 导出 PDF — 从核验后的当前 DOCX 版本导出 PDF 并记录哈希</title>

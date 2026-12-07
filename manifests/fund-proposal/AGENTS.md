@@ -249,7 +249,7 @@ Word 引文与图表编号按 `rules/fund-proposal/templates/latex/README.md` �
 
 基金本子的大纲必须按 [六类图与红字待补充约定](rules/fund-proposal/references/figure-plan.md) 规划应用场景照片、研究目标、研究内容、拟解决关键问题、研究方法和实验设备；缺失事实、素材或待申请人决定之处，原位使用红色 `【待补充：具体内容】`，补齐核验后移除并复核。
 
-基金本子的生成类示意图默认优先 GPT Image：按 `rules/fund-proposal/references/figure-plan.md` 和 `.agents/skills/omnidraw/gpt-image-2/SKILL.md` 使用当前宿主实际可用工具，并在成图后核对科学关系、必要文字和最终尺寸；真实场景照片和精确数据图按该规则保留真实来源及数据。
+基金配图按 `rules/fund-proposal/references/figure-plan.md` 先区分研究内容结构、设备结构与技术路线，再按可编辑性及实际工具能力选型；参照 `.agents/skills/omnidraw/references/grant-figures.md` 在成图后核对科学关系、必要文字和最终尺寸。真实场景照片和精确数据图保留真实来源及数据。
 
 最终 DOCX 及其 PDF 的字体、字号、纸张页边距、段落行距、表格/文本框内外间距、对象位置和逐页对照按 `rules/fund-proposal/references/docx-layout.md` 执行；未验项目保持 pending。
 

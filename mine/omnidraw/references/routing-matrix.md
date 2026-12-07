@@ -47,8 +47,8 @@ HTML 图解、静态/交互数据图、完整仪表盘、科研图、流程/知�
 | Error bars / stats | [matplotlib](../matplotlib/SKILL.md) | — | matplotlib only |
 | Git branch graph | [mermaid](../mermaid/SKILL.md) (git) | — | Mermaid only |
 | Mind map | [mermaid](../mermaid/SKILL.md) (mindmap) | [mermaid](../mermaid/SKILL.md) | — |
-| BPMN | [visio](../visio/SKILL.md) | [mermaid](../mermaid/SKILL.md) | Visio-specific production workflow is not routed here |
-| Org chart | [mermaid](../mermaid/SKILL.md) | [visio](../visio/SKILL.md) | Use Mermaid/PlantUML for structured relationships |
+| BPMN | 按可用 BPMN 工具和目标格式选择 | Mermaid 仅作明确标注的近似说明 | 不声称支持完整 BPMN 或原生可编辑格式 |
+| Org chart | [mermaid](../mermaid/SKILL.md) | 可用的矢量路线 | Use Mermaid/PlantUML for structured relationships |
 | Wireframe / UI mockup | [canvas-design](../canvas-design/SKILL.md) | [mermaid](../mermaid/SKILL.md) | Canvas Design for visual mockups |
 | Whiteboard / sketch | [canvas-design](../canvas-design/SKILL.md) | [mermaid](../mermaid/SKILL.md) | — |
 | Infographic | [mermaid](../mermaid/SKILL.md) | [canvas-design](../canvas-design/SKILL.md) | — |
@@ -115,7 +115,7 @@ HTML 图解、静态/交互数据图、完整仪表盘、科研图、流程/知�
 ### Enterprise / Client Deliverable
 - Native editable office format required → verify the installed format-specific tool first; retain sources and do not substitute a screenshot or HTML page
 - Cloud architecture → [mermaid](../mermaid/SKILL.md)
-- BPMN → [visio](../visio/SKILL.md)
+- BPMN → check available native BPMN tooling and requested output; label approximations
 
 ### Creative / Design
 - Poster → [canvas-design](../canvas-design/SKILL.md)

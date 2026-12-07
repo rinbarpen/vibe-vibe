@@ -4,6 +4,25 @@
 
 This is Omnidraw's scenario guide. Choose a capability from what the user needs to explain, the actual inputs, and the destination. Not every task calls for HTML, and not every dataset calls for a flowchart. Explicit tool/format requests and the existing project stack take precedence.
 
+## Decide before producing
+
+A grant **structure** figure may show research composition or physical equipment; neither is automatically a process. A technical route instead expresses confirmed sequence and conditions. Choose references and editable tools for the actual type, and use direction only where the source supports it. For concrete examples, reference selection and visual review, see [grant-figures.md](grant-figures.md).
+
+Determine the reader's task, actual inputs, intended meaning, output format, interaction, and editability before choosing a tool. Separate mixed panels: a paper's method diagram and its result chart use different evidence and may need different production tools. Ask only when an unresolved requirement changes correctness or delivery.
+
+Inspect a user-supplied reference first. Otherwise select an accessible reference matching the task, field, figure type, layout and medium; record its source and why it fits. Borrow visual structure and encoding, not scientific facts, labels or numbers. If no reference was inspected, say so; follow the user's network and data-sharing constraints.
+
+Examples: actual comparisons → reproducible plotting; Markdown architecture → text-native structure; real map or edge table → spatial or network analysis; factory dashboard → operational tasks, data status and recovery; a scientific method plus result figure → separate semantic and data routes. Preserve requested tools and editable formats, verify availability, and report a specific missing dependency rather than silently substituting a static image.
+
+Optional structured aid, run from the installed Omnidraw skill directory:
+
+```bash
+python3 scripts/route_scene.py --part scientific --part data --data ready --format 'PDF + editable source' --scientific --user-reference
+python3 scripts/route_scene.py --part data --data missing --format png
+```
+
+The assistant classifies each part; this helper does not interpret natural language, search references, inspect tool availability, or create figures. It returns candidates only. Missing data returns exit 1 and invalid combinations return exit 2.
+
 ## Choose a production route
 
 | Scenario and selection criteria | Capability / canonical Skill id_path | Deliverables and checks |
@@ -20,6 +39,8 @@ This is Omnidraw's scenario guide. Choose a capability from what the user needs 
 | Geographic distributions, administrative areas, trajectories, or spatial relationships | `claude-scientific-skills/skills/geopandas` | Verify coordinate systems, spatial joins, boundaries, and data licensing; deliver maps with reproducible code rather than inferring geographic data from an image |
 
 These are capability sources, not a requirement to install every dependency. The current repository has no standalone `plotly` Skill: Plotly is a backend covered by `scientific-visualization`. `creating-dashboards` handles the application layer, while `visual-explainer` handles explanations; neither replaces metric definitions or actual data analysis.
+
+For the structured helper, the caller classifies first: `python3 scripts/route_scene.py --part structure --structure-kind research --content ready --data not-needed --format 'SVG + editable source'`; use `--part process` for a confirmed technical route. It does not classify free text, search references, probe tools, or draw. Missing content returns 1; the default `--content unknown` requires source checks.
 
 ## Installation and resolution in installed projects
 

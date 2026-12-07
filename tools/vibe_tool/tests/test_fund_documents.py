@@ -150,13 +150,16 @@ def test_figure_plan_has_all_six_required_figures():
     assert '【待补充：' in text and r'\textcolor{red}' in text
 
 
-def test_figure_route_prioritizes_gpt_image_without_fabricating_evidence():
+def test_figure_route_classifies_semantics_before_tool_without_fabricating_evidence():
     skill = (BASE / 'skills/fund-visuals/SKILL.md').read_text(encoding='utf-8')
     plan = (BASE / 'references/figure-plan.md').read_text(encoding='utf-8')
-    assert 'GPT Image 优先' in skill
+    assert '先判图意再选工具' in skill
+    assert '研究内容结构' in skill and '装置结构' in skill and '技术路线' in skill
+    assert '.agents/skills/omnidraw/references/grant-figures.md' in skill
+    assert '默认优先 GPT Image' not in skill + plan
     assert '.agents/skills/omnidraw/gpt-image-2/SKILL.md' in skill
     assert '真实照片' in skill and '真实数据' in skill
-    assert 'GPT Image' in plan and '不能让图像模型猜测数值' in plan
+    assert '图像生成' in plan and '不能让图像模型猜测数值' in plan
     assert 'Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.' in skill
 
 
