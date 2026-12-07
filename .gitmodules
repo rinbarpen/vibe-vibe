@@ -172,3 +172,9 @@
 	path = skills/visual-explainer
 	url = https://github.com/nicobailon/visual-explainer.git
 	branch = main
+[submodule "skills/planning-with-files"]
+	path = skills/planning-with-files
+	url = https://github.com/othmanadi/planning-with-files.git
+[submodule "skills/ralph"]
+	path = skills/ralph
+	url = https://github.com/snarktank/ralph.git

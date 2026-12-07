@@ -12,6 +12,18 @@ python3 scripts/architecture_delivery.py plan references/complex-systems.example
 
 示例以订单、库存与通知为三块，输出先定库存预约和订单事件契约，再并行实现各自功能，最终集成验证。复用已有 ADR/任务记录；把示例改成当前项目的数据并另存，例如 `architecture/delivery.json`。该项目文件不是模板生成资源，也不因更新而重置。计划不代替 [代码结构契约](code-structure.md) 的真实文件和依赖检查。
 
+## 用跨节点示例验证规划
+
+[订单 → 库存 → 通知示例](../examples/multi-node-order/START-HERE.md)随模板安装：用
+[同一份计划](../examples/multi-node-order/delivery-plan.json)先验证契约、各组件实现与集成的依赖顺序，再从项目或模板根目录运行验收：
+
+```bash
+python3 scripts/architecture_delivery.py plan examples/multi-node-order/delivery-plan.json
+python3 examples/multi-node-order/verify.py --output /tmp/vibe-order-verification.json
+```
+
+第二条命令需要本机 Docker、Go、Python 和本地镜像，输出路径须尚不存在。它使用三个私有网络容器运行 Go 和 Node.js，实测库存不可用与同 ID 重试、并发抢库存、通知重放、v2→v1 兼容回退及数据保持。仓库 CI 在渲染后的项目执行相同检查并保存证据。静态拆分通过与运行通过分别记录；这是单宿主机的跨容器验证，既不验证物理多机，也不是新项目的默认拓扑。
+
 ## 拆分与验收
 
 | 决策 | 要写清的事实 | 例子 |

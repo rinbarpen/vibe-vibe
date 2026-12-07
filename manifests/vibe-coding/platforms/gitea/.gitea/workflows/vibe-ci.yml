@@ -1,0 +1,42 @@
+name: Vibe CI
+on:
+  pull_request:
+  push:
+    branches: ['**']
+
+permissions:
+  code: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: https://github.com/actions/checkout@v4
+        with:
+          github-server-url: ${{ gitea.server_url }}
+          token: ${{ secrets.GITEA_TOKEN }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate version and run project tests
+        env:
+          EVENT_NAME: ${{ gitea.event_name }}
+          PR_BASE_SHA: ${{ gitea.event.pull_request.base.sha }}
+          PUSH_BASE_SHA: ${{ gitea.event.before }}
+        run: |
+          set -eu
+          case "$EVENT_NAME" in
+            pull_request) base="$PR_BASE_SHA" ;;
+            push) base="$PUSH_BASE_SHA" ;;
+            *) echo "Unexpected Gitea event: $EVENT_NAME" >&2; exit 1 ;;
+          esac
+          if ! printf '%s\n' "$base" | grep -Eq '^([0-9a-f]{40}|[0-9a-f]{64})$'; then
+            echo "Missing or invalid Gitea baseline SHA: $EVENT_NAME" >&2
+            exit 1
+          fi
+          case "$EVENT_NAME:$base" in
+            push:0000000000000000000000000000000000000000|push:0000000000000000000000000000000000000000000000000000000000000000)
+              python3 scripts/version_guard.py check ;;
+            *)
+              python3 scripts/version_guard.py check --base-ref "$base" ;;
+          esac
+          if [ -f scripts/ci.sh ]; then sh scripts/ci.sh; fi

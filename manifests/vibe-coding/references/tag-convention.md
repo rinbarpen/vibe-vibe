@@ -67,14 +67,14 @@ gpg: Good signature from "User <user@example.com>"
 
 ## Tag Protection
 
-### 推送保护
+### 在 GitHub.com 配置 Tag Ruleset
 
-在 GitHub Web UI 中配置（Settings > Branches > Add tag protection rule）：
+从目标仓库的 **Settings → Rulesets** 进入，选择 **New ruleset → New tag ruleset**。在 **Target tags** 添加匹配模式 `v*`，并将启用状态设为 **Active**。参见 [创建 Ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository#creating-a-branch-or-tag-ruleset)。
 
-| 规则 | 值 |
-|------|-----|
-| Tag pattern | `v*` |
-| 允许推送 | Only admins |
+- 限制创建：启用 **Restrict creations**。如果沿用仅管理员发布的策略，只在这条规则集的 **Bypass list** 中加入仓库管理员。
+- 禁止移动或删除：对同一模式另建一条规则集，启用 **Restrict updates** 和 **Restrict deletions**，不把前一条的例外名单复制过来。这样允许创建发布 Tag 并不同时授予移动、删除 Tag 的例外权限。
+
+具体授权以目标仓库的规则为准。参见 [Rulesets 可用规则](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#restrict-creations)。
 
 ### 不可变性
 
@@ -87,8 +87,7 @@ gpg: Good signature from "User <user@example.com>"
 
 Tag push 作为 release 触发器（而非按钮 workflow_dispatch）的原因：
 - `git log --tags` 可以追溯完整的发布历史
-- `git push origin v1.2.3` 的行为被 GitHub audit log 记录
-- 无法绕过的审计链（必须保有 SSH key 的 access）
+- 用发布 Tag、目标提交和对应的 Release 工作流记录核对实际发布；需要核对操作者时，以目标仓库可用的审计日志为准
 
 ## Workflow 中的 Tag
 

@@ -209,6 +209,12 @@ def _is_resource(name: str, relative: Path, options: dict[str, str]) -> bool:
     if name == "ui-testing" and relative == Path("CLAUDE.ui-testing.md"):
         return True
     if name == "vibe-coding":
+        scenario_guides = Path("references/scenarios")
+        if relative == scenario_guides / "INDEX.md" or relative in {
+            scenario_guides / f"{selected}.md"
+            for selected in options.get("scenario", "").split(",") if selected
+        }:
+            return True
         if relative.as_posix() in VIBE_WORKFLOW_ASSETS:
             return True
         if relative.as_posix() in {
@@ -217,7 +223,8 @@ def _is_resource(name: str, relative: Path, options: dict[str, str]) -> bool:
             "scripts/render_codegraph_workflow.py",
             "references/ui-usability.md", "references/ui-usability-workflow.json",
             "references/ui-usability-workflow.svg",
-            "references/readme-guide.md", "references/setup-guide.md",
+            "references/readme-guide.md", "references/setup-guide.md", "references/gitea-guide.md",
+            "references/gitea-delivery-workflow.json", "references/gitea-delivery-workflow.svg",
             "references/docs-readability-workflow.json", "references/docs-readability-workflow.svg",
             "references/git-collaboration.md", "references/git-collaboration-workflow.json",
             "references/git-collaboration-workflow.svg", "scripts/git_collaboration.py",
@@ -234,6 +241,9 @@ def _is_resource(name: str, relative: Path, options: dict[str, str]) -> bool:
             provider == "github" and _under(relative, Path(".github"))
             or provider == "gitlab" and relative == Path(".gitlab-ci.yml")
             or provider == "gitee" and _under(relative, Path(".workflow"))
+            or provider == "gitea" and (
+                _under(relative, Path(".gitea")) or relative == Path("scripts/gitea_static_site.py")
+            )
         )
     if name == "office":
         return any(_under(relative, Path(root)) for root in (

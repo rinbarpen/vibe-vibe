@@ -54,9 +54,9 @@ def _lock(path):
     lock = path.with_name(path.name + '.lock')
     if lock.is_symlink():
         raise ValueError('Project registry lock must not be a symlink')
+    # Both locking APIs work with an empty file. A write before locking
+    # races with another process taking the mandatory byte lock on Windows.
     with lock.open('a+b') as stream:
-        if stream.tell() == 0:
-            stream.write(b'0'); stream.flush()
         deadline = time.monotonic() + 5
         while True:
             try:

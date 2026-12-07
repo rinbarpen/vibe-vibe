@@ -326,10 +326,18 @@ class PortableRendererTests(unittest.TestCase):
 
     def test_vibe_default_and_provider_output_match_legacy_resource_content(self):
         manifest = resolve_manifest(ROOT / 'manifests', 'vibe-coding')
-        for provider in ('git', 'github', 'gitlab', 'gitee'):
+        for provider in ('git', 'github', 'gitlab', 'gitee', 'gitea'):
             with self.subTest(provider=provider), tempfile.TemporaryDirectory() as directory:
                 base = Path(directory)
                 render(manifest, base / 'portable', base / 'target', {'provider': provider, 'scenario': 'fullstack-web'})
+                gitea = base / 'portable/.gitea'
+                self.assertEqual(gitea.exists(), provider == 'gitea')
+                self.assertEqual((base / 'portable/scripts/gitea_static_site.py').exists(), provider == 'gitea')
+                if provider == 'gitea':
+                    for relative in ('workflows/vibe-ci.yml', 'workflows/vibe-release.yml', 'workflows/vibe-site.yml',
+                                     'ISSUE_TEMPLATE/bug-report.md', 'PULL_REQUEST_TEMPLATE.md'):
+                        self.assertTrue((gitea / relative).is_file(), relative)
+                    self.assertFalse((base / 'portable/.github').exists())
                 if os.name == 'nt':
                     continue  # Native CI tests the portable path, not Git Bash.
                 result = subprocess.run(['bash', str(manifest.init_script_path), str(base / 'legacy'),

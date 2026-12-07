@@ -35,7 +35,7 @@ def load_guard():
     return module
 
 
-@pytest.mark.parametrize("provider", ["git", "github", "gitlab", "gitee"])
+@pytest.mark.parametrize("provider", ["git", "github", "gitlab", "gitee", "gitea"])
 def test_init_provider_and_preserve_existing(tmp_path: Path, provider: str) -> None:
     target = tmp_path / provider
     first = run("bash", INIT, target, f"--provider={provider}")
@@ -48,6 +48,14 @@ def test_init_provider_and_preserve_existing(tmp_path: Path, provider: str) -> N
     assert (target / ".gitlab-ci.yml").exists() == (provider == "gitlab")
     assert (target / ".workflow" / "vibe-ci.yml").exists() == (provider == "gitee")
     assert (target / ".workflow" / "vibe-release.yml").exists() == (provider == "gitee")
+    assert (target / ".gitea/workflows/vibe-ci.yml").exists() == (provider == "gitea")
+    assert (target / ".gitea/workflows/vibe-release.yml").exists() == (provider == "gitea")
+    assert (target / ".gitea/workflows/vibe-site.yml").exists() == (provider == "gitea")
+    assert (target / "scripts/gitea_static_site.py").exists() == (provider == "gitea")
+    if provider == "gitea":
+        assert (target / ".gitea/ISSUE_TEMPLATE/bug-report.md").is_file()
+        assert (target / ".gitea/PULL_REQUEST_TEMPLATE.md").is_file()
+        (target / ".gitea/workflows/vibe-ci.yml").write_text("# custom Gitea CI\n")
     run("git", "remote", "add", "origin", "https://example.invalid/project.git", cwd=target)
     (target / "VERSION").write_text("1.4.2\n")
     (target / "CHANGELOG.md").write_text("# custom changelog\n")
@@ -60,6 +68,8 @@ def test_init_provider_and_preserve_existing(tmp_path: Path, provider: str) -> N
     assert run("git", "remote", "get-url", "origin", cwd=target).stdout.strip() == "https://example.invalid/project.git"
     if provider == "github":
         assert (target / ".github" / "workflows" / "ci.yml").read_text() == "# custom CI\n"
+    if provider == "gitea":
+        assert (target / ".gitea/workflows/vibe-ci.yml").read_text() == "# custom Gitea CI\n"
 
 
 def test_dry_run_does_not_create_target(tmp_path: Path) -> None:
@@ -84,6 +94,12 @@ def test_cli_init_and_add_provider_dry_run(tmp_path: Path) -> None:
     assert added.returncode == 0, added.stderr
     assert "WILL  .gitlab-ci.yml" in added.stdout
     assert list(existing.iterdir()) == []
+    for subcommand in (("init",), ("add", "manifest")):
+        gitea = run(sys.executable, "-m", "vibe_tool", *subcommand, "vibe-coding", existing,
+                    "--provider=gitea", "--dry-run", cwd=ROOT)
+        assert gitea.returncode == 0, gitea.stderr
+        assert "WILL  .gitea/workflows/vibe-ci.yml" in gitea.stdout
+        assert list(existing.iterdir()) == []
 
 
 def test_existing_package_version_and_conflict_preflight(tmp_path: Path) -> None:
@@ -237,5 +253,20 @@ def test_all_pipeline_yaml_parses() -> None:
             assert "on" in data and "jobs" in data, path
         elif "gitee" in path.parts:
             assert "triggers" in data and "stages" in data, path
+        elif "gitea" in path.parts:
+            assert data["permissions"]["code"] == "read"
+            if path.stem == "vibe-ci":
+                assert set(data["on"]) == {"pull_request", "push"}
+                assert "branches" in data["on"]["push"]
+                assert "releases" not in data["permissions"]
+            elif path.stem == "vibe-site":
+                assert set(data["on"]) == {"workflow_dispatch"}
+                assert data["permissions"] == {"code": "read"}
+                assert "VIBE_SITE_ENABLED" in data["jobs"]["deploy"]["if"]
+                assert "default_branch" in data["jobs"]["deploy"]["if"]
+            else:
+                assert path.stem == "vibe-release"
+                assert data["on"] == {"push": {"tags": ["v*"]}}
+                assert data["permissions"]["releases"] == "write"
         else:
             assert "validate" in data and "release" in data, path
