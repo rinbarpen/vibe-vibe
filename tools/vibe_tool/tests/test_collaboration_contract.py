@@ -154,7 +154,9 @@ class CollaborationContractTests(unittest.TestCase):
     def test_every_legacy_update_renderer_contains_complete_contract(self):
         for manifest in discover_manifests(ROOT / 'manifests'):
             with self.subTest(manifest=manifest.name), tempfile.TemporaryDirectory() as directory:
-                base = Path(directory)
+                # macOS may expose the OS-managed temp parent through a symlink;
+                # pass a canonical fixture path without weakening the staging guard.
+                base = Path(directory).resolve()
                 stage, target = base / 'stage', base / 'project'
                 target.mkdir()
                 with contextlib.redirect_stdout(io.StringIO()):

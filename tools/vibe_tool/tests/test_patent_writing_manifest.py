@@ -184,16 +184,37 @@ class PatentWritingTests(unittest.TestCase):
         self.assertFalse((self.target / 'rules/writing/rules/patent.md').exists())
 
     def test_bid_scenario_uses_explicit_writing_skill_without_patent_rules(self):
-        # The small offline package tests scenario/extra-skill routing. The real
-        # z-writing engine bundle is checked by tests/test_writing_manifest.py.
-        skill = self.repo / 'mine/z-writing'
-        skill.mkdir()
-        (skill / 'SKILL.md').write_text('---\nname: z-writing\ndescription: Offline routing fixture\n---\n')
+        # Stand in for the source submodules without weakening the bundle
+        # validation or requiring symlink privileges on Windows.
+        bundles = {
+            'mine/z-writing': {
+                'references/ai-vibe-writing': 'skills/ai-vibe-writing',
+                'references/z-humanizer': 'mine/z-humanizer',
+            },
+            'mine/z-humanizer': {
+                'references/unslop': 'skills/unslop',
+                'skills/academic-humanizer': 'skills/academic-humanizer',
+                'skills/humanizer-zh-academic': 'skills/humanizer-zh-academic',
+            },
+        }
+        sources = set(bundles) | {path for links in bundles.values() for path in links.values()}
+        for relative in sorted(sources):
+            source = self.repo / relative
+            source.mkdir(parents=True)
+            (source / 'SKILL.md').write_text(
+                f'---\nname: {source.name}\ndescription: Offline routing fixture\n---\n', encoding='utf-8')
+        for relative, links in bundles.items():
+            for name, destination in links.items():
+                link = self.repo / relative / name
+                link.parent.mkdir(parents=True, exist_ok=True)
+                link.write_text(Path(os.path.relpath(self.repo / destination, link.parent)).as_posix() + '\n',
+                                encoding='utf-8')
         self.assertEqual(self.install(scenario='bid', skills=['z-writing']), 0)
         metadata = json.loads((self.target / 'rules/writing/rules.json').read_text())
         self.assertEqual([r['source'] for r in metadata['rules']], ['scenarios/bid/rules/bid.md'])
         self.assertFalse((self.target / 'rules/writing/rules/patent.md').exists())
         self.assertTrue((self.target / '.agents/skills/z-writing/SKILL.md').is_file())
+        self.assertTrue((self.target / '.agents/skills/z-writing/references/ai-vibe-writing/SKILL.md').is_file())
         self.assertTrue((self.target / 'references/bid-contract.md').is_file())
         self.assertTrue((self.target / 'references/patent-guide.md').is_file())
 
