@@ -21,6 +21,7 @@ description: 创建、精修与验收高质量 3D 模型，覆盖 Blender、Maya
 
 | 当前工作 | 读取 |
 |---|---|
+| Blender MCP 插件安装、连接与使用 | [`references/blender-ai-mcp-addon.md`](references/blender-ai-mcp-addon.md) |
 | Blender / Maya / 3ds Max / C4D / Houdini / ZBrush / Nomad | [`references/software-dcc.md`](references/software-dcc.md) |
 | Rhino / Grasshopper / Fusion / SolidWorks / FreeCAD / SketchUp | [`references/software-cad.md`](references/software-cad.md) |
 | Substance Painter / Designer、Marvelous Designer、Marmoset、渲染与引擎 | [`references/surface-and-lookdev.md`](references/surface-and-lookdev.md) |
@@ -69,6 +70,6 @@ description: 创建、精修与验收高质量 3D 模型，覆盖 Blender、Maya
 ## 执行底线
 
 - 原工程只读留存或先备份；修改新版本，保留依赖和恢复方法。破坏式重拓扑、应用修改器、合并、减面、三角化都在副本执行。
-- 先用本地脚本/宿主 API；可见 UI 才走 GUI 路径。发现当前会话工具与已接入服务后再调用，不预设某个 Blender/Maya MCP 已安装。
+- 优先采用与任务和现有环境匹配的本地脚本、宿主 API 或已接入的 MCP；可见 UI 才走 GUI 路径。Blender 可按插件指南接入 MCP，先发现当前会话工具与服务，不预设已安装。
 - 脚本中的参数集中定义，使用稳定对象名/集合名和随机种子（随机操作时），检查上下文和对象存在性；异常保留日志，不继续导出损坏结果。
 - 高质量目标不等于所有任务强制百万面、全四边面、8K 贴图或多软件串联。缺少相应审查证据时保持 `pending`，不要填造通过记录。

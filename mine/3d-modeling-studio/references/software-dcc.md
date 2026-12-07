@@ -16,6 +16,8 @@
 
 ## Blender
 
+可选交互式 MCP 接入见 [blender-ai-mcp-addon](blender-ai-mcp-addon.md)；后台批处理仍可使用下述 CLI。
+
 ### 硬表面
 
 1. 使用真实尺度搭建命名部件，必要时在副本应用非均匀缩放，再标定倒角尺寸。
