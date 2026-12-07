@@ -1,0 +1,40 @@
+name: Vibe Static Site
+on:
+  workflow_dispatch:
+
+permissions:
+  code: read
+
+jobs:
+  deploy:
+    if: vars.VIBE_SITE_ENABLED == 'true' && gitea.ref == format('refs/heads/{0}', gitea.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: https://github.com/actions/checkout@v4
+        with:
+          github-server-url: ${{ gitea.server_url }}
+          token: ${{ secrets.GITEA_TOKEN }}
+          persist-credentials: false
+      - name: Build or select static HTML
+        env:
+          VIBE_SITE_DIR: ${{ vars.VIBE_SITE_DIR }}
+        run: |
+          set -eu
+          if [ -f scripts/build-site.sh ]; then
+            export VIBE_SITE_OUTPUT="${VIBE_SITE_DIR:-dist-site}"
+            sh scripts/build-site.sh
+          fi
+      - name: Deploy to the configured SSH receiver
+        env:
+          VIBE_SITE_DIR: ${{ vars.VIBE_SITE_DIR }}
+          VIBE_SITE_HOST: ${{ vars.VIBE_SITE_HOST }}
+          VIBE_SITE_USER: ${{ vars.VIBE_SITE_USER }}
+          VIBE_SITE_PORT: ${{ vars.VIBE_SITE_PORT }}
+          VIBE_SITE_SSH_KEY: ${{ secrets.VIBE_SITE_SSH_KEY }}
+          VIBE_SITE_KNOWN_HOSTS: ${{ secrets.VIBE_SITE_KNOWN_HOSTS }}
+        run: |
+          set -eu
+          fallback=docs
+          if [ -f scripts/build-site.sh ]; then fallback=dist-site; fi
+          python3 scripts/gitea_static_site.py deploy --source "${VIBE_SITE_DIR:-$fallback}" \
+            --revision "$(git rev-parse HEAD)"

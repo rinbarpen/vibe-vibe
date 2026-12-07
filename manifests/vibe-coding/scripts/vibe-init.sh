@@ -56,7 +56,7 @@ GitHub Enterprise:
   --email <email>                  Security contact email (default: security@example.com)
 
 Git:
-  --provider=<name>               git / github / gitlab / gitee (default: github)
+  --provider=<name>               git / github / gitlab / gitee / gitea (default: github)
   --git                            Force git repository initialization
   --no-git                         Skip git initialization
 
@@ -103,7 +103,7 @@ done
 
 TARGET="${TARGET:-$(pwd)}"
 case "$CODE_PROVIDER" in
-  git|github|gitlab|gitee) ;;
+  git|github|gitlab|gitee|gitea) ;;
   *) echo "Unsupported code provider: $CODE_PROVIDER" >&2; exit 2 ;;
 esac
 TARGET="$(python3 -c 'import os, sys; print(os.path.abspath(sys.argv[1]))' "$TARGET")"
@@ -223,7 +223,8 @@ copy_file "$MANIFEST_DIR/scripts/version_guard.py" "$TARGET/scripts/version_guar
 # Explicit portable workflow resources only; do not copy arbitrary references.
 for asset in references/codegraph-workflow.json references/codegraph-workflow.svg scripts/render_codegraph_workflow.py \
   references/ui-usability.md references/ui-usability-workflow.json references/ui-usability-workflow.svg \
-  references/readme-guide.md references/setup-guide.md \
+  references/readme-guide.md references/setup-guide.md references/gitea-guide.md \
+  references/gitea-delivery-workflow.json references/gitea-delivery-workflow.svg \
   references/docs-readability-workflow.json references/docs-readability-workflow.svg \
   references/git-collaboration.md references/git-collaboration-workflow.json references/git-collaboration-workflow.svg \
   scripts/git_collaboration.py scripts/vibe-post-commit.sh \
@@ -251,6 +252,9 @@ for asset in references/codegraph-workflow.json references/codegraph-workflow.sv
   references/docs-lifecycle-workflow.svg scripts/docs_lifecycle.py \
   references/complex-systems.md references/complex-systems.example.json \
   references/complex-systems-workflow.json references/complex-systems-workflow.svg \
+  examples/multi-node-order/START-HERE.md examples/multi-node-order/delivery-plan.json \
+  examples/multi-node-order/stock.go examples/multi-node-order/order.mjs examples/multi-node-order/notify.mjs \
+  examples/multi-node-order/state.mjs examples/multi-node-order/probe.mjs examples/multi-node-order/verify.py \
   references/performance-modules.md references/performance-modules.example.json \
   references/sensitive-modules.md references/sensitive-modules.example.json \
   scripts/architecture_delivery.py scripts/performance_module_demo.py references/git-task-plan.example.json \
@@ -278,7 +282,12 @@ for file in "$MANIFEST_DIR/rules"/*.mdc "$MANIFEST_DIR/rules"/*.md; do
   fi
 done
 
-# ── Zone 4: Scenario-specific Rules ──
+# ── Zone 4: Scenario-specific Rules and Guides ──
+GUIDE_ARGS=("$TARGET" "--scenarios=$SCENARIOS")
+$FORCE && GUIDE_ARGS+=(--force)
+$DRY_RUN && GUIDE_ARGS+=(--dry-run)
+python3 "$MANIFEST_DIR/scripts/install_scenario_guides.py" "${GUIDE_ARGS[@]}"
+
 if [[ -n "$SCENARIOS" ]]; then
   echo ""
   echo "── Zone 4: Scenario Rules ──"
@@ -303,14 +312,6 @@ if [[ -n "$SCENARIOS" ]]; then
             echo "    COPY  rules/$rname"
           fi
         done
-      fi
-
-      # Copy scenario CLAUDE.md as project CLAUDE.md if no CLAUDE.md yet
-      if [[ -f "$scenario_dir/CLAUDE.md" && ! -f "$TARGET/CLAUDE.md" ]]; then
-        if ! $DRY_RUN; then
-          cp "$scenario_dir/CLAUDE.md" "$TARGET/CLAUDE.md"
-          echo "    COPY  CLAUDE.md (from scenario: $scenario)"
-        fi
       fi
     else
       echo "  WARN: Scenario '$scenario' not found in $MANIFEST_DIR/scenarios/"
@@ -378,6 +379,15 @@ if [[ "$CODE_PROVIDER" == "gitee" ]]; then
   done
 fi
 
+if [[ "$CODE_PROVIDER" == "gitea" ]]; then
+  copy_file "$MANIFEST_DIR/platforms/gitea/scripts/gitea_static_site.py" "$TARGET/scripts/gitea_static_site.py"
+  for file in "$MANIFEST_DIR/platforms/gitea/.gitea"/workflows/*.yml \
+    "$MANIFEST_DIR/platforms/gitea/.gitea"/ISSUE_TEMPLATE/*.md \
+    "$MANIFEST_DIR/platforms/gitea/.gitea"/PULL_REQUEST_TEMPLATE.md; do
+    copy_file "$file" "$TARGET/.gitea/${file#*/.gitea/}"
+  done
+fi
+
 # ── Zone 6: References ──
 echo ""
 echo "── Zone 6: References ──"
@@ -399,12 +409,13 @@ if [[ -d "$MANIFEST_DIR/references/decision-trees" ]]; then
 fi
 
 # Keep relative workflow links valid in legacy reference/command guides.
-for asset in git-collaboration-workflow.json git-collaboration-workflow.svg git-task-plan.example.json git-change-record.example.md; do
+for asset in git-collaboration-workflow.json git-collaboration-workflow.svg git-task-plan.example.json git-change-record.example.md \
+  gitea-delivery-workflow.json gitea-delivery-workflow.svg; do
   copy_file "$MANIFEST_DIR/references/$asset" "$TARGET/.cursor/references/$asset"
 done
 
 # Enterprise references
-for ref in branching-strategy pages-guide pr-conventions readme-guide release-process tag-convention lifecycle-guide git-collaboration; do
+for ref in branching-strategy pages-guide pr-conventions readme-guide release-process tag-convention lifecycle-guide git-collaboration gitea-guide; do
   ref_file="$MANIFEST_DIR/references/${ref}.md"
   [[ -f "$ref_file" ]] || continue
   copy_file "$ref_file" "$TARGET/.cursor/references/${ref}.md"

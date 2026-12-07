@@ -15,7 +15,7 @@ description: 本地多分支协作；按需启用远程 PR / Issue，不依赖�
 1. 从项目根目录运行 `python3 scripts/git_collaboration.py inspect --root .`，读取状态、所有分支与 worktree 占用。它只读且不联网；不要把预检输出称为变更或远程状态已验证。
 2. 沿用当前任务分支；独立任务创建或选用独立分支/worktree。保留 dirty 工作区和其他任务，不 reset、抢占分支或批量清理。分支名允许 `<type>/<description>`，Issue 编号可选。
 3. 修改、按路径提交、实际验证。只要求开发时保留已验证分支；请求包含本地合并时，按项目策略合并、验证祖先关系与结果，再清理本次无新增工作的已合并分支。
-4. 只有请求包含远程协作才进入 hosted：明确 remote/base/SHA，按需查看或关联既有 Issue；没有 Issue 仍可开 PR，不默认新建事项。查重、复用已有 PR，按选定平台工具推送和创建。
+4. 只有请求包含远程协作才进入 hosted：明确 remote/base/SHA，按需查看或关联既有 Issue；没有 Issue 仍可开 PR，不默认新建事项。查重、复用已有 PR，按选定平台工具推送和创建。自建 Gitea 可显式传 `--provider gitea`，按 [Gitea 指南](../../references/gitea-guide.md)核对保护和检查。
 5. PR 的摘要与测试计划必须真实；`Refs` 仅关联，`Closes` 仅用于完整解决且需要关闭的事项。监控目标 SHA 的适用检查，pending/queued 记录等待，失败返工；实际分支保护与人工评审要求不能被预检脚本代替。
 6. 请求包含远程合并且检查/评审满足时，再核对 head/base 执行合并。验证 PR、Issue 和远程分支的真实状态，快进本地目标分支，只清理本次范围内已合并且无新工作的分支。
 

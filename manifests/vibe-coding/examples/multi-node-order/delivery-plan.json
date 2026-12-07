@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "topology": "distributed",
+  "parallelism": 3,
+  "subsystems": [
+    {"id": "stock", "owner": "库存实现", "responsibility": "原子扣减与按订单 ID 预约", "node": "stock", "owned_data": ["inventory"]},
+    {"id": "orders", "owner": "订单实现", "responsibility": "确认订单、保存待发事件与确认状态", "node": "orders", "owned_data": ["orders", "outbox"]},
+    {"id": "notify", "owner": "通知实现", "responsibility": "重放未确认事件并写入去重收据", "node": "notify", "owned_data": ["receipts"]}
+  ],
+  "interfaces": [
+    {"id": "reserve", "provider": "stock", "consumer": "orders",
+     "contract": "examples/multi-node-order/START-HERE.md#http-contract",
+     "compatibility": "预约回执保留 reservation_id；v2 只新增可选 warehouse",
+     "failure_handling": "不可用返回 503；使用同一订单 ID 重试，不提前记已确认订单",
+     "test": "验收脚本检查 v1/v2 回执及 8 个同 ID 和 16 个不同 ID 的并发请求"},
+    {"id": "outbox", "provider": "orders", "consumer": "notify",
+     "contract": "examples/multi-node-order/START-HERE.md#http-contract",
+     "compatibility": "事件 ID 固定为订单 ID；确认操作可重复",
+     "failure_handling": "确认前失败则重放；通知节点按事件 ID 去重",
+     "test": "验收脚本重建通知容器后确认三笔事件仅有三份收据"}
+  ],
+  "packages": [
+    {"id": "contract", "subsystem": "orders", "owner": "设计", "after": [],
+     "writes": ["examples/multi-node-order/START-HERE.md"], "locks": [],
+     "acceptance": "两条 HTTP 接口的兼容与失败语义明确",
+     "rollback": "保留 v1 接口说明"},
+    {"id": "implement-stock", "subsystem": "stock", "owner": "库存实现", "after": ["contract"],
+     "writes": ["examples/multi-node-order/stock.go"], "locks": [],
+     "acceptance": "两个 Go 二进制独立构建；库存不为负且同 ID 不重复扣减",
+     "rollback": "同库存目录切回 v1"},
+    {"id": "implement-orders", "subsystem": "orders", "owner": "订单实现", "after": ["contract"],
+     "writes": ["examples/multi-node-order/order.mjs", "examples/multi-node-order/state.mjs"], "locks": [],
+     "acceptance": "订单持久化和事件进入待发队列同一次快照完成",
+     "rollback": "旧实例读取持久化的订单记录"},
+    {"id": "implement-notify", "subsystem": "notify", "owner": "通知实现", "after": ["contract"],
+     "writes": ["examples/multi-node-order/notify.mjs"], "locks": [],
+     "acceptance": "确认前失败后重试只处理一次本地收据",
+     "rollback": "重启工作进程并复用收据目录"},
+    {"id": "integrate", "subsystem": "orders", "owner": "集成验证",
+     "after": ["implement-stock", "implement-orders", "implement-notify"],
+     "writes": ["examples/multi-node-order/verify.py", "examples/multi-node-order/probe.mjs"],
+     "locks": ["demo-network"],
+     "acceptance": "跨节点执行并发、不可用重试、重放和 v2 到 v1 的状态保持验证",
+     "rollback": "独立验证器清理本轮容器、网络与运行目录"}
+  ]
+}

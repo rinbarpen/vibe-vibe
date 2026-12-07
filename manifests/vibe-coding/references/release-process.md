@@ -23,7 +23,7 @@ python3 scripts/version_guard.py check --tag "v$(cat VERSION)"
 python3 scripts/version_guard.py notes --tag "v$(cat VERSION)" --output release_notes.md
 ```
 
-`--base-ref` compares the current change against a Git commit. Run it in the PR pipeline and after pushing to the protected branch. CI always validates version syntax and known package metadata; the tag pipeline additionally validates the exact Changelog section and creates release notes. If present, POSIX `scripts/ci.sh` runs in validation and `scripts/build.sh` runs before publication. Put distributable files in `dist/`; an empty `dist/` yields a notes-only Release. Neither hook performs deployment by default.
+`--base-ref` compares the current change against a Git commit. Run it in the PR pipeline and after pushing to the protected branch. CI always validates version syntax and known package metadata; the tag pipeline additionally validates the exact Changelog section and creates release notes. If present, POSIX `scripts/ci.sh` runs in validation. For providers with build and artifact support, `scripts/build.sh` runs before publication; put distributable files in `dist/`; an empty `dist/` yields a notes-only Release. Gitea attaches flat `dist/` files and only resumes missing uploads on rerun; conflicting assets are not overwritten. Neither hook deploys the static site. Gitea has a separate opt-in manual site workflow.
 
 ## Provider activation
 
@@ -33,8 +33,9 @@ python3 scripts/version_guard.py notes --tag "v$(cat VERSION)" --output release_
 | GitHub | 12 bundled Actions workflows | Enable Actions and branch/tag protection. `GITHUB_TOKEN` is scoped by each workflow; the tag workflow creates the Release. |
 | GitLab | `.gitlab-ci.yml` | Enable runners and protect tags. The tag job uses `CI_JOB_TOKEN` with Releases API permissions; the triggering user needs release access. |
 | Gitee | `.workflow/vibe-ci.yml` and `vibe-release.yml` | First enable Gitee Go in the repository UI and connect the supplied YAML pipelines. Set `GITEE_OWNER`, `GITEE_REPO`, and a secret `GITEE_TOKEN` with Release permission. |
+| Gitea | `.gitea/workflows/vibe-ci.yml` and `vibe-release.yml` | Enable Actions, register a Runner and configure protected tags. The built-in job token needs `code: read` and `releases: write`. See the [Gitea guide](gitea-guide.md). |
 
-GitHub, GitLab, and Gitee run validation for PRs and branch pushes, and publish a Release on version-tag push. The Gitee tag pipeline verifies the tag points to the checked-out commit before calling the Release API. Keep protected branches and tags; especially on Gitee, use PR review for multi-commit pushes so each version bump is compared with the target branch. Credentials live in the host's secret store, not committed files. No pipeline creates a remote repository, tag, or production deployment.
+GitHub, GitLab, Gitee, and Gitea run validation for PRs and branch pushes, and publish a Release on version-tag push. The Gitee tag pipeline verifies the tag points to the checked-out commit before calling the Release API. Keep protected branches and tags; especially on Gitee, use PR review for multi-commit pushes so each version bump is compared with the target branch. Credentials live in the host's secret store, not committed files. No pipeline creates a remote repository or deploys to production. Publish from an existing Tag; Gitea requires protected tags to also block Tag creation by the job identity at the server.
 
 ## Publishing and rollback
 

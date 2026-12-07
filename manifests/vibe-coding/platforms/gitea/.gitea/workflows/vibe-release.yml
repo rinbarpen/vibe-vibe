@@ -1,0 +1,52 @@
+name: Vibe Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  code: read
+  releases: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: https://github.com/actions/checkout@v4
+        with:
+          github-server-url: ${{ gitea.server_url }}
+          token: ${{ secrets.GITEA_TOKEN }}
+          # Use the ref explicitly: the event SHA can be the peeled commit.
+          # The checkout action would otherwise substitute it for the tag object.
+          ref: ${{ gitea.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate tag and run project tests
+        env:
+          TAG_REF: ${{ gitea.ref }}
+          EVENT_SHA: ${{ gitea.sha }}
+        run: |
+          set -eu
+          case "$TAG_REF" in
+            refs/tags/v*) ;;
+            *) echo "Expected a pushed version tag" >&2; exit 1 ;;
+          esac
+          if [ "$EVENT_SHA" != "$(git rev-parse HEAD)" ] && [ "$EVENT_SHA" != "$(git rev-parse --verify "$TAG_REF")" ]; then
+            echo "Gitea event SHA differs from the checked-out tag and commit" >&2
+            exit 1
+          fi
+          python3 scripts/version_guard.py check --tag "${TAG_REF#refs/tags/}"
+          if [ -f scripts/ci.sh ]; then sh scripts/ci.sh; fi
+      - name: Build release artifacts
+        run: |
+          set -eu
+          if [ -f scripts/build.sh ]; then sh scripts/build.sh; fi
+      - name: Publish Gitea Release and attachments
+        env:
+          TAG_REF: ${{ gitea.ref }}
+          API_BASE: ${{ gitea.api_url }}
+          REPOSITORY: ${{ gitea.repository }}
+          VIBE_GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: |
+          set -eu
+          python3 scripts/version_guard.py publish-gitea --tag "${TAG_REF#refs/tags/}" \
+            --repository "$REPOSITORY" --api-base "$API_BASE"

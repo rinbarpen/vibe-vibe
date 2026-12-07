@@ -63,7 +63,7 @@ python3 scripts/git_collaboration.py inspect --root . --mode hosted --remote ori
 python3 scripts/git_collaboration.py inspect --root . --mode hosted --remote origin --issue 42
 ```
 
-该检查仍不联网。`issue.verified=false` 表示只是给定引用，尚未向平台核实。多个 remote 必须明确目标；私有托管域名可显式传 `--provider github|gitlab|gitee`。文件系统路径 remote 可用于普通 Git 协作，但不被当成 PR 平台。`--provider` 只描述平台，不是发布许可。
+该检查仍不联网。`issue.verified=false` 表示只是给定引用，尚未向平台核实。多个 remote 必须明确目标；私有托管域名可显式传 `--provider`（支持 `github`、`gitlab`、`gitee`、`gitea`）。文件系统路径 remote 可用于普通 Git 协作，但不被当成 PR 平台。`--provider` 只描述平台，不是发布许可。
 
 | 环节 | 行为与边界 |
 | --- | --- |
@@ -76,7 +76,7 @@ python3 scripts/git_collaboration.py inspect --root . --mode hosted --remote ori
 | 合并 | 仅在任务包含合并、目标 SHA 的适用检查和实际评审要求满足后执行。执行前再次核对 head/base，遵守仓库 merge/squash/rebase 策略；不冒充批准或绕过保护。 |
 | 同步与清理 | 远程确认已合并后，再 fetch 并快进本地目标分支；仅删除本次已合并且无新增提交的源分支。远程删除需核对当前 tip，保留其他任务/worktree。 |
 
-GitHub 可用 `gh issue view/create`、`gh pr list/create/checks/merge`；GitLab 使用项目已有 `glab` / API，Gitee 使用既有 API / 界面。不为可选路径自动安装工具、创建远程仓库、修改全局账号或替换项目已有托管方式。选择 `--provider=git` 安装模板仍可完整使用本地流程；以后在具体请求中启用远程协作无需重新初始化项目。
+GitHub 可用 `gh issue view/create`、`gh pr list/create/checks/merge`；GitLab 使用项目已有 `glab` / API，Gitee 和 Gitea 使用各自实例的 API / 界面；Gitea 的模板和保护规则见 [Gitea 指南](gitea-guide.md)。不为可选路径自动安装工具、创建远程仓库、修改全局账号或替换项目已有托管方式。选择 `--provider=git` 安装模板仍可完整使用本地流程；以后在具体请求中启用远程协作无需重新初始化项目。
 
 ## 人的决定、等待与恢复
 

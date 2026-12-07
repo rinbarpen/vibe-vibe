@@ -144,7 +144,7 @@ def _options(manifest, stored: dict | None, provided: dict) -> dict[str, str]:
     options = normalized_options(manifest.name, options)
     if "provider" in options and not options["provider"]:
         options["provider"] = "github"
-    if "provider" in options and options["provider"] not in ("git", "github", "gitlab", "gitee"):
+    if "provider" in options and options["provider"] not in ("git", "github", "gitlab", "gitee", "gitea"):
         raise ValueError(f"Unsupported provider: {options['provider']}")
     scenario = options.get("scenario", "")
     if scenario:

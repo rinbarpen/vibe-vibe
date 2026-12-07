@@ -33,13 +33,17 @@ Matt Pocock 工程技能在使用前需按 `/setup-matt-pocock-skills` 完成项
 --org <org>                     GitHub organization
 --repo <repo>                   GitHub repository
 --email <email>                 Security contact email
---provider=<name>             git / github / gitlab / gitee (default: github)
+--provider=<name>             git / github / gitlab / gitee / gitea (default: github)
 --git / --no-git                Git initialization (default: auto)
 -f, --force                     Overwrite existing files
 -n, --dry-run                   Preview without writing
 ```
 
+自建 Gitea 的 Runner、分支和 Tag 保护、发布与文档托管见 [Gitea 指南](gitea-guide.md)。
+
 ### Scenarios Summary
+
+安装后从项目根目录的 `references/scenarios/INDEX.md` 打开本次所选场景的指南。多场景各有一份指南，原有项目指令保持独立。未选择场景时索引标明无场景。切换场景后，以更新后的索引为准；以前的指南可能仍保留，不代表仍在使用。已安装项目按原路径更新：通用 setup 项目重新运行 `vibe setup`，init/add 项目按需使用 `vibe update manifest`。
 
 | Scenario | Focus | Languages |
 |----------|-------|-----------|

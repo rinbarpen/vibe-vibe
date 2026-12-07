@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -221,6 +222,180 @@ def publish_gitlab(root: Path, tag: str, project_id: str, api_base: str, project
     print(f"Created GitLab release {tag}")
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        # A self-hosted server is a configured origin, not permission to send
+        # its job token to wherever a redirect points.
+        return None
+
+
+def publish_gitea(root: Path, tag: str, repository: str, api_base: str) -> None:
+    if not tag:
+        raise GuardError("Gitea publishing requires a version tag")
+    value = check(root, None, tag)
+    tag_ref = f"refs/tags/{tag}"
+    refs = subprocess.run(
+        ["git", "rev-parse", "--revs-only", tag_ref, f"{tag_ref}^{{commit}}", "HEAD"],
+        cwd=root, capture_output=True, text=True, check=False,
+    )
+    identities = refs.stdout.splitlines()
+    if refs.returncode or len(identities) != 3:
+        raise GuardError("Gitea release requires a local version tag and a checked-out commit")
+    tag_id, sha, head = identities
+    if sha != head:
+        raise GuardError("Gitea release tag does not reference the checked-out commit")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository) or any(
+        part in (".", "..") for part in repository.split("/")
+    ):
+        raise GuardError("Gitea repository must use owner/repo")
+    base = api_base.rstrip("/")
+    try:
+        parsed = urllib.parse.urlsplit(base)
+        valid_base = (
+            parsed.scheme in {"https", "http"} and parsed.hostname and parsed.username is None
+            and not parsed.query and not parsed.fragment and parsed.path.endswith("/api/v1")
+        )
+    except ValueError:
+        valid_base = False
+    if not valid_base:
+        raise GuardError("Gitea API base must be an HTTP(S) instance URL ending in /api/v1")
+    token = os.environ.get("VIBE_GITEA_TOKEN", "")
+    if not token:
+        raise GuardError("Gitea job token is missing")
+    url = f"{base}/repos/{repository}"
+    escaped = urllib.parse.quote(tag, safe="")
+    opener = urllib.request.build_opener(_NoRedirect())
+
+    headers = {"Authorization": f"token {token}", "Accept": "application/json"}
+
+    def api(path, *, payload=None, upload=None, size=None, missing_ok=False):
+        method = "GET" if payload is None and upload is None else "POST"
+        request_headers = dict(headers)
+        data = None
+        if payload is not None:
+            data = json.dumps(payload).encode()
+            request_headers["Content-Type"] = "application/json"
+        if upload is not None:
+            data = upload
+            request_headers.update({"Content-Type": "application/octet-stream", "Content-Length": str(size)})
+        try:
+            req = urllib.request.Request(url + path, data=data, method=method, headers=request_headers)
+            with opener.open(req, timeout=120 if upload is not None else 30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as exc:
+            with exc:
+                if missing_ok and exc.code == 404:
+                    return None
+                raise GuardError(f"Gitea {method} {path} returned HTTP {exc.code}") from exc
+        except (OSError, ValueError) as exc:
+            raise GuardError(f"Gitea {method} {path} failed or returned invalid JSON") from exc
+
+    def document(result):
+        if not isinstance(result, dict):
+            raise GuardError("Gitea returned an unexpected response")
+        return result
+
+    dist = root / "dist"
+    if dist.is_symlink() or (dist.exists() and not dist.is_dir()):
+        raise GuardError("Gitea dist must be a real directory")
+    artifacts = sorted(dist.iterdir()) if dist.is_dir() else []
+    for artifact in artifacts:
+        if artifact.is_symlink() or not artifact.is_file() or not re.fullmatch(
+            r"[A-Za-z0-9][A-Za-z0-9._+-]*", artifact.name
+        ):
+            raise GuardError(f"Gitea dist entry is not a supported flat artifact: {artifact.name}")
+
+    remote_tag = api(f"/tags/{escaped}", missing_ok=True)
+    if remote_tag is None:
+        raise GuardError("Gitea release requires an existing remote tag")
+    remote_tag = document(remote_tag)
+    remote_commit = remote_tag.get("commit")
+    if (
+        remote_tag.get("name") != tag or remote_tag.get("id") != tag_id
+        or not isinstance(remote_commit, dict) or remote_commit.get("sha") != sha
+    ):
+        raise GuardError("Gitea remote tag does not match the local tag and checked-out commit")
+    body = release_section(root, value)
+    prerelease = bool(SEMVER.fullmatch(value).group(4))
+
+    def matches(release):
+        return (
+            release.get("id") and release.get("tag_name") == tag and release.get("body") == body
+            and release.get("draft") is False and release.get("prerelease") is prerelease
+        )
+
+    existing = api(f"/releases/tags/{escaped}", missing_ok=True)
+    if existing is not None:
+        release = document(existing)
+        if not matches(release):
+            raise GuardError("Gitea release already exists with different notes or status; left unchanged")
+        print(f"Gitea release {tag} already exists and matches")
+    else:
+        release = document(api("/releases", payload={
+            "tag_name": tag, "name": tag, "body": body, "target_commitish": sha,
+            "draft": False, "prerelease": prerelease,
+        }))
+        if not matches(release):
+            raise GuardError("Gitea did not confirm the expected release; inspect the remote before retrying")
+        print(f"Created Gitea release {tag}")
+
+    if artifacts:
+        assets_path = f"/releases/{int(release['id'])}/assets"
+        current = api(assets_path)
+        if not isinstance(current, list) or any(not isinstance(asset, dict) for asset in current):
+            raise GuardError("Gitea returned an unexpected attachment list")
+        pending = []
+        for artifact in artifacts:
+            found = [asset for asset in current if asset.get("name") == artifact.name]
+            if not found:
+                pending.append(artifact)
+            elif len(found) != 1 or not _gitea_asset_matches(
+                opener, headers, parsed, found[0], artifact
+            ):
+                raise GuardError(f"Gitea attachment conflict: {artifact.name}; left unchanged")
+            else:
+                print(f"Gitea attachment {artifact.name} already matches")
+        for artifact in pending:
+            size = artifact.stat().st_size
+            path = assets_path + "?" + urllib.parse.urlencode({"name": artifact.name})
+            with artifact.open("rb") as stream:
+                uploaded = document(api(path, upload=stream, size=size))
+            if uploaded.get("name") != artifact.name or not _gitea_asset_matches(
+                opener, headers, parsed, uploaded, artifact
+            ):
+                raise GuardError(f"Gitea did not confirm attachment contents: {artifact.name}")
+            print(f"Uploaded Gitea attachment {artifact.name}")
+
+
+def _sha256(stream, expected_size):
+    digest = hashlib.sha256()
+    remaining = expected_size
+    while remaining:
+        block = stream.read(min(remaining, 1024 * 1024))
+        if not block:
+            return None
+        remaining -= len(block)
+        digest.update(block)
+    return None if stream.read(1) else digest.digest()
+
+
+def _gitea_asset_matches(opener, headers, origin, asset, artifact):
+    size = artifact.stat().st_size
+    if asset.get("size") != size:
+        return False
+    url = asset.get("browser_download_url")
+    try:
+        download = urllib.parse.urlsplit(url) if isinstance(url, str) else None
+        if not download or (download.scheme, download.netloc) != (origin.scheme, origin.netloc):
+            raise GuardError("Gitea attachment download must stay on the configured instance")
+        request = urllib.request.Request(url, headers=headers)
+        with opener.open(request, timeout=120) as response, artifact.open("rb") as local:
+            expected = _sha256(local, size)
+            return expected is not None and _sha256(response, size) == expected
+    except (OSError, ValueError) as exc:
+        raise GuardError(f"Gitea could not verify attachment {artifact.name}") from exc
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
@@ -241,6 +416,10 @@ def main(argv: list[str] | None = None) -> int:
     gitlab_p.add_argument("--project-id", required=True)
     gitlab_p.add_argument("--api-base", required=True)
     gitlab_p.add_argument("--project-url", default="")
+    gitea_p = sub.add_parser("publish-gitea")
+    gitea_p.add_argument("--tag", required=True)
+    gitea_p.add_argument("--repository", required=True)
+    gitea_p.add_argument("--api-base", required=True)
     args = parser.parse_args(argv)
     root = args.root.resolve()
     try:
@@ -253,6 +432,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Wrote {args.output}")
         elif args.command == "publish-gitee":
             publish_gitee(root, args.tag, args.owner, args.repo, args.api_base)
+        elif args.command == "publish-gitea":
+            publish_gitea(root, args.tag, args.repository, args.api_base)
         else:
             publish_gitlab(root, args.tag, args.project_id, args.api_base, args.project_url)
     except GuardError as exc:

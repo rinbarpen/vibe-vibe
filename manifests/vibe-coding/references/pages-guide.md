@@ -30,7 +30,9 @@ docs/
     └── images/              # 图片资源
 ```
 
-## Jekyll 配置
+## Jekyll 配置（可选）
+
+以下配置适用于另行启用 Jekyll 构建的站点，模板自带的 Pages 工作流不会读取它或运行 Jekyll。
 
 创建 `docs/_config.yml`：
 
@@ -66,11 +68,15 @@ plugins:
 3. 可选：创建 `docs/CNAME` 文件（内容为 `yourdomain.com`）
 4. 启用 HTTPS（GitHub 自动处理证书）
 
-## 自动部署
+## 使用模板手动部署
 
-对应的 workflow：`.github/workflows/deploy-pages.yml`
+模板的 `.github/workflows/deploy-pages.yml` 只监听 `workflow_dispatch`。推送或合并 `docs/` 变更不会触发这个工作流。
 
-当 `docs/` 目录内容变更时，自动部署到 GitHub Pages。
+1. 在目标仓库的 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。发布来源见 [GitHub Pages 配置说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+2. 确认 `docs/` 非空且只包含要发布的内容，站点入口和静态资源已经准备好。该工作流直接上传 `docs/`，没有 Jekyll 或其他静态站点构建步骤。
+3. 在 **Actions → Deploy Pages → Run workflow** 选择要发布的分支并运行。作业完成后，打开部署地址，核对首页和关键链接。
+
+如果要发布由 Jekyll 或其他工具生成的站点，应先构建，再让工作流上传生成目录。若仓库单独配置了分支发布，其触发规则以仓库的 Pages 设置为准，与此手动工作流不同。
 
 ## 本地预览
 
