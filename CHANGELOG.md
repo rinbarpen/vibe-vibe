@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.12.0] - 2026-12-08
+
+### Added
+- 收录 Thesys 官方 OpenUI Skill 子模块，支持按需安装生成式 UI 开发指导，并补充中英文技能索引。
+- 在 TODO 中记录未来评估将 OpenUI Skill 按需接入 vibe-coding manifest。
+
 ## [0.11.0] - 2026-12-07
 
 ### Added

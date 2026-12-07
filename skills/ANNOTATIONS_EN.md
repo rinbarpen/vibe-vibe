@@ -2,6 +2,11 @@
 
 ## Skills
 
+### openui
+- **Path**: `skills/thesys-skills/skills/openui`
+- **Description**: Official OpenUI skill for generative UI development, including component libraries, streaming rendering, and existing-app integration.
+- **Usage**: `vibe add skill openui` to support building dynamic interfaces for AI applications.
+
 ### unity-game-development
 - **Path**: `mine/unity-game-development`
 - **Description**: 67 skills: orchestration, nine stages, 29 specialties, six 3D/DCC modeling skills, eight game-testing skills, nine executors and five reviewer skills. Includes design, production, tests, release and live operations; install the bundle or an individual stage/task.

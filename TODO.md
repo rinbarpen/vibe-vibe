@@ -4,6 +4,7 @@
 
 ## 产品与交互
 
+- [ ] 评估将官方 OpenUI Skill 按需接入 `vibe-coding` manifest，用于生成式 UI 项目；明确触发场景、依赖和安装验证。
 - [x] [多模式交付](manifests/vibe-coding/references/delivery-modes.md)：原型与首轮系统设计、Demo 展示、功能实现与更新、重构；共用 Git 和文档留痕，可视化默认关闭。
 - [x] Agent 人机交互：区分执行、等待、继续与返工，记录并恢复待决事项。[交互工作流](manifests/vibe-coding/references/ui-usability.md)
 - [x] vibe-coding 的 UI 模板：[可交互工作台模板](manifests/vibe-coding/templates/product-ui/START-HERE.md)。
