@@ -118,6 +118,10 @@ A scenario guide supplements the project contract; it does not replace it.
 
 ### UI Work: Information Priority and Task Acceptance
 
+For generative UI requests, use the installed `openui` skill when dynamic,
+AI-generated component interfaces are appropriate. Apply `ui-interaction-design`
+to user journeys and acceptance as well; ordinary interfaces do not require OpenUI.
+
 **UI/UX copy restraint:** "Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining."
 Use grouping, alignment, hierarchy and clear controls instead of decorative
 slogans or descriptions that repeat the obvious. Keep necessary form labels,

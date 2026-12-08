@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.15.0] - 2026-12-08
+
+### Added
+- 将 OpenUI 设为 vibe-coding 必需技能，面向 AI 生成的动态组件界面提供按需使用指引；说明已有项目的单独安装方式。
+- 增加双宿主安装与项目检查的离线回归测试。
+
+### Changed
+- 更新 vibe-tool 包版本至 0.4.3；此次 CLI 子项目只新增安装回归测试。
+
+## [0.14.0] - 2026-12-08
+
+### Added
+- 收录 Thesys 官方 OpenUI Skill 子模块，支持按需安装生成式 UI 开发指导，并补充中英文技能索引。
+- 在 TODO 中记录未来评估将 OpenUI Skill 按需接入 vibe-coding manifest。
+
+### Changed
+- 同步主线 0.13.0；此前功能分支发布的 0.12.0 与主线同名版本不同，原记录如下。
+
+> ## [0.12.0] - 2026-12-08
+>
+> ### Added
+> - 收录 Thesys 官方 OpenUI Skill 子模块，支持按需安装生成式 UI 开发指导，并补充中英文技能索引。
+> - 在 TODO 中记录未来评估将 OpenUI Skill 按需接入 vibe-coding manifest。
+
 ## [0.13.0] - 2026-12-08
 
 ### Added
