@@ -276,6 +276,8 @@ class ProjectTests(unittest.TestCase):
             out, err = process.communicate(timeout=20)
             self.assertEqual(process.returncode, 0, out + err)
         self.assertEqual(len(projects.list_projects()), 4)
+        lockfile = self.registry.with_suffix('.json.lock')
+        self.assertEqual(lockfile.read_bytes(), b'')
 
     def test_corrupt_index_preserved_and_index_failure_does_not_undo_install(self):
         self.registry.parent.mkdir()

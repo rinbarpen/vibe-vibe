@@ -55,7 +55,7 @@ def _build_parser() -> argparse.ArgumentParser:
     init_p.add_argument("manifest", help="Manifest name")
     init_p.add_argument("target", nargs="?", default=".", help="Target directory (default: current)")
     init_p.add_argument("--scenario", default="", help="Comma-separated scenario names")
-    init_p.add_argument("--provider", choices=("git", "github", "gitlab", "gitee"), default="github", help="Code hosting provider (default: github)")
+    init_p.add_argument("--provider", choices=("git", "github", "gitlab", "gitee", "gitea"), default="github", help="Code hosting provider (default: github)")
     init_p.add_argument("-f", "--force", action="store_true", help="Overwrite existing files")
     init_p.add_argument("-n", "--dry-run", action="store_true", help="Preview changes without writing")
     init_p.add_argument("-o", "--owner", default="", help="Default owner (github-enterprise)")
@@ -75,7 +75,7 @@ def _build_parser() -> argparse.ArgumentParser:
     am_p.add_argument("--scenario", default="", help="Scenario selection (for manifests that support it)")
     am_p.add_argument("-f", "--force", action="store_true", help="Overwrite existing files")
     am_p.add_argument("-n", "--dry-run", action="store_true", help="Preview changes without writing")
-    am_p.add_argument("--provider", choices=("git", "github", "gitlab", "gitee"), default="github", help="Code hosting provider (default: github)")
+    am_p.add_argument("--provider", choices=("git", "github", "gitlab", "gitee", "gitea"), default="github", help="Code hosting provider (default: github)")
     am_p.add_argument("-o", "--owner", default="", help="Default owner (github-enterprise)")
     am_p.add_argument("--org", default="", help="GitHub organization (github-enterprise)")
     am_p.add_argument("--repo", default="", help="GitHub repository (github-enterprise)")
@@ -108,7 +108,7 @@ def _build_parser() -> argparse.ArgumentParser:
         child.add_argument("target", nargs="?", default=".", help="Target project (default: current)")
         child.add_argument("-n", "--dry-run", action="store_true", help="Preview without changing the project or backups")
         if kind == "manifest":
-            child.add_argument("--provider", choices=("", "git", "github", "gitlab", "gitee"), default=None,
+            child.add_argument("--provider", choices=("", "git", "github", "gitlab", "gitee", "gitea"), default=None,
                                help="Override recorded provider; required for applicable legacy projects")
             child.add_argument("--scenario", default=None, help="Override recorded scenario (empty means no scenario)")
             child.add_argument("-o", "--owner", default=None, help="Override recorded owner")

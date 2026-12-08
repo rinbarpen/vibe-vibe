@@ -132,6 +132,18 @@ class InspectionTests(Fixture):
         referenced = flow.inspect_repo(root, mode="hosted", issue="42")
         self.assertEqual(referenced["issue"], {"reference": "42", "verified": False})
 
+    def test_gitea_public_and_custom_hosts_do_not_require_network(self):
+        root = self.repository()
+        self.git(root, "remote", "add", "origin", "git@gitea.com:example/project.git")
+        result = flow.inspect_repo(root, mode="hosted")
+        self.assertEqual(result["selected_remote"]["provider"], "gitea")
+        self.git(root, "remote", "set-url", "origin", "https://code.example.invalid/gitea/team/project.git")
+        with self.assertRaisesRegex(flow.InspectionError, "select --provider"):
+            flow.inspect_repo(root, mode="hosted")
+        result = flow.inspect_repo(root, mode="hosted", provider="gitea")
+        self.assertEqual(result["selected_remote"]["provider"], "gitea")
+        self.assertFalse(result["network_performed"])
+
     def test_hosted_mode_missing_or_ambiguous_remote_is_explicit(self):
         root = self.repository()
         with self.assertRaisesRegex(flow.InspectionError, "configured remote"):

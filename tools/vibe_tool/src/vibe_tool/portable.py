@@ -55,6 +55,14 @@ VIBE_WORKFLOW_ASSETS = (
     'references/complex-systems.example.json',
     'references/complex-systems-workflow.json',
     'references/complex-systems-workflow.svg',
+    'examples/multi-node-order/START-HERE.md',
+    'examples/multi-node-order/delivery-plan.json',
+    'examples/multi-node-order/stock.go',
+    'examples/multi-node-order/order.mjs',
+    'examples/multi-node-order/notify.mjs',
+    'examples/multi-node-order/state.mjs',
+    'examples/multi-node-order/probe.mjs',
+    'examples/multi-node-order/verify.py',
     'references/performance-modules.md',
     'references/performance-modules.example.json',
     'references/sensitive-modules.md',
@@ -162,7 +170,7 @@ def _research(src, stage, options):
 
 def _vibe(src, stage, target, options):
     provider = options.get('provider') or 'git'
-    if provider not in {'git', 'github', 'gitlab', 'gitee'}:
+    if provider not in {'git', 'github', 'gitlab', 'gitee', 'gitea'}:
         raise ValueError('Unknown code provider: ' + provider)
     # Copies instead of symlinks: no Windows Developer Mode/admin requirement.
     for name in ('AGENTS.md', 'CLAUDE.md'):
@@ -171,9 +179,18 @@ def _vibe(src, stage, target, options):
     _tree(src / 'rules', stage, '.cursor/rules', subst)
     for scenario in filter(None, options.get('scenario', '').split(',')):
         _tree(src / 'scenarios' / scenario / 'rules', stage, '.cursor/rules', subst)
+    guides = subprocess.run(
+        [sys.executable, str(src / 'scripts/install_scenario_guides.py'), str(stage),
+         '--scenarios=' + options.get('scenario', '')],
+        capture_output=True, text=True, encoding='utf-8', env=dict(os.environ, PYTHONUTF8='1'),
+    )
+    if guides.returncode:
+        raise ValueError(guides.stderr.strip() or guides.stdout.strip())
     assets = ('references/codegraph-workflow.json', 'references/codegraph-workflow.svg', 'scripts/render_codegraph_workflow.py',
               'references/ui-usability.md', 'references/ui-usability-workflow.json', 'references/ui-usability-workflow.svg',
-              'references/readme-guide.md', 'references/setup-guide.md', 'references/docs-readability-workflow.json',
+              'references/readme-guide.md', 'references/setup-guide.md', 'references/gitea-guide.md',
+              'references/gitea-delivery-workflow.json', 'references/gitea-delivery-workflow.svg',
+              'references/docs-readability-workflow.json',
               'references/docs-readability-workflow.svg', 'scripts/version_guard.py',
               'references/git-collaboration.md', 'references/git-collaboration-workflow.json',
               'references/git-collaboration-workflow.svg', 'scripts/git_collaboration.py',
@@ -187,12 +204,13 @@ def _vibe(src, stage, target, options):
         _copy(src / relative, stage, relative)
     for directory in ('language-specs', 'decision-trees'):
         _tree(src / 'references' / directory, stage, '.cursor/references/' + directory)
-    for name in ('branching-strategy', 'pages-guide', 'pr-conventions', 'readme-guide', 'release-process', 'tag-convention', 'lifecycle-guide', 'git-collaboration'):
+    for name in ('branching-strategy', 'pages-guide', 'pr-conventions', 'readme-guide', 'release-process', 'tag-convention', 'lifecycle-guide', 'git-collaboration', 'gitea-guide'):
         if (src / f'references/{name}.md').is_file():
             _copy(src / f'references/{name}.md', stage, f'.cursor/references/{name}.md')
     for name in ('docs-readability-workflow.json', 'docs-readability-workflow.svg',
                  'git-collaboration-workflow.json', 'git-collaboration-workflow.svg',
-                 'git-task-plan.example.json', 'git-change-record.example.md'):
+                 'git-task-plan.example.json', 'git-change-record.example.md',
+                 'gitea-delivery-workflow.json', 'gitea-delivery-workflow.svg'):
         _copy(src / 'references' / name, stage, '.cursor/references/' + name)
     _commands(src / 'commands', stage)
     _tree(src / 'templates', stage, '.cursor/templates')
@@ -205,6 +223,9 @@ def _vibe(src, stage, target, options):
         _copy(src / 'platforms/gitlab/.gitlab-ci.yml', stage, '.gitlab-ci.yml')
     elif provider == 'gitee':
         _tree(src / 'platforms/gitee/.workflow', stage, '.workflow')
+    elif provider == 'gitea':
+        _tree(src / 'platforms/gitea/.gitea', stage, '.gitea')
+        _copy(src / 'platforms/gitea/scripts/gitea_static_site.py', stage, 'scripts/gitea_static_site.py')
     # Reuse version validation against existing project metadata, not a default
     # version invented by the setup renderer. Only a temporary tree is touched.
     for relative in ('VERSION', 'CHANGELOG.md', 'package.json', 'pyproject.toml'):

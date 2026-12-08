@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "title": "Gitea 版本发布与静态站部署",
+  "description": "两个独立入口：受保护的版本 Tag 发布附件；静态站由维护者启用并从默认分支手动启动。状态以 Gitea 作业与站点响应为准。",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "选择交付目标",
+      "kind": "terminal",
+      "row": 0,
+      "detail": "确认要发布版本还是部署网站；二者分别触发。"
+    },
+    {
+      "id": "tag",
+      "label": "维护者推送签名 Tag",
+      "kind": "human",
+      "row": 1,
+      "detail": "已审查版本与变更记录。",
+      "trigger": "明确的版本发布请求。",
+      "resume": "推送受保护的版本 Tag；未确认则等待。"
+    },
+    {
+      "id": "site",
+      "label": "维护者启动静态站部署",
+      "kind": "human",
+      "row": 2,
+      "detail": "预先配置专用主机和密钥。",
+      "trigger": "确认内容、目标和访问范围。",
+      "resume": "启用后在默认分支手动运行；未启用则跳过。"
+    },
+    {
+      "id": "build",
+      "label": "运行测试并构建 dist",
+      "kind": "ai",
+      "row": 3,
+      "detail": "校验 Tag 后执行项目测试及可选的构建钩子。"
+    },
+    {
+      "id": "site_build",
+      "label": "构建或选择静态 HTML",
+      "kind": "ai",
+      "row": 4,
+      "detail": "构建失败或缺少非空 index.html 均停止。"
+    },
+    {
+      "id": "upload",
+      "label": "校验 Tag 与附件",
+      "kind": "check",
+      "row": 5,
+      "detail": "核对远程 Tag；比较附件 SHA-256，只补传缺件，不覆盖冲突。"
+    },
+    {
+      "id": "switch",
+      "label": "验包后切换静态目录",
+      "kind": "check",
+      "row": 6,
+      "detail": "校验包并隔离解包，成功后原子替换 current。失败则保持原站。"
+    },
+    {
+      "id": "rollback",
+      "label": "判断并激活旧版本",
+      "kind": "human",
+      "row": 7,
+      "detail": "如上线后内容异常，管理员选择已保留的旧版本。",
+      "trigger": "站点冒烟核对发现问题。",
+      "resume": "激活旧版本后重新访问网站；无需重新构建。"
+    },
+    {
+      "id": "site_check",
+      "label": "检查上线页面",
+      "kind": "check",
+      "row": 8,
+      "detail": "访问首页和关键资源，记录实际响应。"
+    },
+    {
+      "id": "finish",
+      "label": "记录交付结果",
+      "kind": "terminal",
+      "row": 9,
+      "detail": "记录 Release 与附件，或站点当前及上一版本与验证结果。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "tag",
+      "label": "版本发布",
+      "kind": "normal"
+    },
+    {
+      "from": "start",
+      "to": "site",
+      "label": "独立部署站点",
+      "kind": "normal"
+    },
+    {
+      "from": "tag",
+      "to": "build",
+      "label": "Tag 已推送",
+      "kind": "normal"
+    },
+    {
+      "from": "site",
+      "to": "site_build",
+      "label": "手动启动",
+      "kind": "normal"
+    },
+    {
+      "from": "build",
+      "to": "upload",
+      "label": "测试及构建通过",
+      "kind": "normal"
+    },
+    {
+      "from": "upload",
+      "to": "build",
+      "label": "失败：修复或排除冲突后重跑",
+      "kind": "rework"
+    },
+    {
+      "from": "upload",
+      "to": "finish",
+      "label": "Release 与附件确认",
+      "kind": "normal"
+    },
+    {
+      "from": "site_build",
+      "to": "switch",
+      "label": "站点包就绪",
+      "kind": "normal"
+    },
+    {
+      "from": "switch",
+      "to": "site_build",
+      "label": "失败：原站不变，修复后重试",
+      "kind": "rework"
+    },
+    {
+      "from": "switch",
+      "to": "site_check",
+      "label": "切换成功",
+      "kind": "normal"
+    },
+    {
+      "from": "site_check",
+      "to": "rollback",
+      "label": "发现问题",
+      "kind": "rework"
+    },
+    {
+      "from": "rollback",
+      "to": "site_check",
+      "label": "恢复后核对",
+      "kind": "normal"
+    },
+    {
+      "from": "site_check",
+      "to": "finish",
+      "label": "页面通过",
+      "kind": "normal"
+    }
+  ]
+}

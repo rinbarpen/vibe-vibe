@@ -236,7 +236,7 @@ def configure(parser):
     parser.add_argument('target', nargs='?', default='.', type=Path)
     parser.add_argument('--harness', '--agent', dest='agent', choices=AGENTS, default='both', help='generic publishes ordinary Markdown; named modes add host entrypoints')
     parser.add_argument('--scenario', default='')
-    parser.add_argument('--provider', choices=('git', 'github', 'gitlab', 'gitee'), default='git')
+    parser.add_argument('--provider', choices=('git', 'github', 'gitlab', 'gitee', 'gitea'), default='git')
     for option in ('owner', 'org', 'repo', 'email'):
         parser.add_argument('--' + option, default='')
     parser.add_argument('--skill', action='append', default=[], help='Additional skill; repeat as needed')

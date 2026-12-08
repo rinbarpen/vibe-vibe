@@ -73,7 +73,7 @@ def test_render_every_manifest_never_writes_project(tmp_path: Path, name: str) -
     assert not (stage / ".claude/skills").exists()
 
 
-@pytest.mark.parametrize("provider", ["git", "github", "gitlab", "gitee"])
+@pytest.mark.parametrize("provider", ["git", "github", "gitlab", "gitee", "gitea"])
 def test_vibe_provider_args_and_real_target_references(tmp_path: Path, provider: str) -> None:
     target = tmp_path / "target with spaces"
     target.mkdir()
@@ -86,6 +86,11 @@ def test_vibe_provider_args_and_real_target_references(tmp_path: Path, provider:
     assert (Path(".github/CODEOWNERS") in paths) == (provider == "github")
     assert (Path(".gitlab-ci.yml") in paths) == (provider == "gitlab")
     assert (Path(".workflow/vibe-ci.yml") in paths) == (provider == "gitee")
+    assert (Path(".gitea/workflows/vibe-ci.yml") in paths) == (provider == "gitea")
+    assert (Path(".gitea/workflows/vibe-release.yml") in paths) == (provider == "gitea")
+    assert (Path(".gitea/PULL_REQUEST_TEMPLATE.md") in paths) == (provider == "gitea")
+    assert (Path(".gitea/ISSUE_TEMPLATE/bug-report.md") in paths) == (provider == "gitea")
+    assert Path("references/gitea-guide.md") in paths
     assert (stage / "CLAUDE.md").is_symlink()
     assert os.readlink(stage / "CLAUDE.md") == "MANIFEST.md"
     assert (stage / "AGENTS.md").is_symlink()

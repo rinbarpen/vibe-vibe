@@ -411,6 +411,7 @@ def test_transaction_rejects_path_traversal(tmp_path):
     ("github", ".github/CODEOWNERS"),
     ("gitlab", ".gitlab-ci.yml"),
     ("gitee", ".workflow/vibe-ci.yml"),
+    ("gitea", ".gitea/workflows/vibe-ci.yml"),
 ])
 def test_vibe_manifest_provider_update_preserves_release_state_and_uses_real_paths(repo, target, provider, expected):
     install_real_manifest(repo, "vibe-coding")
@@ -441,6 +442,31 @@ def test_vibe_manifest_provider_update_preserves_release_state_and_uses_real_pat
     before = snapshot(target)
     ok(cli(repo, "update", "manifest", "vibe-coding", target))
     assert snapshot(target) == before
+
+
+def test_switch_to_gitea_preserves_other_host_files_and_restores(repo, target):
+    manifest = repo / "manifests/vibe-coding"
+    shutil.copytree(REPO / "manifests/vibe-coding", manifest, symlinks=True,
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    write(manifest / "skills.txt", "# External Skill dependencies omitted in this fixture.\n")
+    ok(cli(repo, "add", "manifest", "vibe-coding", target, "--provider=github"))
+    write(target / ".github/workflows/custom.yml", "# existing workflow\n")
+    before = snapshot(target, backups=False)
+    preview = cli(repo, "update", "manifest", "vibe-coding", target, "--provider=gitea", "--dry-run")
+    ok(preview)
+    assert ".gitea/workflows/vibe-ci.yml" in preview.stdout
+    assert snapshot(target, backups=False) == before
+    ok(cli(repo, "update", "manifest", "vibe-coding", target, "--provider=gitea"))
+    assert (target / ".gitea/workflows/vibe-release.yml").is_file()
+    assert (target / ".github/workflows/custom.yml").read_text() == "# existing workflow\n"
+    assert records(target)["manifests"]["vibe-coding"]["options"]["provider"] == "gitea"
+    ok(subprocess.run([sys.executable, str(backups(target)[-1])], text=True, capture_output=True))
+    after = snapshot(target, backups=False)
+    assert after.keys() == before.keys()
+    for path, old in before.items():
+        # Rollback guarantees contents/permissions, not prior mtime.
+        assert after[path][:2] == old[:2]
+        assert after[path][-1] == old[-1]
 
 
 def test_manifest_generation_failure_has_no_project_side_effects(repo, target):

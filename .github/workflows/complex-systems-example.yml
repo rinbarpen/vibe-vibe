@@ -1,0 +1,81 @@
+name: Complex systems example
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/complex-systems-example.yml'
+      - 'docs/examples/multi-node-order/**'
+      - 'manifests/vibe-coding/examples/multi-node-order/**'
+      - 'manifests/vibe-coding/references/complex-systems*'
+      - 'manifests/vibe-coding/scripts/architecture_delivery.py'
+      - 'manifests/vibe-coding/scripts/vibe-init.sh'
+      - 'manifests/vibe-coding/scripts/install_scenario_guides.py'
+      - 'tools/vibe_tool/**'
+  push:
+    paths:
+      - '.github/workflows/complex-systems-example.yml'
+      - 'docs/examples/multi-node-order/**'
+      - 'manifests/vibe-coding/examples/multi-node-order/**'
+      - 'manifests/vibe-coding/references/complex-systems*'
+      - 'manifests/vibe-coding/scripts/architecture_delivery.py'
+      - 'manifests/vibe-coding/scripts/vibe-init.sh'
+      - 'manifests/vibe-coding/scripts/install_scenario_guides.py'
+      - 'tools/vibe_tool/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  multi-node:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: ${{ github.workspace }}/tools/vibe_tool/src
+      PYTHONDONTWRITEBYTECODE: '1'
+      NODE_IMAGE: 'node:22-bookworm-slim'
+      STOCK_IMAGE: 'alpine:latest'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.26.1'
+          cache: false
+      - name: Render the project and validate the installed plan
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from vibe_tool.discovery import resolve_manifest
+          from vibe_tool.portable import render
+
+          base = Path(os.environ['RUNNER_TEMP'])
+          manifest = resolve_manifest(Path('manifests').resolve(), 'vibe-coding')
+          render(manifest, base / 'vibe-example', base / 'unused-target', {'provider': 'git'})
+          PY
+          cd "$RUNNER_TEMP/vibe-example"
+          python scripts/architecture_delivery.py plan examples/multi-node-order/delivery-plan.json > "$RUNNER_TEMP/multi-node-plan.json"
+          cat "$RUNNER_TEMP/multi-node-plan.json"
+      - name: Load runtime images
+        run: |
+          docker pull "$NODE_IMAGE"
+          docker pull "$STOCK_IMAGE"
+      - name: Verify concurrency, replay, and rollback using the installed copy
+        run: |
+          cd "$RUNNER_TEMP/vibe-example"
+          python examples/multi-node-order/verify.py --node-image "$NODE_IMAGE" --stock-image "$STOCK_IMAGE" --output "$RUNNER_TEMP/multi-node-verification.json"
+      - name: Upload observed plan and verification transcript
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: multi-node-order-evidence
+          path: |
+            ${{ runner.temp }}/multi-node-plan.json
+            ${{ runner.temp }}/multi-node-verification.json
+          if-no-files-found: warn
+          retention-days: 7

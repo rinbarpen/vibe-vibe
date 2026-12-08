@@ -1,83 +1,93 @@
 #!/usr/bin/env python3
-"""Generate agent eval report from JSON/YAML results.
+"""Generate a threshold report from measured JSON; does not run the evaluation."""
 
-Loads eval results from data/eval/results.json or results.yaml,
-compares against baseline thresholds, and generates a markdown report.
-
-Usage:
-  python eval_report.py [--input results.json] [--output docs/eval/report.md]
-"""
-
-import json
-import sys
+import argparse
 from datetime import datetime
+import json
+import math
 from pathlib import Path
 
+
+# (direction, target, alert boundary). Equality at the target passes; only
+# crossing the alert boundary raises ALERT. Values in between are WARN.
 THRESHOLDS = {
-    "task_success_rate": (85.0, 70.0),  # (target, alert)
-    "tool_call_success_rate": (90.0, 80.0),
-    "avg_latency_sec": (5.0, 10.0),
-    "avg_tokens_per_run": (10000, 50000),
-    "avg_cost_per_run": (0.05, 0.20),
+    "task_success_rate": ("min", 85.0, 70.0),
+    "tool_call_success_rate": ("min", 90.0, 80.0),
+    "avg_latency_sec": ("max", 5.0, 10.0),
+    "avg_tokens_per_run": ("max", 10_000, 50_000),
+    "avg_cost_per_run": ("max", 0.05, 0.20),
 }
 
 
-def load_results(path: Path) -> dict:
-    with open(path) as f:
-        return json.load(f)
+def metric_status(metric, value, direction, target, alert):
+    if value is None:
+        return "NOT RUN"
+    if (
+        type(value) not in (int, float)
+        or (isinstance(value, float) and not math.isfinite(value))
+        or value < 0
+        or (direction == "min" and value > 100)
+    ):
+        raise ValueError(f"Invalid numeric value for {metric}")
+    if direction == "min":
+        return "PASS" if value >= target else "ALERT" if value < alert else "WARN"
+    return "PASS" if value <= target else "ALERT" if value > alert else "WARN"
 
 
-def generate_report(results: dict, output: Path) -> str:
+def render_report(results):
+    if not isinstance(results, dict):
+        raise ValueError("Eval input must be a JSON object")
     lines = [
-        f"# Agent Eval Report — {datetime.now().strftime('%Y-%m-%d %H:%M')}",
+        f"# Agent Eval Report — {datetime.now():%Y-%m-%d %H:%M}",
         "",
         "## Summary",
         "",
+        "| Metric | Value | Target | Status |",
+        "|--------|-------|--------|--------|",
     ]
+    not_pass = []
+    for metric, (direction, target, alert) in THRESHOLDS.items():
+        value = results.get(metric)
+        status = metric_status(metric, value, direction, target, alert)
+        if status != "PASS":
+            not_pass.append(f"{metric} ({status})")
+        op = ">=" if direction == "min" else "<="
+        display = value if value is not None else "N/A"
+        lines.append(f"| {metric} | {display} | {op} {target:g} | {status} |")
+    verdict = "NOT PASS — " + ", ".join(not_pass) if not_pass else "ALL METRICS PASS"
+    lines += ["", f"**Result: {verdict}**", "", "## Per-Case Results", ""]
+    cases = results.get("cases", [])
+    if not isinstance(cases, list):
+        raise ValueError("cases must be a list")
+    for case in cases:
+        if not isinstance(case, dict):
+            raise ValueError("Each case must be an object")
+        passed = case.get("passed")
+        if passed is not None and type(passed) is not bool:
+            raise ValueError("Case passed must be a boolean when present")
+        status = "NOT RUN" if passed is None else ("PASS" if passed else "FAIL")
+        lines.append(f"- [{status}] {case.get('name', 'unknown')}")
+    return "\n".join(lines) + "\n", not not_pass
 
-    all_pass = True
-    alerts = []
 
-    for metric, (target, alert) in THRESHOLDS.items():
-        value = results.get(metric, "N/A")
-        if isinstance(value, (int, float)):
-            status = "PASS" if value >= target else ("ALERT" if value < alert else "WARN")
-            if status != "PASS":
-                all_pass = False
-            if status == "ALERT":
-                alerts.append(metric)
-            lines.append(f"| {metric} | {value:.2f} | {target} | {status} |")
-        else:
-            lines.append(f"| {metric} | {value} | {target} | N/A |")
-
-    lines.insert(5, "| Metric | Value | Target | Status |")
-    lines.insert(6, "|--------|-------|--------|--------|")
-
-    lines.append("")
-    if all_pass:
-        lines.append("**Result: ALL METRICS PASS**")
-    else:
-        lines.append(f"**Result: {len(alerts)} alert(s) — {', '.join(alerts)}**")
-
-    lines.append("")
-    lines.append("## Per-Case Results")
-    lines.append("")
-    for case in results.get("cases", []):
-        name = case.get("name", "unknown")
-        passed = case.get("passed", False)
-        lines.append(f"- [{'PASS' if passed else 'FAIL'}] {name}")
-
-    report = "\n".join(lines)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(report)
-    return report
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", nargs="?", type=Path, default=Path("data/eval/results.json"))
+    parser.add_argument("output", nargs="?", type=Path, default=Path("docs/eval/report.md"))
+    args = parser.parse_args(argv)
+    try:
+        if args.input.resolve() == args.output.resolve():
+            raise ValueError("Report output must not overwrite the input")
+        results = json.loads(args.input.read_text(encoding="utf-8"))
+        report, passed = render_report(results)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(report, encoding="utf-8")
+    except (OSError, ValueError) as exc:
+        parser.exit(2, f"Eval report: {exc}\n")
+    print(report, end="")
+    print(f"\nReport saved to: {args.output}")
+    return 0 if passed else 1
 
 
 if __name__ == "__main__":
-    input_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data/eval/results.json")
-    output_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("docs/eval/report.md")
-
-    results = load_results(input_path)
-    report = generate_report(results, output_path)
-    print(report)
-    print(f"\nReport saved to: {output_path}")
+    raise SystemExit(main())

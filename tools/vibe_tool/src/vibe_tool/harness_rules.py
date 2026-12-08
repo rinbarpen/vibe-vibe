@@ -238,6 +238,11 @@ def compile_bundle(manifest, stage, options, *, strip_cursor=True):
              'conditional/manual rules retain their paths and task conditions below. ',
              'Unknown scope requires review, not silent global application.', '',
              '[Business contract](CONTRACT.md) · [Machine-readable scope/provenance](rules.json)', '']
+    if manifest.name == 'vibe-coding':
+        scenario_index = Path('references/scenarios/INDEX.md')
+        if (stage / scenario_index).is_file():
+            link = posixpath.relpath(scenario_index.as_posix(), prefix)
+            lines += ['[Selected scenario guides](' + link + ')', '']
     if not records:
         lines += ['No additional rule files; follow the business contract and its referenced runtime requirements.', '']
     for rule in records:

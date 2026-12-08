@@ -43,7 +43,7 @@ def remote_info(name: str, url: str) -> dict:
             host, repository = match.groups()
     host = host.lower() if host else None
     repository = repository.split("?", 1)[0].split("#", 1)[0] if repository else None
-    provider = {"github.com": "github", "gitlab.com": "gitlab", "gitee.com": "gitee"}.get(
+    provider = {"github.com": "github", "gitlab.com": "gitlab", "gitee.com": "gitee", "gitea.com": "gitea"}.get(
         host, "unknown" if host else "git",
     )
     return {"name": name, "host": host, "repository": repository.removesuffix(".git") if repository else None,
@@ -86,7 +86,7 @@ def worktrees(root: Path) -> list[dict]:
 
 def inspect_repo(root: Path | str, *, mode="local", remote=None, provider="auto",
                  branch=None, base=None, issue=None) -> dict:
-    if mode not in ("local", "hosted") or provider not in ("auto", "github", "gitlab", "gitee"):
+    if mode not in ("local", "hosted") or provider not in ("auto", "github", "gitlab", "gitee", "gitea"):
         raise InspectionError("Select local/hosted mode and a supported provider")
     root = Path(git(Path(root).resolve(), "rev-parse", "--show-toplevel")).resolve()
     current = git(root, "symbolic-ref", "--quiet", "--short", "HEAD", allowed=(0, 1)) or None
@@ -117,7 +117,7 @@ def inspect_repo(root: Path | str, *, mode="local", remote=None, provider="auto"
         if not selected["host"]:
             raise InspectionError("This remote is a local Git path; use local mode for plain Git collaboration")
         if provider == "auto" and selected["provider"] == "unknown":
-            raise InspectionError("Unknown host: select --provider github, gitlab, or gitee explicitly")
+            raise InspectionError("Unknown host: select --provider github, gitlab, gitee, or gitea explicitly")
     if selected is not None and provider != "auto":
         selected = dict(selected, provider=provider)
     names = {e["name"] for e in entries}
@@ -157,7 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_argument("--root", type=Path, default=Path.cwd())
     sub.add_argument("--mode", choices=("local", "hosted"), default="local")
     sub.add_argument("--remote")
-    sub.add_argument("--provider", choices=("auto", "github", "gitlab", "gitee"), default="auto")
+    sub.add_argument("--provider", choices=("auto", "github", "gitlab", "gitee", "gitea"), default="auto")
     sub.add_argument("--branch")
     sub.add_argument("--base")
     sub.add_argument("--issue", help="Optional existing reference; inspection does not contact its host")

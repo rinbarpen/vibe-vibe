@@ -51,6 +51,11 @@ python3 scripts/render_codegraph_workflow.py --source references/codegraph-workf
 
 ## All 15 Scenarios
 
+In an installed project, read the selected guides from the project-root
+`references/scenarios/INDEX.md` alongside the applicable rules. In the
+template repository, the source guides are `scenarios/<name>/CLAUDE.md`.
+A scenario guide supplements the project contract; it does not replace it.
+
 | Scenario | Focus | Agent Strategy |
 |----------|-------|----------------|
 | `agent-dev` | AI agent systems | code-architect + python-reviewer |
@@ -259,7 +264,7 @@ When the project spans multiple languages:
 - For an independent task batch, preview and apply [local worktree planning](references/git-collaboration.md#并行拆分与变更记录); record local/remote decisions and evidence in a [change record](references/git-change-record.example.md). Split dependent or overlapping tasks into later waves.
 - `VERSION` is the canonical SemVer source. Every version-number change must add a meaningful, categorized `CHANGELOG.md` entry in the same change and align existing package metadata.
 - Run `python3 scripts/version_guard.py check --base-ref <base>` for a version bump and `check --tag vX.Y.Z` before release. Use `notes --tag vX.Y.Z --output release_notes.md` for exact notes.
-- `--provider=git|github|gitlab|gitee` selects local Git only or one hosted CI/release pipeline. GitHub is the default; do not install unrelated host pipelines. Optional `scripts/ci.sh` and `scripts/build.sh` are POSIX hooks; deployment is explicit, never implied by a release.
+- `--provider=git|github|gitlab|gitee|gitea` selects local Git only or one hosted CI/release pipeline. Init/add default to GitHub; portable setup defaults to local Git. Do not install unrelated host pipelines. The optional POSIX `scripts/ci.sh` hook runs checks; build/artifact support depends on the provider. Deployment is never implied by a release. For self-hosted Gitea, see the [Gitea setup and collaboration guide](references/gitea-guide.md).
 
 ## GitHub Enterprise Automation (Optional Hosted Path)
 
