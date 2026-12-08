@@ -26,6 +26,7 @@ vibe init vibe-coding ./my-app --scenario=fullstack-web --provider=git
 | 讨论原型、展示 Demo、推进功能或重构 | [四种交付模式](references/delivery-modes.md)；Git 和文档留痕共用，可视化逐任务开启 |
 | 日常功能与修复 | [项目协作规则](MANIFEST.md)；按任务规模选择直接修改或实现流程 |
 | 设计或评审产品界面与交互 | 使用 `ui-interaction-design`，给出实际使用者、任务和环境；先判断适用要求，再决定布局、状态与恢复。 |
+| 开发 AI 生成的动态组件界面 | 使用 `openui`；常规界面无需引入 OpenUI。交互与可用性仍按 `ui-interaction-design` 验收。 |
 | 简化界面、验证真实操作 | [UI/UX 契约](references/ui-usability.md) |
 | 理解需求和用户行为 | [产品发现与行为证据](references/product-discovery.md) · [可交互 UI 模板](templates/product-ui/START-HERE.md) |
 | 整理 README、切换写作流程、治理过时文档 | [面向读者的写作约定](references/readme-guide.md) · [文档生命周期](references/docs-lifecycle.md) |
@@ -33,6 +34,8 @@ vibe init vibe-coding ./my-app --scenario=fullstack-web --provider=git
 | 查场景、参数、托管与依赖 | [安装与配置参考](references/setup-guide.md) |
 
 示例：「使用 `ui-interaction-design` 评审值班员在断网后确认设备状态的流程，列出必选与条件必选要求及验收方法。」旧项目若尚未安装该技能，更新模板后再运行 `vibe add manifest vibe-coding <项目目录>`（不加 `--force`），补齐新增依赖。
+
+新项目会安装 OpenUI 技能。已有项目的 manifest 更新只刷新已安装的必需技能；若缺少 OpenUI，可运行 `vibe add skill openui <项目目录>` 单独安装。来源仓库需已检出 `skills/thesys-skills` 子模块。
 
 UI/UX 文案约束：**Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.** 保留必要标签、错误和风险说明。
 
