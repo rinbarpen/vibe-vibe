@@ -178,3 +178,6 @@
 [submodule "skills/ralph"]
 	path = skills/ralph
 	url = https://github.com/snarktank/ralph.git
+[submodule "skills/thesys-skills"]
+	path = skills/thesys-skills
+	url = https://github.com/thesysdev/skills.git
