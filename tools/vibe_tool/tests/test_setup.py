@@ -110,6 +110,24 @@ class SetupTests(unittest.TestCase):
             dispatcher = (skills / 'domain-dispatcher/SKILL.md').read_text(encoding='utf-8')
             self.assertIn(f'`{name}` for contextual design and review', dispatcher)
 
+    def test_vibe_coding_installs_openui_for_both_hosts(self):
+        real = resolve_manifest(ROOT / 'manifests', 'vibe-coding')
+        self.assertEqual(real.required_skills.count('openui'), 1)
+        self.assertIn('`openui`', (real.path / 'MANIFEST.md').read_text(encoding='utf-8'))
+        manifest = self.repo / 'manifests/vibe-coding'
+        shutil.copytree(real.path, manifest)
+        (manifest / 'skills.txt').write_text('openui\n', encoding='utf-8')
+        source = self.repo / 'skills/thesys-skills/skills/openui'
+        source.mkdir(parents=True)
+        (source / 'SKILL.md').write_text('---\nname: openui\ndescription: Test fixture\n---\n', encoding='utf-8')
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(setup(self.repo, 'vibe-coding', self.target,
+                                   agent='both', provider='git'), 0)
+            self.assertEqual(check(self.target), 0)
+        for host in ('.agents', '.claude'):
+            installed = self.target / host / 'skills/openui/SKILL.md'
+            self.assertEqual(installed.read_bytes(), (source / 'SKILL.md').read_bytes())
+
     def test_auto_research_resolves_pinned_aris_skills_and_restores_project(self):
         # Offline fixture: keep the real dependency declaration and template,
         # while constructing colliding ARIS host variants without submodules.
