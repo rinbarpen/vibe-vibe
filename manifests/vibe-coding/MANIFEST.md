@@ -45,6 +45,7 @@ python3 scripts/render_codegraph_workflow.py --source references/codegraph-workf
 
 ## Specialized delivery routes
 
+- [Project roadmap](references/roadmap.md): create or reuse a roadmap when asked to plan milestones or track a multi-stage direction. Keep milestones and acceptance evidence there, not individual tickets. Update affected milestones after verified delivery or an explicit planning decision; do not impose roadmap work on small requests.
 - [Complex systems design](references/complex-systems.md): identify business responsibilities, data ownership and interface contracts before splitting work; run cross-subsystem verification before accepting integration.
 - [Performance-critical modules](references/performance-modules.md): measure the baseline and compare matched workloads against a budget and correctness checks before adopting changes.
 - [Sensitive modules](references/sensitive-modules.md): apply the dedicated defensive checks for payment and authentication, with review evidence bound to the exact revision before rollout.

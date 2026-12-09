@@ -1,28 +1,16 @@
-# Project Roadmap
+# 项目路线图
 
-> Last updated: 2025-06-15
+<!-- 用一句话说明项目要为谁带来什么结果。只记录已确认的方向。 -->
 
-## Vision
+## 里程碑
 
-一句话描述项目的长期愿景。
+按 **现在 → 接下来 → 以后** 排序。窗口列填写对应分组；如有时间信息，可追加为「接下来 / Q2」。没有确定时间时只填分组；窗口不是发布日期。
 
-## Milestones
+| ID | 窗口 | 预期成果 | 状态 | 验收条件 | 任务 / 证据 |
+| --- | --- | --- | --- | --- | --- |
 
-| Milestone | Status | Target | Key Deliverables |
-|-----------|--------|--------|------------------|
-| v1.0 MVP | ✅ Done | 2025-Q1 | Core API, authentication |
-| v1.1 | 🔄 In Progress | 2025-Q2 | Dashboard, webhooks |
-| v2.0 | 📋 Planned | 2025-Q3 | Multi-tenant support |
-| v2.1 | 📋 Planned | 2025-Q4 | Enterprise SSO |
+<!-- 添加真实条目后删掉此注释。为每项保留稳定 ID（如 M1）；只链接实际存在的任务或证据。 -->
 
-### Status Legend
+状态：**计划中**（尚未开始）、**进行中**、**受阻**（写明依赖与恢复条件）、**已完成**（附验收证据）、**已取消**（注明决定与原因）。
 
-- ✅ Done — 已完成
-- 🔄 In Progress — 进行中
-- 📋 Planned — 已规划
-- ⏸️ Paused — 暂停
-- ❌ Cancelled — 已取消
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to get involved.
+<!-- 仅在有实际变更时记录原因；日期、范围或顺序有变化时，链接对应决定。 -->

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "title": "项目路线图：从目标到验收",
+  "description": "AI 接续已有路线图并校对实际证据；跨里程碑取舍交给项目负责人，既有计划在等待期间继续有效。",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "规划或刷新里程碑",
+      "kind": "terminal",
+      "row": 0,
+      "detail": "输入：已确认的目标、当前路线图及任务证据。"
+    },
+    {
+      "id": "read",
+      "label": "接续既有路线图",
+      "kind": "ai",
+      "row": 1,
+      "detail": "复用现有位置；只有需要且尚无记录时才创建。"
+    },
+    {
+      "id": "scope",
+      "label": "核对成果与决策边界",
+      "kind": "check",
+      "row": 2,
+      "detail": "核对已确认范围和实际证据；找出仍待决定的变更。"
+    },
+    {
+      "id": "decide",
+      "label": "确定优先级或承诺",
+      "kind": "human",
+      "row": 3,
+      "detail": "交代选项和影响；无有效回答时保留既有计划。",
+      "trigger": "跨里程碑优先级、范围或对外承诺需要新决定。",
+      "resume": "收到决定后核对适用范围；取消时保留原计划与历史。"
+    },
+    {
+      "id": "wait",
+      "label": "等待有效回答",
+      "kind": "check",
+      "row": 4,
+      "detail": "只暂停受影响的条目，独立工作继续。"
+    },
+    {
+      "id": "update",
+      "label": "更新受影响的里程碑",
+      "kind": "ai",
+      "row": 5,
+      "detail": "记录成果、窗口、状态和引用；受阻时写恢复条件。"
+    },
+    {
+      "id": "verify",
+      "label": "校对状态与引用",
+      "kind": "check",
+      "row": 6,
+      "detail": "完成项需要证据；未通过验收则回到原任务，不提前关闭。"
+    },
+    {
+      "id": "revert",
+      "label": "恢复未采纳的修改",
+      "kind": "ai",
+      "row": 7,
+      "detail": "仅撤回本轮路线图编辑并核对原条目；其他工作不受影响。"
+    },
+    {
+      "id": "done",
+      "label": "结束本轮维护",
+      "kind": "terminal",
+      "row": 8,
+      "detail": "保留真实状态；路线图维护不等于业务发布。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "read",
+      "label": "查找既有记录",
+      "kind": "normal"
+    },
+    {
+      "from": "read",
+      "to": "scope",
+      "label": "按实际范围核对",
+      "kind": "normal"
+    },
+    {
+      "from": "scope",
+      "to": "update",
+      "label": "已确认范围内",
+      "kind": "normal"
+    },
+    {
+      "from": "scope",
+      "to": "decide",
+      "label": "需要新决定",
+      "kind": "normal"
+    },
+    {
+      "from": "decide",
+      "to": "wait",
+      "label": "尚无有效答复",
+      "kind": "normal"
+    },
+    {
+      "from": "wait",
+      "to": "decide",
+      "label": "收到回答",
+      "kind": "rework"
+    },
+    {
+      "from": "decide",
+      "to": "scope",
+      "label": "同意或调整：核对后继续",
+      "kind": "rework"
+    },
+    {
+      "from": "decide",
+      "to": "revert",
+      "label": "放弃本轮变更",
+      "kind": "normal"
+    },
+    {
+      "from": "update",
+      "to": "verify",
+      "label": "检查条目与证据",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "update",
+      "label": "不一致：修订或返工",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "done",
+      "label": "通过",
+      "kind": "normal"
+    },
+    {
+      "from": "revert",
+      "to": "done",
+      "label": "核对原记录",
+      "kind": "normal"
+    }
+  ]
+}
