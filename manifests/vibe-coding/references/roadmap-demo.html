@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>通知设置 · 路线图示例</title><style>
+:root { color-scheme: light; color: #15283d; background: #eef3f7;
+  font: 16px/1.55 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { max-width: 1280px; padding: clamp(20px, 5vw, 64px); margin: auto; }
+header { border-bottom: 1px solid #bdcbd7; padding-bottom: 20px; margin-bottom: 28px; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.04em; margin: .02em 0; }
+h2, h3 { line-height: 1.25; }
+h2 { font-size: 1.15rem; margin: 0 0 16px; }
+h3 { margin: 10px 0 16px; }
+.hint, dt, .meta { color: #495d71; font-size: .875rem; }
+.hint { margin: 0; }
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.lane { border-top: 4px solid var(--band, #617b90); background: #e3ebf2;
+  border-radius: 4px 4px 12px 12px; padding: 16px; min-width: 0; }
+.lane:nth-child(1) { --band: #007876; }
+.lane:nth-child(2) { --band: #335ca0; }
+.lane:nth-child(3) { --band: #6f5393; }
+.lane:nth-child(4) { grid-column: 1 / -1; }
+.count { float: right; color: #495d71; font-variant-numeric: tabular-nums; }
+article { background: white; border: 1px solid #d0dae4; border-radius: 9px;
+  padding: 16px; overflow-wrap: anywhere; }
+article + article { margin-top: 10px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.badge { border-radius: 99px; padding: 2px 9px; background: #e8eef4; font-weight: 650; }
+.active { background: #d9e8ff; color: #254c83; }
+.blocked { background: #ffe5c6; color: #783d07; }
+.done { background: #d3f0e2; color: #155542; }
+.cancelled { background: #eee4f5; color: #64477a; }
+dl { margin: 0; padding-top: 10px; border-top: 1px solid #e6edf2; }
+dt { font-weight: 650; margin-top: 5px; }
+dd { margin: 2px 0 8px; }
+dd:last-child { margin-bottom: 0; }
+@media (max-width: 780px) { .board { grid-template-columns: minmax(0, 1fr); } }
+</style></head><body><header><p class="hint">里程碑看板 · 源自路线图 Markdown</p><h1>通知设置 · 路线图示例</h1></header><main class="board"><section class="lane"><h2>现在 <span class="count">2</span></h2><article><div class="meta"><strong>M1</strong><span>现在</span><span class="badge active">进行中</span></div><h3>关闭邮件通知后，设置在重登后仍然生效</h3><dl><dt>验收条件</dt><dd>同一账号在两个会话中读取到相同设置；关闭后不发送邮件。</dd><dt>任务 / 证据</dt><dd>演示：通知偏好测试</dd></dl></article>
+<article><div class="meta"><strong>M2</strong><span>现在</span><span class="badge done">已完成</span></div><h3>用户能找到通知设置</h3><dl><dt>验收条件</dt><dd>从账号菜单两步内进入设置。</dd><dt>任务 / 证据</dt><dd>演示：导航走查记录</dd></dl></article></section><section class="lane"><h2>接下来 <span class="count">1</span></h2><article><div class="meta"><strong>M3</strong><span>接下来</span><span class="badge blocked">受阻</span></div><h3>团队管理员能设置默认通知偏好</h3><dl><dt>验收条件</dt><dd>默认值只应用于新成员；等待权限范围确认。</dd><dt>任务 / 证据</dt><dd>演示：权限设计待定</dd></dl></article></section><section class="lane"><h2>以后 <span class="count">1</span></h2><article><div class="meta"><strong>M4</strong><span>以后</span><span class="badge planned">计划中</span></div><h3>用户可以选择每周摘要</h3><dl><dt>验收条件</dt><dd>每个用户每周最多收到一封摘要。</dd></dl></article></section></main></body></html>

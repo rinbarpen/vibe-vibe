@@ -20,6 +20,14 @@ NATIVE = {
 LEGACY = {'vibe-coding', 'auto-research', 'ui-testing', 'fund-proposal'}
 
 VIBE_WORKFLOW_ASSETS = (
+    'references/roadmap.md',
+    'references/roadmap-workflow.json',
+    'references/roadmap-workflow.svg',
+    'templates/ROADMAP.md.example',
+    'scripts/init_roadmap.py',
+    'scripts/render_roadmap.py',
+    'templates/roadmap-demo.md',
+    'references/roadmap-demo.html',
     'references/refactor-mode.md',
     'references/refactor-mode-workflow.json',
     'references/refactor-mode-workflow.svg',

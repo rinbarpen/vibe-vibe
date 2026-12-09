@@ -226,6 +226,9 @@ for asset in references/codegraph-workflow.json references/codegraph-workflow.sv
   references/readme-guide.md references/setup-guide.md references/gitea-guide.md \
   references/gitea-delivery-workflow.json references/gitea-delivery-workflow.svg \
   references/docs-readability-workflow.json references/docs-readability-workflow.svg \
+  references/roadmap.md references/roadmap-workflow.json references/roadmap-workflow.svg \
+  templates/ROADMAP.md.example scripts/init_roadmap.py \
+  references/roadmap-demo.html templates/roadmap-demo.md scripts/render_roadmap.py \
   references/git-collaboration.md references/git-collaboration-workflow.json references/git-collaboration-workflow.svg \
   scripts/git_collaboration.py scripts/vibe-post-commit.sh \
   references/code-structure.md \
