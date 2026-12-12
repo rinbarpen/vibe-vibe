@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.17.1] - 2026-12-13
+
+### Fixed
+- 为 product-requirements 补齐旧版安装与更新流程要求的 AGENTS.md 和 CLAUDE.md 入口，并增加双入口内容一致性检查。通用 setup 继续生成 PROJECT_RULES.md。
+
 ## [0.17.0] - 2026-12-13
 
 ### Added

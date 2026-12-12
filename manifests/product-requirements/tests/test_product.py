@@ -72,13 +72,14 @@ class ProductTests(unittest.TestCase):
             self.call('check_documents.py', self.doc, fail=True)
 
     def test_catalog(self):
+        self.assertEqual((ROOT/'AGENTS.md').read_bytes(), (ROOT/'CLAUDE.md').read_bytes())
         items = json.loads((SKILL/'references/capability-map.json').read_text(encoding='utf8'))
         self.assertEqual(len({x['domain'] for x in items}), 8)
         self.assertEqual(len({x['id'] for x in items}), 36)
         self.assertEqual({SKILL/x['path'] for x in items}, set(SKILL.glob('*/*/SKILL.md')))
         for x in items:
             self.assertIn('name: '+x['id']+'\n', (SKILL/x['path']).read_text(encoding='utf8'))
-        for f in (ROOT/'README.md', ROOT/'PROJECT_RULES.md', SKILL/'SKILL.md'):
+        for f in (ROOT/'README.md', ROOT/'AGENTS.md', SKILL/'SKILL.md'):
             for link in re.findall(r'\]\(([^)]+)\)', f.read_text(encoding='utf8')):
                 if '://' not in link:
                     self.assertTrue((f.parent/link).exists(), link)
