@@ -1,0 +1,290 @@
+[
+  {
+    "id": "pm-intent-discovery",
+    "domain": "信息获取与需求挖掘",
+    "name": "意图理解",
+    "when": "从功能请求辨认真实目的",
+    "output": "原话与候选意图对照，注明支持与反对线索",
+    "path": "elicitation/pm-intent-discovery/SKILL.md"
+  },
+  {
+    "id": "pm-adaptive-questioning",
+    "domain": "信息获取与需求挖掘",
+    "name": "动态提问",
+    "when": "信息模糊或对方回答不知道时选择追问",
+    "output": "下一问及不同回答将怎样改变建议",
+    "path": "elicitation/pm-adaptive-questioning/SKILL.md"
+  },
+  {
+    "id": "pm-interview-design",
+    "domain": "信息获取与需求挖掘",
+    "name": "访谈设计",
+    "when": "准备不诱导的用户访谈",
+    "output": "访谈提纲、样本局限和反证问题，不代替实际访谈",
+    "path": "elicitation/pm-interview-design/SKILL.md"
+  },
+  {
+    "id": "pm-information-extraction",
+    "domain": "信息获取与需求挖掘",
+    "name": "信息提取",
+    "when": "从杂乱原话提取可追溯的主张",
+    "output": "带出处、适用范围与语气的原子陈述",
+    "path": "elicitation/pm-information-extraction/SKILL.md"
+  },
+  {
+    "id": "pm-information-gap",
+    "domain": "信息获取与需求挖掘",
+    "name": "信息缺口",
+    "when": "判断缺什么信息才会改变结论",
+    "output": "按决策影响排序的缺口、获取方式和受阻范围",
+    "path": "elicitation/pm-information-gap/SKILL.md"
+  },
+  {
+    "id": "pm-problem-framing",
+    "domain": "理解与逻辑推理",
+    "name": "问题定义",
+    "when": "重构被预设方案限制的问题",
+    "output": "可证伪的问题陈述及非目标",
+    "path": "reasoning/pm-problem-framing/SKILL.md"
+  },
+  {
+    "id": "pm-concept-modeling",
+    "domain": "理解与逻辑推理",
+    "name": "概念建模",
+    "when": "澄清同名异义及对象关系",
+    "output": "术语表与有方向的关系，标注未决基数",
+    "path": "reasoning/pm-concept-modeling/SKILL.md"
+  },
+  {
+    "id": "pm-causal-reasoning",
+    "domain": "理解与逻辑推理",
+    "name": "因果推理",
+    "when": "解释指标或行为为什么变化",
+    "output": "候选原因、反证与区分它们的观察",
+    "path": "reasoning/pm-causal-reasoning/SKILL.md"
+  },
+  {
+    "id": "pm-assumption-analysis",
+    "domain": "理解与逻辑推理",
+    "name": "假设分析",
+    "when": "识别方案赖以成立的前提",
+    "output": "关键假设、证据状态与可验证预测",
+    "path": "reasoning/pm-assumption-analysis/SKILL.md"
+  },
+  {
+    "id": "pm-conflict-detection",
+    "domain": "理解与逻辑推理",
+    "name": "冲突检测",
+    "when": "比较互相矛盾的说法或规则",
+    "output": "冲突双方出处、最小反例和需裁决的取舍",
+    "path": "reasoning/pm-conflict-detection/SKILL.md"
+  },
+  {
+    "id": "pm-systems-thinking",
+    "domain": "理解与逻辑推理",
+    "name": "系统思考",
+    "when": "追查局部变化的连锁后果",
+    "output": "影响链、受益方、承担成本者与观察信号",
+    "path": "reasoning/pm-systems-thinking/SKILL.md"
+  },
+  {
+    "id": "pm-user-segmentation",
+    "domain": "用户与行为研究",
+    "name": "用户分群",
+    "when": "辨认行为差异被总体掩盖的群体",
+    "output": "可复算的分组规则与差异证据",
+    "path": "user-research/pm-user-segmentation/SKILL.md"
+  },
+  {
+    "id": "pm-jobs-analysis",
+    "domain": "用户与行为研究",
+    "name": "用户任务分析",
+    "when": "理解用户在具体情境追求的进展",
+    "output": "当…我想…以便…及现行替代办法",
+    "path": "user-research/pm-jobs-analysis/SKILL.md"
+  },
+  {
+    "id": "pm-journey-mapping",
+    "domain": "用户与行为研究",
+    "name": "旅程建模",
+    "when": "还原跨触点的实际体验",
+    "output": "带阻力和证据位置的旅程",
+    "path": "user-research/pm-journey-mapping/SKILL.md"
+  },
+  {
+    "id": "pm-behavior-analysis",
+    "domain": "用户与行为研究",
+    "name": "行为分析",
+    "when": "比较使用路径、漏斗和群体表现",
+    "output": "计数、比率、可比性限制与异常点",
+    "path": "user-research/pm-behavior-analysis/SKILL.md"
+  },
+  {
+    "id": "pm-feedback-synthesis",
+    "domain": "用户与行为研究",
+    "name": "反馈归纳",
+    "when": "从多条反馈中辨认模式",
+    "output": "主题、独立案例数、原文定位和局限",
+    "path": "user-research/pm-feedback-synthesis/SKILL.md"
+  },
+  {
+    "id": "pm-market-analysis",
+    "domain": "商业与产品判断",
+    "name": "市场分析",
+    "when": "界定市场空间与约束",
+    "output": "口径、区间、来源日期和敏感因素",
+    "path": "business/pm-market-analysis/SKILL.md"
+  },
+  {
+    "id": "pm-competitive-analysis",
+    "domain": "商业与产品判断",
+    "name": "替代方案研究",
+    "when": "对照竞品和非产品替代方式",
+    "output": "带证据的任务对比及差异机会",
+    "path": "business/pm-competitive-analysis/SKILL.md"
+  },
+  {
+    "id": "pm-value-analysis",
+    "domain": "商业与产品判断",
+    "name": "价值分析",
+    "when": "判断解决问题的收益归属",
+    "output": "各方净变化、证据与值得做的条件",
+    "path": "business/pm-value-analysis/SKILL.md"
+  },
+  {
+    "id": "pm-business-modeling",
+    "domain": "商业与产品判断",
+    "name": "商业模式分析",
+    "when": "推导收入与成本的驱动关系",
+    "output": "单位经济模型、假设来源和敏感参数",
+    "path": "business/pm-business-modeling/SKILL.md"
+  },
+  {
+    "id": "pm-functional-modeling",
+    "domain": "产品与业务建模",
+    "name": "功能建模",
+    "when": "划分能力边界及依赖",
+    "output": "职责树及接口边界",
+    "path": "modeling/pm-functional-modeling/SKILL.md"
+  },
+  {
+    "id": "pm-process-modeling",
+    "domain": "产品与业务建模",
+    "name": "流程建模",
+    "when": "梳理多角色业务流转",
+    "output": "泳道或有向流程及未闭合路径",
+    "path": "modeling/pm-process-modeling/SKILL.md"
+  },
+  {
+    "id": "pm-state-modeling",
+    "domain": "产品与业务建模",
+    "name": "状态建模",
+    "when": "检验生命周期和状态变化",
+    "output": "转换表与非法转换反例",
+    "path": "modeling/pm-state-modeling/SKILL.md"
+  },
+  {
+    "id": "pm-rule-modeling",
+    "domain": "产品与业务建模",
+    "name": "规则建模",
+    "when": "表达权限和条件组合",
+    "output": "可逐行检验的规则与冲突组合",
+    "path": "modeling/pm-rule-modeling/SKILL.md"
+  },
+  {
+    "id": "pm-interaction-modeling",
+    "domain": "产品与业务建模",
+    "name": "交互建模",
+    "when": "设计用户操作与系统反馈",
+    "output": "交互路径与各状态反馈",
+    "path": "modeling/pm-interaction-modeling/SKILL.md"
+  },
+  {
+    "id": "pm-alternative-generation",
+    "domain": "方案与决策",
+    "name": "备选思路",
+    "when": "打破只有一种实现的局面",
+    "output": "机制不同的方向、成立条件和代价",
+    "path": "decision/pm-alternative-generation/SKILL.md"
+  },
+  {
+    "id": "pm-tradeoff-analysis",
+    "domain": "方案与决策",
+    "name": "取舍分析",
+    "when": "比较相互冲突的选项",
+    "output": "有条件的推荐和被放弃的收益",
+    "path": "decision/pm-tradeoff-analysis/SKILL.md"
+  },
+  {
+    "id": "pm-prioritization",
+    "domain": "方案与决策",
+    "name": "优先级判断",
+    "when": "在资源有限时安排顺序",
+    "output": "有理由的顺序、并列与重排触发条件",
+    "path": "decision/pm-prioritization/SKILL.md"
+  },
+  {
+    "id": "pm-scope-management",
+    "domain": "方案与决策",
+    "name": "范围管理",
+    "when": "划定最小闭环或评估变化",
+    "output": "范围差异和受影响对象，注明需重审决定",
+    "path": "decision/pm-scope-management/SKILL.md"
+  },
+  {
+    "id": "pm-edge-case-analysis",
+    "domain": "验证与质量审查",
+    "name": "边界推演",
+    "when": "寻找正常路径外的失败条件",
+    "output": "最小触发序列、期望不变量与后果",
+    "path": "validation/pm-edge-case-analysis/SKILL.md"
+  },
+  {
+    "id": "pm-consistency-review",
+    "domain": "验证与质量审查",
+    "name": "一致性审查",
+    "when": "核对文档与行为是否一致",
+    "output": "差异所在位置、受影响读者和修正建议",
+    "path": "validation/pm-consistency-review/SKILL.md"
+  },
+  {
+    "id": "pm-acceptance-design",
+    "domain": "验证与质量审查",
+    "name": "验收设计",
+    "when": "把主观形容转成可观察结果",
+    "output": "可复现的正反例与判定依据",
+    "path": "validation/pm-acceptance-design/SKILL.md"
+  },
+  {
+    "id": "pm-experiment-design",
+    "domain": "验证与质量审查",
+    "name": "实验设计",
+    "when": "选择能区分假设的最小验证",
+    "output": "可执行验证方案和结果到行动的映射",
+    "path": "validation/pm-experiment-design/SKILL.md"
+  },
+  {
+    "id": "pm-structured-writing",
+    "domain": "沟通与知识表达",
+    "name": "结构化写作",
+    "when": "把零散材料组织成可阅读的叙述",
+    "output": "可独立理解的正文和待决事项",
+    "path": "communication/pm-structured-writing/SKILL.md"
+  },
+  {
+    "id": "pm-visual-explanation",
+    "domain": "沟通与知识表达",
+    "name": "可视化表达",
+    "when": "将复杂关系转为易读图示",
+    "output": "有来源和替代文字的图或图示规格",
+    "path": "communication/pm-visual-explanation/SKILL.md"
+  },
+  {
+    "id": "pm-audience-adaptation",
+    "domain": "沟通与知识表达",
+    "name": "读者适配",
+    "when": "面向不同读者表达同一结论",
+    "output": "面向指定读者的版本及共同事实",
+    "path": "communication/pm-audience-adaptation/SKILL.md"
+  }
+]
