@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "title": "产品需求理解与持续修订",
+  "description": "按问题选择能力；新证据可以改变方向。图示为协作规则，不表示已批准或已交付。",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "想法、资料或反馈",
+      "kind": "terminal",
+      "row": 0,
+      "detail": "从当前任务进入，不要求重走全部流程。"
+    },
+    {
+      "id": "requirements",
+      "label": "恢复上下文与证据",
+      "kind": "ai",
+      "row": 1,
+      "detail": "比较原话、被评版本、现稿和决定；缺证据时等待材料或先核实。"
+    },
+    {
+      "id": "decision",
+      "label": "需要新的业务决定吗？",
+      "kind": "check",
+      "row": 2,
+      "detail": "检查目标、范围和验收冲突；可查事实先调查。"
+    },
+    {
+      "id": "human_review",
+      "label": "人工决定取舍",
+      "kind": "human",
+      "row": 3,
+      "detail": "未回复则等待，仅暂停依赖项；终止则保留有效稿。",
+      "trigger": "目标或业务取舍存在分歧。",
+      "resume": "确认后组合能力，调整则回到上下文核对。"
+    },
+    {
+      "id": "design",
+      "label": "按问题组合专业能力",
+      "kind": "ai",
+      "row": 4,
+      "detail": "从理解、建模、决策、验证和表达等能力中按需选取。"
+    },
+    {
+      "id": "author",
+      "label": "形成结论或修订工作稿",
+      "kind": "ai",
+      "row": 5,
+      "detail": "保留反馈出处与影响；恢复历史稿前先保护当前内容。"
+    },
+    {
+      "id": "diagram",
+      "label": "准备阅读与交接",
+      "kind": "ai",
+      "row": 6,
+      "detail": "按读者组织结论、具体规则、待决项和差异。"
+    },
+    {
+      "id": "verify",
+      "label": "审查逻辑与阅读效果",
+      "kind": "check",
+      "row": 7,
+      "detail": "核对来源、异常、验收、图文和版本；前提改变则重新理解。"
+    },
+    {
+      "id": "delivery",
+      "label": "交付当前结果",
+      "kind": "terminal",
+      "row": 8,
+      "detail": "重要修订存快照，记录决定和恢复点；后续反馈重新进入。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "requirements",
+      "label": "恢复现场",
+      "kind": "normal"
+    },
+    {
+      "from": "requirements",
+      "to": "decision",
+      "label": "核实证据",
+      "kind": "normal"
+    },
+    {
+      "from": "decision",
+      "to": "human_review",
+      "label": "是：等决定",
+      "kind": "normal"
+    },
+    {
+      "from": "decision",
+      "to": "design",
+      "label": "否：直接分析",
+      "kind": "normal"
+    },
+    {
+      "from": "human_review",
+      "to": "design",
+      "label": "确认后继续",
+      "kind": "normal"
+    },
+    {
+      "from": "human_review",
+      "to": "requirements",
+      "label": "调整：重查依据",
+      "kind": "rework"
+    },
+    {
+      "from": "design",
+      "to": "author",
+      "label": "按任务交付",
+      "kind": "normal"
+    },
+    {
+      "from": "author",
+      "to": "diagram",
+      "label": "整理表达",
+      "kind": "normal"
+    },
+    {
+      "from": "diagram",
+      "to": "verify",
+      "label": "复核",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "author",
+      "label": "返工或恢复",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "delivery",
+      "label": "通过后交付",
+      "kind": "normal"
+    },
+    {
+      "kind": "rework",
+      "from": "verify",
+      "to": "requirements",
+      "label": "前提改变"
+    }
+  ]
+}

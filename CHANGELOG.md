@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.17.1] - 2026-12-13
+
+### Fixed
+- 为 product-requirements 补齐旧版安装与更新流程要求的 AGENTS.md 和 CLAUDE.md 入口，并增加双入口内容一致性检查。通用 setup 继续生成 PROJECT_RULES.md。
+
+## [0.17.0] - 2026-12-13
+
+### Added
+- 新增 product-requirements 项目模板，支持从模糊需求探索到评审、交付与复盘，提供 9 类文档模板和可复现的协作流程图。
+- 新增 product-manager 自然语言入口，按任务组合 8 个能力域的 36 个专项技能，也可独立安装单项技能。
+- 支持 Markdown 产品文档的快照、版本比较与恢复，以及带差异高亮的离线 HTML 评审视图。
+
 ## [0.16.0] - 2026-12-09
 
 ### Added

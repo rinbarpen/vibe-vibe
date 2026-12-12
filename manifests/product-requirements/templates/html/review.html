@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#182e33;font:16px/1.8 system-ui,sans-serif;overflow-wrap:anywhere}
+header,main{max-width:1080px;margin:auto;padding:32px 5%}header{border-top:6px solid #19675d;padding-bottom:12px}
+small{font:bold 12px monospace;color:#19675d;letter-spacing:2px}h1{font-size:clamp(25px,4vw,40px);line-height:1.35;margin:16px 0}
+main{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;padding-top:10px}
+nav{position:sticky;top:20px;align-self:start;font-size:14px;border-left:2px solid #d4dfd7}
+a{display:block;color:#285752;text-decoration:none;padding:6px 14px}a:hover{background:#e0ebe4}
+article>p{font-size:17px}details{border-top:1px solid #c4d0cb;padding:18px 0;scroll-margin-top:16px}
+summary{font-weight:700;font-size:19px;cursor:pointer}summary::marker{color:#238275}p{margin:10px 0}mark{background:#ffe8b6;color:#624105;font-size:14px;padding:3px 7px;border-radius:4px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:14px}th,td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #d6ded9}th{background:#e0ebe4}
+.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;color:#146659}.flow b{background:#e0ebe4;padding:4px 14px;border-radius:6px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 monospace}.add{background:#d6f4df}.del{background:#fce1de}
+@media(max-width:700px){main{display:block}nav{position:static;margin-bottom:20px}.flow{gap:6px;font-size:14px}}
+@media print{body{background:white;font-size:11pt}main{display:block}nav{display:none}header,main{padding:0}summary{break-after:avoid}tr,.flow{break-inside:avoid}.scroll{overflow:visible}}
+</style>
+<header><small>PRODUCT REVIEW　 /　产品评审</small><h1>$title</h1></header>
+<main><nav aria-label="章节">$nav</nav><article>$body</article></main>
+<script>
+const sections=[...document.querySelectorAll('details')];
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>document.getElementById(a.hash.slice(1)).open=true);
+let previous=[];
+onbeforeprint=()=>{previous=sections.map(s=>s.open);sections.forEach(s=>s.open=true)};
+onafterprint=()=>sections.forEach((s,i)=>s.open=previous[i]);
+</script></html>
