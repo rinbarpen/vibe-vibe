@@ -23,3 +23,7 @@ alwaysApply: true
 - 图文规则见 `references/illustrated-notes.md`：短内容文字、复杂关系真实 SVG/PNG、相对链接/图注和可编辑源；保留原文及手改。导入/规划不默认全书笔记。
 - `/track` 默认只读；已有笔记纯导出不教学、不改进度；PDF 按需调用本地 `scripts/export-notes.py`，不默认夹带个人日志。
 - 不生成默认日/周课表，不创建后台监听或持续排程；本地职责说明不代表注册原生子 Agent。
+
+高中数学、物理及高考题按 `references/high-school-problem-solving.md` 先推进原题，按需定位前置、图解与变式；用户要直接解答时不强制提问。
+
+交付前按 `references/subject-accuracy.md` 做学科正确性验收：独立核算题目和反馈，检查实际成品，失败返工复测；仅提示不泄题，未核验不算通过。 交互页在真实浏览器核对各操作路径与临界前后及当刻；默认不附未核验成品或链接。

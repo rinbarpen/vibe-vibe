@@ -37,6 +37,7 @@ class TutorMetacognitionTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.env = dict(os.environ, VIBE_HOME=str(REPO), PYTHONDONTWRITEBYTECODE="1",
+                        VIBE_PROJECTS_FILE=str(self.root / "projects.json"),
                         PYTHONPATH=str(REPO / "tools/vibe_tool/src"))
 
     def run_command(self, args, cwd=REPO, expected=0):
@@ -138,6 +139,9 @@ class TutorMetacognitionTests(unittest.TestCase):
                             "references/learning-records.md", "references/tutor-interaction.md"):
                     for link in local_links(target / rel):
                         self.assertTrue(link.is_file(), f"{rel}: {link}")
+                commands = ".cursor/commands/COMMANDS.md"
+                self.assertIn(f"`{commands}`", (target / "README.md").read_text(encoding="utf-8"))
+                self.assertTrue((target / commands).is_file())
                 # Run from the installed project; delete SVG to prove independent rebuilding.
                 svg = target / "references/workflow.svg"
                 expected = hashlib.sha256(svg.read_bytes()).hexdigest()
@@ -150,6 +154,35 @@ class TutorMetacognitionTests(unittest.TestCase):
                 self.assertEqual(snapshot(target), before)
                 if mode == "add":
                     self.assertEqual((target / "user.md").read_text(encoding="utf-8"), "用户原有文件\n")
+
+    def test_generic_setup_documents_a_usable_first_session(self):
+        target = self.root / "通用学习项目"
+        args = [REPO / "scripts/setup-project.py", "tutor", target]
+        self.run_command([*args, "--harness", "generic", "--scenario", "course-learning"])
+        self.run_command([*args, "--check"])
+
+        self.assertFalse((target / ".cursor").exists())
+        self.assertFalse((target / "CLAUDE.md").exists())
+        readme = (target / "README.md").read_text(encoding="utf-8")
+        contract = (target / "AGENTS.vibe-tutor.md").read_text(encoding="utf-8")
+        for path, document in (
+            ("PROJECT_RULES.md", readme),
+            ("rules/tutor/commands/COMMANDS.md", readme),
+            ("rules/tutor/templates/LEARNING_RECORD.md.example", contract),
+            ("rules/tutor/templates/CHAPTER_NOTE.md.example", contract),
+        ):
+            self.assertIn(f"`{path}`", document)
+            self.assertTrue((target / path).is_file(), path)
+        self.assertNotIn("入口详见 `CLAUDE.md`", readme)
+        self.assertTrue((target / "rules/tutor/scenario.md").is_file())
+        for document in ("README.md", "PROJECT_RULES.md", "rules/tutor/CONTRACT.md"):
+            for link in local_links(target / document):
+                self.assertTrue(link.is_file(), f"{document}: {link}")
+        self.render(target)
+        restores = list((target / ".vibe-tool/backups").glob("*/restore.py"))
+        self.assertEqual(len(restores), 1)
+        self.run_command([restores[0]], cwd=self.root)
+        self.assertEqual({p for p in snapshot(target) if "/backups/" not in p}, set())
 
     def test_force_upgrade_and_standalone_rollback_include_new_workflow_resources(self):
         target = self.root / "旧项目"
