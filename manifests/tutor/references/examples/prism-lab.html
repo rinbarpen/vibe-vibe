@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>直三棱柱中的线面关系 · 立体几何</title>
+<style>
+:root{--ink:#172d36;--muted:#526b73;--green:#006d61;--mint:#e0f3ed;--line:#d5e2de;--orange:#c24a14;font:16px/1.6 system-ui,"Noto Sans CJK SC","Microsoft Yahei",sans-serif;color:var(--ink);background:#f5f7f4}
+*{box-sizing:border-box}body{margin:0}main{width:min(1160px,94vw);margin:0 auto;padding:32px 0 24px}button,summary,input{cursor:pointer;accent-color:var(--green)}button{color:inherit;background:none;border:1px solid transparent;border-radius:9px;font:inherit;font-size:14px;font-weight:550;min-height:38px;padding:6px 12px}button:hover:not(:disabled),summary:hover{background:var(--mint);color:var(--green)}button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #d56d2c;outline-offset:3px}button:disabled{opacity:.36;cursor:default}
+header,.bar,.controls,.top,.actions,.mark,.nav,.toggle{display:flex;align-items:center;gap:10px}
+header,.bar,.actions,.top,.nav{justify-content:space-between}
+.mark{font-size:14px;color:var(--green);font-weight:650}.mark svg{width:26px;height:29px}
+h1{font-size:clamp(24px,3vw,34px);margin:9px 0 18px;letter-spacing:-.02em;line-height:1.3}
+p,h2{margin:0}.sub{color:var(--muted);font-size:13px}.thin{font-weight:400;color:var(--muted)}
+#statement{padding:17px 22px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:16px;font-size:15px;line-height:1.85}
+.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);border:1px solid var(--line);background:white;border-radius:20px;box-shadow:0 8px 32px #193a2e08;overflow:hidden}
+.left{min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.view{background-color:#fbfdfa;background-image:radial-gradient(#b8cdc55e .9px,transparent .9px);background-size:19px 19px;display:flex;flex-direction:column;flex:1}
+.bar{padding:16px 19px 0;flex-wrap:wrap;gap:6px}.bar button,.outlined{border:1px solid var(--line);background:#fff}
+.bar button[aria-pressed=true]{background:var(--mint);color:var(--green);border-color:#a8d9c9}.bar button{font-size:13px;min-height:34px;padding:5px 10px}
+#shape{display:block;width:100%;height:clamp(300px,43vh,450px);touch-action:none;cursor:grab;margin:auto;user-select:none}#shape:active{cursor:grabbing}
+video{width:100%;margin:auto;max-height:480px;background:#fff}
+.legend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted);padding:6px 12px 15px}
+.key{display:inline-block;width:19px;border-top:3px solid var(--green);vertical-align:middle;margin-right:6px}.aux{border-top:3px dashed var(--orange)}
+.player{border-top:1px solid var(--line);padding:10px 22px 15px}
+#seek{width:100%;margin:0;height:22px;display:block;direction:ltr}
+.controls{margin-top:7px;flex-wrap:wrap;gap:8px}#play{border-radius:50%;background:var(--green);color:white;width:43px;height:43px;display:grid;place-items:center;padding:0}#play:hover,.primary:hover:not(:disabled){color:#fff;background:#004d45}#play svg{width:21px;height:21px;fill:currentColor}
+time{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#speed{min-width:46px;padding:5px}#mute{padding:5px}
+.toggle{margin-left:auto;gap:5px;font-size:13px;cursor:pointer;color:var(--muted)}.toggle input{width:16px;height:16px}
+aside{padding:26px;display:flex;flex-direction:column;min-width:0}
+.stage{color:var(--green);font-size:13px;font-weight:660;letter-spacing:.04em}.steps{display:flex;gap:4px;margin:13px 0 23px}
+.steps button{flex:1;color:var(--muted);padding:0;min-width:0;min-height:34px;font-variant-numeric:tabular-nums;background:#f2f5f3;border-radius:7px}.steps button[aria-current=step]{color:white;background:var(--green)}
+h2{font-size:23px;line-height:1.4;margin:0 0 10px}
+#guide{font-size:16px;line-height:1.8;min-height:58px}
+#formula{font:italic 21px/1.5 Georgia,"Times New Roman",serif;margin:15px 0;color:#006559;background:#eff8f4;border-left:3px solid #5aaf97;padding:11px 14px}
+#why{color:var(--green);font-weight:650;text-align:left;padding-left:0}
+#reason{background:#fff6e9;border-radius:8px;padding:12px 14px;font-size:15px;margin:4px 0 10px;line-height:1.7}
+#quiz{padding:17px 0 0;margin-top:12px;border-top:1px solid var(--line)}
+#question{font-weight:600;font-size:15px;margin:6px 0 11px}
+#options{display:flex;flex-wrap:wrap;gap:7px}
+#options button{flex:auto;border:1px solid #b9cfc7;background:white;padding:5px 8px}
+#options button[data-result=wrong]{background:#fff0e3;color:#963609;border-color:#e5aa80}
+#options button[data-result=right]{background:var(--mint);color:#00584e;border-color:#6dbca8}
+#feedback{font-size:14px;color:#00594f;padding-top:9px}#feedback.retry{color:#943d13}
+.nav{margin-top:auto;padding-top:20px}.primary{background:var(--green);color:white;padding:8px 18px}
+footer{padding:14px 2px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}footer button{font-size:13px;padding:4px 8px}
+[hidden]{display:none!important}
+@media(max-width:850px){main{max-width:680px;padding-top:15px}.grid{grid-template-columns:1fr}.left{border-right:none;border-bottom:1px solid var(--line)}aside{padding:18px}.steps{margin:9px 0 15px}.steps button{min-height:36px}#shape{height:clamp(230px,68vw,365px)}h1{margin-bottom:14px}.player{padding:6px 12px 10px}.bar{padding:10px 10px 0}.bar button{padding:5px 8px}.legend{gap:4px 12px;font-size:12px;padding:3px 8px 9px}.controls{gap:5px}.toggle{font-size:12px}.toggle input{margin:0}#play{width:36px;height:36px}#guide{min-height:auto}#formula{margin:9px 0}#quiz{padding-top:11px;margin-top:7px}}
+@media(max-width:440px){.controls{justify-content:space-between}.toggle{margin-left:0}#speed,#mute{font-size:12px;min-width:0;padding:3px}time{font-size:12px}.bar .actions{gap:3px}.bar button{font-size:12px}.mark{font-size:13px}aside{padding:15px}#play{width:34px;min-height:34px}h2{font-size:21px}.legend .sub{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="mark"><svg viewBox="0 0 30 33" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path fill="#d1eee4" d="M3 10 15 2l12 8v14l-12 7L3 24Z"/><path d="M3 10l12 7 12-7M15 17v14M15 2v14"/></svg>立体几何 <span class="thin">/　 第 15 题 · 13 分</span></div>
+<button class="outlined" id="problem" aria-expanded="false" aria-controls="statement">查看原题 ＋</button>
+</header>
+<h1>直三棱柱中的线面关系</h1>
+<div id="statement" hidden>在直三棱柱 ABC−A₁B₁C₁ 中，∠ACB = 90°，AC = BC，D、E 分别为 AB、AC₁ 的中点。<br>（1）证明：DE ∥ 平面 BCC₁B₁。<br>（2）设 CC₁ = 2，直线 DE 与平面 ACC₁A₁ 所成的角为 45°，求直线 DE 到平面 BCC₁B₁ 的距离。</div>
+<div class="grid">
+<section class="left" aria-label="分镜播放器">
+<div class="view">
+<div class="bar">
+<div class="actions"><button id="aux" aria-pressed="true">✓ 辅助线</button><button id="reset">复位视角</button></div>
+<button hidden id="mode">看原视频</button><span class="sub" id="silent">无声演示</span>
+</div>
+<svg id="shape" tabindex="0" role="img" aria-label="拖动或用方向键旋转三棱柱，双击复位" viewBox="0 0 540 360"></svg>
+<video hidden id="film" preload="metadata" playsinline aria-label="原题中文讲解视频"></video>
+<div class="legend" id="legend"><span><i class="key"></i><span id="solid"></span></span><span id="helper"><i class="key aux"></i><span id="extra"></span></span><span class="sub">拖动旋转 · 方向键微调</span></div>
+</div>
+<div class="player">
+<input type="range" id="seek" min="0" max="81" step=".001" value="0" aria-label="视频时间">
+<div class="controls">
+<button id="play" aria-label="播放"></button>
+<time id="clock">00:00 / 01:21</time>
+<button id="speed" aria-label="切换播放速度">1×</button>
+<button id="mute" hidden>静音</button>
+<label class="toggle"><input id="stop" type="checkbox">关键处停一下</label>
+</div></div>
+</section>
+<aside>
+<div class="top"><span class="stage" id="group"></span><span class="sub" id="index"></span></div>
+<div class="steps" id="steps" aria-label="跳到指定步骤"></div>
+<h2 id="title"></h2><p id="guide"></p>
+<div id="formula"></div>
+<button id="why" aria-expanded="false" aria-controls="reason">为什么？ ＋</button>
+<p id="reason" hidden></p>
+<div id="quiz">
+<div class="stage" id="prompt">试一试 · 可跳过</div>
+<p id="question"></p>
+<div id="options"></div><p id="feedback" role="status"></p>
+</div>
+<div class="nav"><button id="prev" class="outlined">← 上一步</button><button id="next" class="primary">下一步 →</button></div>
+</aside>
+</div>
+<footer><span class="sub" id="notice" role="status">示意图会随视角变形，角度和长度以题设为准。</span>
+<div class="actions"><button id="save">记住此处</button><button id="resume" class="outlined" hidden>回到书签</button></div></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const film=$('film'), svg=$('shape');
+const ends=[8000,16667,25792,35125,45583,58542,69958,81000];
+// Each row: title, visual cue, formula, reason, question, choices, correct index, hint, feedback, legend labels.
+const lesson=[
+ ['看见中点，先找三角形','只看绿色线段的两个端点。沿着它们所在的边，找到共同的顶点。','AD = DB，AE = EC₁','D 在 AB 上，E 在 AC₁ 上。这两条边共用顶点 A，所以可以暂时忽略棱柱的其余部分。','把哪两个点连起来，能补出第三边？',['A、C','B、C₁','B、C'],1,'第三边连接两条边上除 A 以外的端点。','连出 BC₁ 后，就能在同一个三角形里看两个中点。','中点连线 DE','两条已知边'],
+ ['把线面平行变成线线平行','在三角形 ABC₁ 里，把中点连线和对边放在一起看。','DE ∥ BC₁','中位线定理给出 DE ∥ BC₁。又 BC₁ 在平面 BCC₁B₁ 内，D 不在该面内，所以 DE 不在该面内，故线面平行。','如果只知道 D 是中点，还能直接用中位线定理吗？',['能','还不够'],1,'检查一下定理对两个端点分别有什么要求。','必须确认另一个端点也是对应边的中点。','中位线 DE','对边 BC₁'],
+ ['换一条方向相同的直线','要求 DE 和浅绿色平面的夹角。换成同方向的 BC₁，哪一个端点已经在面内？','DE ∥ BC₁','两条平行直线与同一平面所成的角相等。这是换方向相同的代表线，不是说两条线段等长。','BC₁ 的哪个端点在平面 ACC₁A₁ 上？',['点 B','点 C₁'],1,'读一遍平面的四个字母，看看哪一个和端点重合。','C₁ 已在面内，求投影只需找到 B 的落点。','已知直线 DE','平行线 BC₁'],
+ ['点 B 的影子落在哪里？','沿垂直于浅绿色平面的方向看。橙色动点从 B 出发，B 本身没有移动。','BC ⊥ AC，BC ⊥ CC₁','第一处垂直来自题设，第二处来自直棱柱的侧棱垂直底面。AC、CC₁ 在目标面内相交于 C，因此 BC 垂直这个平面。','要证明一条直线垂直一个平面，面内选取的两条线应当怎样？',['相交','平行'],0,'想象桌面上的两条平行线，它们只能给出一个方向。','两条相交直线给出了面内两个不同的方向。','目标面内的两条线','投影路径 BC'],
+ ['把空间角放进三角形','点 B 的投影是 C，点 C₁ 留在原处。连起两个投影点，得到 CC₁。','∠BC₁C = 45°','线面角是斜线与它在平面内的射影所成的锐角。这里 BC₁ 与射影 CC₁ 的公共端点是 C₁。','标出的角，顶点是哪一个点？',['B','C','C₁'],2,'先找斜线与投影的公共端点。','写角的三个字母时，顶点要放在中间。','投影 CC₁','斜线 BC₁'],
+ ['由角度算出底边','只看三角形 BCC₁。一个角是直角，另一个角是 45°，两条直角边就相等。','BC = CC₁ = 2','三角形中剩下的角也是 45°。相等的角所对的边相等，再用题设 AC = BC，就得到 AC 的长度。','若只把高度改成 4，角度不变，BC 会变成多少？',['2','4','8'],1,'形状没有变，想一想哪两条边仍然相等。','高度翻倍，等腰直角三角形的另一条直角边也翻倍。','两条直角边','斜边 BC₁'],
+ ['再找一次中位线','在 CC₁ 上取中点 F。观察三角形 ACC₁，连接 E 和 F。','EF ∥ AC','E 是 AC₁ 的中点，F 是 CC₁ 的中点。这次用中位线，是为了造出一条与 AC 同方向、端点落在目标面上的线段。','EF 的长度是 AC 的几倍？',['一半','一样长','两倍'],0,'中位线与第三边平行，但长度并不相等。','中位线长是第三边的一半。下一步还要证明它垂直于目标面。','底边 AC','中位线 EF'],
+ ['找准垂线，读出距离','DE 与目标面平行，任选线上一点求距离。选 E，因为已经从这里作出了 EF。','EF = ½ AC = 1','AC 垂直于面 BCC₁B₁ 内相交的 BC 和 CC₁，故 AC 垂直该面。EF ∥ AC 且 F 在该面内，所以 EF 的长度就是所求距离。','如果沿 DE 改选点 D，到这个平面的距离会变吗？',['会变','不变'],1,'在同一条与平面平行的直线上，比较各点到平面的垂直距离。','平行于平面的直线上，各点到平面的距离相等。','平行线 DE','垂线 EF']
+];
+let yaw=.64, tilt=.43, assist=true, original=false, now=0, step=-1, playing=false, rate=1, last=0, frame=0;
+const duration=ends[ends.length-1]/1000;
+const points={A:[2,0,0],B:[0,2,0],C:[0,0,0],A1:[2,0,2],B1:[0,2,2],C1:[0,0,2],D:[1,1,0],E:[1,0,1],F:[0,0,1]};
+const edges=['A B','A C','B C','A A1','B B1','C C1','A1 B1','B1 C1','A1 C1'];
+const real=film.hasAttribute('src');
+let voiced=real;
+const green='#00796a',orange='#cc5018';
+function draw(){
+ if(original)return;
+ const cos=Math.cos(yaw),sin=Math.sin(yaw);
+ function project([x,y,z]){
+   const depth=x*sin+y*cos;
+   return [-x*cos+y*sin,depth*Math.sin(tilt)-z*Math.cos(tilt)];
+ }
+ const xy=Object.values(points).map(project);
+ const span=i=>[Math.min(...xy.map(p=>p[i])),Math.max(...xy.map(p=>p[i]))];
+ const [x0,x1]=span(0),[y0,y1]=span(1), k=Math.min(415/(x1-x0),278/(y1-y0));
+ const pt=p=>{const [x,y]=project(typeof p==='string'?points[p]:p);return [270+(x-(x0+x1)/2)*k,180+(y-(y0+y1)/2)*k]};
+ let s='';
+ function path(names,color,width=2,dash='',fill='none'){
+  const pts=typeof names==='string'?names.split(' '):names;
+  s+='<polyline points="'+pts.map(pt).join(' ')+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'" fill="'+fill+'"/>';
+ }
+ function dot(p,r,color){const [x,y]=pt(p);s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="white" stroke-width="2"/>'}
+ const face=['A B C1 A','B C C1 B1 B','A C C1 A1 A','A C C1 A1 A','A C C1 A1 A','B C C1 B','A C C1 A','B C C1 B1 B'][step];
+ if(assist&&step!==0)path(face,'#60a795',1,'','#80d7bd45');
+ for(const edge of edges)path(edge,'#68818b',1.9);
+ path('A C1','#8ca09f',1.8,'5 5');
+ path('D E',!assist||step<3||step===7?green:'#49616a',!assist||step<3||step===7?4:2);
+ const start=step?ends[step-1]:0;
+ const t=Math.min(1,Math.max(0,(now*1000-start)/(ends[step]-start)));
+ const u=Math.min(1,t*1.65),progress=u*u*(3-2*u);
+ if(assist){
+  if(step===0)path('B A C1',orange,3,'7 6');
+  if([1,2,4,5].includes(step))path('B C1',orange,3.7,'8 6');
+  if(step===3){
+   path('A C C1',green,3.6);
+   path('B C',orange,3.4,'8 6');
+   path('B C1','#59737c',2,'6 5');
+   const moving=[0,2*(1-progress),0];
+   path([moving,'C1'],orange,1.8,'4 5');dot(moving,8,orange);
+  }
+  if(step===4||step===5){
+   path(step===4?'C C1':'B C C1',green,4);
+   const arc=Array.from({length:22},(_,i)=>{const a=Math.PI*i/84;return [0,.52*Math.sin(a),2-.52*Math.cos(a)]});
+   path(arc,orange,3);
+   const [x,y]=pt([0,.51,1.23]);
+   s+='<text x="'+x+'" y="'+y+'" font-size="19" fill="#a6390d" style="paint-order:stroke;stroke:white;stroke-width:4px">45°</text>';
+  }
+  if(step>=6){
+   if(step===6)path('A C',green,4);
+   path('E F',orange,4,'8 5');
+   if(step===7)path([[.16,0,1],[.16,0,.84],[0,0,.84]],orange,2);
+  }
+ }
+ const taken=[];
+ for(const name of ['D','E',...(step>=6&&assist?['F']:[]),'A','B','C','A1','B1','C1']){
+  const [x,y]=pt(name);
+  dot(name,name==='D'||name==='E'||name==='F'?5.8:4,name==='F'?orange:name==='D'||name==='E'?green:'#263e48');
+  const rad=Math.atan2(y-180,x-270);
+  const candidates=[0,1,-1,1.8,-1.8,3.14].map(a=>[x+21*Math.cos(rad+a),y+21*Math.sin(rad+a)]);
+  const [tx,ty]=candidates.find(([a,b])=>taken.every(([c,d])=>Math.hypot(a-c,b-d)>25)&&Object.keys(points).every(n=>{const [c,d]=pt(n);return Math.hypot(a-c,b-d)>14}))||candidates[0];
+  taken.push([tx,ty]);
+  s+='<text x="'+tx+'" y="'+(ty+6)+'" text-anchor="middle" font-size="21" font-family="Georgia,serif" font-style="italic" fill="#172d36" style="paint-order:stroke;stroke:#fbfdfa;stroke-width:5px">'+name.replace('1','₁')+'</text>';
+ }
+ svg.innerHTML=s;
+}
+const stamp=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
+const begin=i=>i===0?0:ends[i-1]/1000;
+const at=t=>t>=duration?lesson.length-1:ends.findIndex(end=>t<end/1000);
+function explanation(open){
+ $('reason').hidden=!open;
+ $('why').setAttribute('aria-expanded',String(open));
+ $('why').textContent=open?'收起解释 －':'为什么？ ＋';
+}
+function cue(){
+ const guide=original?'对照原片听讲。想换个角度看，点“旋转模型”回到同一时刻。':assist?lesson[step][1]:'现在只看原题图形。试着自己想象要添哪条线，再打开辅助线核对。';
+ $('guide').textContent=guide;
+ $('solid').textContent=assist?lesson[step][9]:'原题图形';
+ svg.setAttribute('aria-label',lesson[step][0]+'。'+guide+' 用方向键旋转，双击复位。');
+}
+function panel(i){
+ step=i;
+ const [title,,formula,reason,question,options,answer,hint,correct,,extra]=lesson[i];
+ $('title').textContent=title;$('formula').textContent=formula;
+ $('reason').textContent=reason;explanation(false);
+ $('group').textContent=i<2?'第一问 · 证明平行':i<6?'第二问 · 找线面角':'第二问 · 求距离';
+ $('index').textContent='步骤 '+(i+1)+' / 8';
+ $('extra').textContent=extra;
+ $('prev').disabled=i===0;$('next').textContent=i===7?'从头再看 ↺':'下一步 →';
+ [...$('steps').children].forEach((button,j)=>button.setAttribute('aria-current',j===i?'step':'false'));
+ $('question').textContent=question;$('options').replaceChildren();$('feedback').textContent='';
+ $('prompt').textContent='试一试 · 可跳过';
+ options.forEach((option,j)=>{
+  const b=document.createElement('button');b.textContent=option;
+  b.onclick=()=>{
+   pause();
+   const right=j===answer;
+   for(const other of $('options').children)delete other.dataset.result;
+   b.dataset.result=right?'right':'wrong';
+   $('feedback').classList.toggle('retry',!right);
+   $('feedback').textContent=right?'答对了。'+correct:'再想想：'+hint;
+   $('prompt').textContent=right?'本步已答对':'可以再试一次';
+  };
+  $('options').append(b);
+ });
+ cue();
+}
+function show(t){
+ now=Math.max(0,Math.min(duration,t));
+ const i=at(now),changed=i!==step;
+ if(changed)panel(i);
+ $('clock').textContent=stamp(now)+' / '+stamp(duration);
+ $('seek').value=now;$('seek').setAttribute('aria-valuetext',stamp(now));
+ if(changed||step===3)draw();
+}
+function playIcon(){
+ $('play').setAttribute('aria-label',playing?'暂停':'播放');
+ $('play').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(playing?'M5 4h5v16H5zm9 0h5v16h-5Z':'M6 3L21 12 6 21Z')+'"/></svg>';
+}
+function pause(){
+ cancelAnimationFrame(frame);playing=false;film.pause();playIcon();
+}
+function seek(t){
+ pause();delete $('stop').dataset.held;show(t);if(voiced)film.currentTime=now;
+}
+function tick(){
+ if(!playing)return;
+ const wall=performance.now(), next=voiced?film.currentTime:now+(wall-last)*rate/1000;
+ last=wall;
+ if($('stop').checked&&[0,2,5].includes(step)&&next>=begin(step+1)-.1){
+  seek(begin(step+1)-.1);
+  $('prompt').textContent='已暂停 · 试答或继续播放';
+  $('stop').dataset.held=String(step);
+  return;
+ }
+ show(next);
+ if(now>=duration){pause();return}
+ frame=requestAnimationFrame(tick);
+}
+function play(){
+ if(now>=duration)seek(0);
+ if($('stop').dataset.held===String(step)&&Math.abs(now-(begin(step+1)-.1))<.02){
+  seek(begin(step+1));delete $('stop').dataset.held;
+ }
+ playing=true;playIcon();last=performance.now();
+ if(voiced)film.play().catch(e=>{
+  if(e.name!=='AbortError'&&playing){pause();$('notice').textContent='视频播放受阻，请再点播放或用分步按钮查看。'}
+ });
+ frame=requestAnimationFrame(tick);
+}
+function setMode(useVideo){
+ original=useVideo;film.hidden=!original;svg.hidden=original;
+ for(const id of ['aux','reset','legend'])$(id).hidden=original;
+ $('mode').textContent=original?'旋转模型':'看原视频';
+ if(step>=0)cue();
+ draw();
+}
+function silent(){
+ voiced=false;pause();setMode(false);
+ $('mode').hidden=$('mute').hidden=true;$('silent').hidden=false;
+ $('notice').textContent='当前浏览器未能播放原片，已切换为无声分镜。';
+}
+film.onerror=silent;
+film.onended=()=>{if(voiced){pause();show(duration)}};
+film.onloadedmetadata=()=>{if(Math.abs(film.duration-duration)>.05)silent()};
+$('play').onclick=()=>playing?pause():play();
+$('mode').onclick=()=>setMode(!original);
+$('mute').onclick=()=>{film.muted=!film.muted;$('mute').textContent=film.muted?'开声音':'静音'};
+$('speed').onclick=()=>{
+ rate=rate===1?1.25:rate===1.25?1.5:rate===1.5?.75:1;
+ film.playbackRate=rate;$('speed').textContent=rate+'×';
+};
+$('seek').oninput=e=>seek(Number(e.target.value));
+$('seek').onkeydown=e=>{
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){
+  e.preventDefault();seek(now+(e.key==='ArrowRight'?1:-1));
+ }
+};
+$('prev').onclick=()=>seek(begin(Math.max(0,step-1)));
+$('next').onclick=()=>seek(begin((step+1)%8));
+$('problem').onclick=()=>{
+ pause();const open=$('statement').hidden;$('statement').hidden=!open;
+ $('problem').textContent=open?'收起原题 －':'查看原题 ＋';$('problem').setAttribute('aria-expanded',String(open));
+};
+$('why').onclick=()=>{pause();explanation($('reason').hidden)};
+$('aux').onclick=()=>{
+ pause();assist=!assist;$('aux').setAttribute('aria-pressed',String(assist));
+ $('aux').textContent=assist?'✓ 辅助线':'＋ 辅助线';$('helper').hidden=!assist;
+ cue();draw();
+};
+function reset(){yaw=.64;tilt=.43;draw()}
+$('reset').onclick=reset;svg.ondblclick=reset;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
+let drag;
+svg.onpointerdown=e=>{pause();svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+svg.onpointermove=e=>{
+ if(!drag||!svg.hasPointerCapture(e.pointerId))return;
+ yaw+=(e.clientX-drag[0])*.011;tilt=Math.max(-1.25,Math.min(1.25,tilt+(e.clientY-drag[1])*.009));
+ drag=[e.clientX,e.clientY];draw();
+};
+svg.onlostpointercapture=()=>{drag=null};
+svg.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;
+ e.preventDefault();pause();
+ if(e.key==='Home')return reset();
+ yaw+=e.key==='ArrowLeft'?-.12:e.key==='ArrowRight'?.12:0;
+ tilt=Math.max(-1.25,Math.min(1.25,tilt+(e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0)));draw();
+};
+const book='tutor:prism:15:v1:'+(real?'film':'silent');
+function bookmark(){
+ try{
+  const saved=localStorage.getItem(book);
+  if(saved!==null&&Number.isFinite(+saved)&&+saved>=0&&+saved<=duration){
+   $('resume').hidden=false;$('resume').textContent='回到 '+stamp(+saved);
+   $('resume').onclick=()=>seek(+saved);
+  }
+ }catch{ $('notice').textContent='本地存储未启用，可手记右侧步骤和时间。' }
+}
+$('save').onclick=()=>{
+ pause();
+ try{
+  localStorage.setItem(book,String(now));bookmark();
+  $('notice').textContent='已在本浏览器记住第 '+(step+1)+' 步 · '+stamp(now)+'，不记录答题结果。';
+ }catch{$('notice').textContent='保存失败，请记下第 '+(step+1)+' 步 · '+stamp(now)}
+};
+lesson.forEach(([title],i)=>{
+ const b=document.createElement('button');b.textContent=i+1;
+ b.title=stamp(begin(i))+' '+title;b.setAttribute('aria-label','第 '+(i+1)+' 步：'+title);
+ b.onclick=()=>seek(begin(i));$('steps').append(b);
+});
+$('silent').hidden=real;$('mode').hidden=$('mute').hidden=!real;
+show(0);playIcon();bookmark();
+</script>
+</body>
+</html>

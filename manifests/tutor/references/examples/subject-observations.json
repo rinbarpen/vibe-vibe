@@ -1,0 +1,7 @@
+[
+  {"case":"演示：同速段的两处标记","kind":"motion","expected_m":0.22727272727272727,"px_per_m":123.75,"observed_px":[28,28],"tolerance":2},
+  {"case":"演示：AB 的中点 D","kind":"midpoint","a":[2,0,0],"b":[0,2,0],"point":[1,1,0],"tolerance":1e-9},
+  {"case":"演示：DE 与 BC₁ 平行","kind":"parallel","u":[0,-1,1],"v":[0,-2,2],"tolerance":1e-9},
+  {"case":"演示：BC 与 AC 垂直","kind":"perpendicular","u":[0,-2,0],"v":[-2,0,0],"tolerance":1e-9},
+  {"case":"演示：二次函数相切","kind":"quadratic","abc":[1,-2,1],"vertex":[1,0],"roots":[1],"tolerance":0.001}
+]

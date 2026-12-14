@@ -194,7 +194,7 @@ def install(target, scenario, force):
         for path in sorted((source / src).rglob("*")):
             if path.is_file():
                 copies[str(Path(dst) / path.relative_to(source / src))] = path
-    for name in ("export-notes.py", "render_workflow.py"):
+    for name in ("export-notes.py", "render_workflow.py", "tutor_voice.py", "check_subject.py"):
         copies["scripts/" + name] = source / "scripts" / name
     if scenario:
         folder = source / "scenarios" / scenario

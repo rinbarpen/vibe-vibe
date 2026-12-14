@@ -16,3 +16,5 @@
 - Save actual learning increments before this reply ends, but show paths only on first creation, milestones, explicit record requests or export. Report write failures immediately.
 - Export selected notes using scripts/export-notes.py only when requested; preserve MD/assets/existing PDF, exclude personal logs by default.
 - Atomic notes may carry source, provenance, tags, domain and confidence; optional general-knowledge sources are not missing textbook citations.
+
+高中数学、物理及高考题按 `references/high-school-problem-solving.md` 先推进原题，按需定位前置、图解与变式；用户要直接解答时不强制提问。

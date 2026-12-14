@@ -2,7 +2,19 @@
 
 直接说想学什么、哪里没懂或希望怎样讲。有教材结合真实章节，无教材也能辅导；自动保存图文 Markdown 和学习记录，PDF 按需导出。
 
-## 安装与旧项目升级
+## 开始学习
+
+准备一个能读取和写入项目文件的 AI 助手，以及已配置本仓库来源的 `vibe` CLI。为新项目安装 Tutor：
+
+```bash
+vibe setup tutor "my learning project" --harness generic
+```
+
+用 AI 助手打开生成的项目目录，让它先读 `PROJECT_RULES.md`，然后直接问：“为什么平均数不适合概括颜色？完整讲一下，先别提问。” 不用上传教材。对具体讲解，Tutor 默认把本轮知识增量保存到 `notes/summaries/`；没有测验就不记掌握度。助手需要实际具备写文件的能力，才能保存笔记。
+
+如果还没有安装 CLI，可在本仓库根目录运行 `python3 scripts/setup-project.py tutor "my learning project" --harness generic`。课程学习项目可加 `--scenario course-learning`。setup 项目用同一条 setup 命令刷新（先加 `--dry-run` 查看预览）；旧版安装走下面的维护入口。旧项目若没有 `PROJECT_RULES.md`，让助手按宿主读取根目录的 `AGENTS.md` 或 `CLAUDE.md`。
+
+## 维护旧版 init / add 项目
 
 ```bash
 vibe init tutor "my learning project"
@@ -13,7 +25,7 @@ vibe update manifest tutor "/path/to/installed tutor project" --dry-run
 vibe update manifest tutor "/path/to/installed tutor project"
 ```
 
-已安装 Tutor 的项目可用 `update` 同步本地模板配置、框架文档、图源、SVG 和渲染器；保留项目 README、教材、笔记和学习记录，变更备份及独立恢复命令由 CLI 输出。旧 `knowledge-learning` 项目仍按下述显式升级流程处理。
+通过 `init` 或 `add` 安装的 Tutor 项目可用 `update` 同步本地模板配置、框架文档、图源、SVG 和渲染器；保留项目 README、教材、笔记和学习记录，变更备份及独立恢复命令由 CLI 输出。旧 `knowledge-learning` 项目仍按下述显式升级流程处理。
 
 旧名称 `knowledge-learning` 已停用，只提示新入口，不作为别名执行。已识别的旧项目不带 `--force` 时保持原样；显式升级先备份将覆盖的模板及将停用的旧规则，再安装 Tutor。教材、笔记、图源、PDF、`LEARNING_RECORD.md` 和自定义文件留在原位。备份在 `.vibe-tool/backups/tutor/<唯一ID>/`，安装输出可直接运行的 `python -B <备份目录>/restore.py`；恢复前核验备份和变更，升级后自行修改过的模板默认保留并提示，不静默覆盖。
 
@@ -33,7 +45,27 @@ vibe update manifest tutor "/path/to/installed tutor project"
 | 记一下，这是我的原话…… | 原文与助手整理分开保存 |
 | 导出 PDF | 转换选定笔记，保留原件，不附带个人日志 |
 
-入口详见 `CLAUDE.md`。九个可选指令见安装后的 `.cursor/commands/COMMANDS.md`；普通对话无需记命令。`/learn --plan`、`/exam --paper`、`--export pdf` 是助手参数，不是 vibe CLI 参数。
+九个可选指令见项目内的 `.cursor/commands/COMMANDS.md`；这是指令参考，不代表宿主已注册斜杠命令。普通对话无需记命令。`/learn --plan`、`/exam --paper`、`--export pdf` 是助手参数，不是 vibe CLI 参数。
+
+## 高中难题：先找入口，再补卡点
+
+数学或物理题可以直接发文字、题图和已有尝试，也可以说“我一点思路都没有”。Tutor 会从题目条件找第一步；需要时用一个小问题定位可能缺的前置知识，解释后回到原题。想直接看完整过程就说“完整讲解”；想练手就说“先给提示”。时间有限时先抓当前题目的关键关系，再按需看条件变化后的变式，不默认安排刷题或课表。
+
+可以直接说：“把投影是怎么来的做成动画，用普通话讲，再给我一页考卷式解答。”Tutor 会把视频和答卷分开交付。看不懂时说“00:30 那一步，只给提示”，下次说“继续”就从待答处接着学，不必重看整题。
+
+[打开三棱柱交互示例](references/examples/prism-lab.html)（离线、无声、含完整解答）。点第 4 步再播放，看动点怎样从 B 走到投影点 C。拖动图形会暂停，点“为什么？”可看依据，也可以先试答。勾选“关键处停一下”后，播放器会在三个关键步骤等你。
+
+[视频讲题与续学](references/video-narration.md)介绍制作和检查方法。安装带分镜示例和定位工具，定位不需模型；视频渲染、PDF 和可选离线中文配音需要本机另备相应工具与模型。
+
+[高中难题辅导规则](references/high-school-problem-solving.md) · [可拖动的二次函数示例](references/examples/quadratic-explorer.html)（自拟练习，打开本地 HTML；不是高考真题）。实际备考以所用试卷或已核验的地区、年份要求为准。
+
+## 讲解和画面如何验收
+
+Tutor 交付前先独立验算，再核对成品。例如传送带上的物块与带面同速时，两者在同一段时间内应移动相同距离，还要各自符合画面标尺。算式正确、视频能播放，都不足以说明动画正确。发现错误先修复复测，未核验的部分默认不发链接或附件。
+
+交互页要在真实浏览器里分别播放、拖动、用键盘和快捷按钮到达同一事件。比如滑块恰好在板端共速，时间条拖到底与点“结束”都应显示共速、摩擦力为零。还要核对临界前、当刻、后的变化，不能只比屏幕上舍入后的秒数。
+
+[学科正确性验收](references/subject-accuracy.md)列出数学、物理检查方法和测量工具。安装后可运行 `python3 scripts/check_subject.py references/examples/subject-observations.json` 试验五组样例；这是助手的核验工具，学生不必运行。
 
 ## 底层学习框架
 
@@ -78,4 +110,4 @@ python3 scripts/render_workflow.py --source references/workflow.json --output re
 
 ## 验证
 
-安装与资源契约测试在仓库 `tools/vibe_tool/tests/`；真实会话验收案例在本 manifest 的 `evaluations/README.md`。静态检查不等于教学效果通过，PDF 成品需检查文字、图片与实际页面。
+在模板源码仓库中，安装与资源契约测试位于 `tools/vibe_tool/tests/`，会话验收案例位于 `manifests/tutor/evaluations/README.md` 和 `manifests/tutor/evaluations/high-school-cases.md`（仅随源码仓库提供）。静态检查不等于教学效果通过，PDF 成品需检查文字、图片与实际页面。

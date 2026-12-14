@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>改变参数，看二次方程的实数根</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans CJK SC",sans-serif;color:#18314c;background:#f3f7fa;line-height:1.6}
+*{box-sizing:border-box} body{margin:0;padding:24px} main{max-width:1000px;margin:auto}
+.eyebrow{color:#176e75;font-size:.85rem;font-weight:700;letter-spacing:.07em}
+h1{margin:.15rem 0 .4rem;line-height:1.25;font-size:clamp(1.55rem,3vw,2.25rem)}
+.intro{max-width:70ch;margin:0 0 1rem} .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:16px}
+.card{background:white;border:1px solid #d7e4e9;border-radius:14px;padding:18px;box-shadow:0 4px 15px #173b4a0b}
+svg{display:block;width:100%;height:auto;background:#fbfdff;border-radius:8px}.axis{stroke:#758999;stroke-width:1.5}.gridline{stroke:#e4edf0;stroke-width:1}
+.curve{stroke:#167f86;stroke-width:3;fill:none} .root{fill:#d45525;stroke:#fff;stroke-width:2}.vertex{fill:#8258a3;stroke:#fff;stroke-width:2}
+.tick{fill:#526b78;font-size:13px} .legend{font-size:.9rem;color:#496271}
+label{font-weight:700;display:block;margin-top:.3rem}input[type=range]{width:100%;accent-color:#147c83}
+output{font-weight:800;color:#126b72;font-variant-numeric:tabular-nums}
+.status{background:#eaf6f4;border-left:4px solid #16827f;padding:10px 12px;margin:.8rem 0;border-radius:4px}
+:focus-visible{outline:3px solid #d98929;outline-offset:3px} details{margin-top:1rem}summary{cursor:pointer;font-weight:700}
+.note{font-size:.88rem;color:#526b78;margin-top:1rem} @media(max-width:700px){body{padding:14px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">自拟示例 · 无需联网</div>
+<h1>拖动参数，看方程的实数根</h1>
+<p class="intro">研究 <strong>x² − 2ax + 1 = 0</strong>：它有几个实数根？观察对应图像与横轴相交的次数。先自己猜，再拖动下方滑块或用键盘方向键改变 a。</p>
+<div class="grid">
+<section class="card" aria-labelledby="graph-title">
+<h2 id="graph-title">图像：y = x² − 2ax + 1</h2>
+<svg id="graph" viewBox="0 0 600 440" role="img" aria-labelledby="graph-name graph-description">
+<title id="graph-name">二次函数及其与 x 轴的交点</title>
+<desc id="graph-description">图像随参数 a 改变。交点数与实数根个数相同。</desc>
+<g id="gridlines"></g><line class="axis" x1="40" y1="270" x2="560" y2="270"></line>
+<line class="axis" x1="300" y1="30" x2="300" y2="420"></line>
+<text class="tick" x="563" y="275">x</text><text class="tick" x="282" y="22">y</text>
+<path id="curve" class="curve"></path><g id="roots"></g><circle id="vertex" class="vertex" r="5"></circle>
+</svg>
+<p class="legend">青色：函数图像　橙点：横轴交点　紫点：顶点。图像按坐标绘制；超出显示范围的部分未画出。</p>
+</section>
+<section class="card">
+<h2>动手试一试</h2>
+<label for="parameter">参数 a：<output id="value" for="parameter">1</output></label>
+<input id="parameter" type="range" min="-2" max="2" step="0.1" value="1" aria-describedby="slider-description">
+<p id="slider-description">范围 −2 至 2，步长 0.1；可使用方向键。试试 a = 0、1、2。</p>
+<div class="status" id="summary" role="status" aria-live="polite"></div>
+<p><strong>不变：</strong>曲线始终开口向上，均经过点 (0, 1)。<br><strong>变化：</strong>顶点位置、与横轴的交点个数可能变化。</p>
+<details id="help"><summary>不明白“实数根”或“交点”？</summary>
+<p>实数根是让方程左边等于 0 的实数 x。函数图上 y = 0 的点在横轴上，因此横轴交点的 x 坐标就是方程的实数根。</p></details>
+<details><summary>想看判断依据</summary>
+<p>判别式 Δ = (−2a)² − 4 = 4(a² − 1)。Δ &gt; 0 有两个实数根；Δ = 0 有一个实数根（重根）；Δ &lt; 0 没有实数根。临界值 a = −1 和 a = 1。</p></details>
+<p class="note">这是助手自拟的参数演示，不是已核验的考试真题。先尝试观察，再按需展开说明。</p>
+</section>
+</div>
+<noscript>该互动图需要启用浏览器 JavaScript；你仍可用 Δ = 4(a² − 1) 比较 a = 0、1、2 的三种情况。</noscript>
+</main>
+<script>
+"use strict";
+const NS = "http://www.w3.org/2000/svg";
+const el = id => document.getElementById(id);
+const sx = x => 300 + x * 65;
+const sy = y => 270 - y * 30;
+function svgEl(name, attrs) {
+  const n = document.createElementNS(NS, name);
+  for (const [key, value] of Object.entries(attrs)) n.setAttribute(key, String(value));
+  return n;
+}
+for (let x = -4; x <= 4; x++) {
+  el("gridlines").appendChild(svgEl("line", {x1:sx(x), y1:30, x2:sx(x), y2:420, class:"gridline"}));
+  const label = svgEl("text", {x:sx(x)+3, y:288, class:"tick"});
+  label.textContent = x;
+  el("gridlines").appendChild(label);
+}
+for (let y = -4; y <= 8; y += 2) {
+  el("gridlines").appendChild(svgEl("line", {x1:40, y1:sy(y), x2:560, y2:sy(y), class:"gridline"}));
+  if (y !== 0) {
+    const label = svgEl("text", {x:306, y:sy(y)-4, class:"tick"});
+    label.textContent = y;
+    el("gridlines").appendChild(label);
+  }
+}
+function format(n) { return String(Math.round(n * 100) / 100).replace("-", "−"); }
+function render() {
+  const a = Number(el("parameter").value);
+  const d = 4 * (a*a - 1);
+  el("value").value = format(a);
+  el("value").textContent = format(a);
+  let path = "";
+  for (let i = 0; i <= 200; i++) {
+    const x = -4 + i*8/200, y = x*x - 2*a*x + 1;
+    path += (i ? " L " : "M ") + sx(x).toFixed(2) + " " + sy(y).toFixed(2);
+  }
+  el("curve").setAttribute("d", path);
+  el("vertex").setAttribute("cx", sx(a));
+  el("vertex").setAttribute("cy", sy(1-a*a));
+  el("roots").replaceChildren();
+  const count = Math.abs(d) < 1e-9 ? 1 : (d > 0 ? 2 : 0);
+  if (count) {
+    const offset = Math.sqrt(Math.max(0, a*a - 1));
+    const roots = count === 1 ? [a] : [a-offset, a+offset];
+    for (const x of roots) el("roots").appendChild(svgEl("circle", {cx:sx(x), cy:sy(0), r:6, class:"root"}));
+  }
+  const rootText = count === 0 ? "没有实数根" : count === 1 ? "一个实数根（重根）" : "两个实数根";
+  el("summary").textContent = "a = " + format(a) + "；Δ = " + format(d) + "；" + rootText + "。顶点为 (" + format(a) + ", " + format(1-a*a) + ")。";
+  el("graph-description").textContent = "a = " + format(a) + "，" + rootText + "。图像与横轴有 " + count + " 个交点。";
+}
+el("parameter").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
