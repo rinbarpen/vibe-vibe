@@ -170,7 +170,7 @@ Skill updates replace the entire installed directory, including any custom files
 
 Manifest updates overwrite only template-generated instructions, rules, commands, agents, platform configuration, and tool resources. Business files, research outputs, README, CONTRIBUTING, VERSION, CHANGELOG, run records, and initial outline/note indices are preserved.
 
-Only the `vibe-coding` Manifest treats `MANIFEST.md` as an updatable instruction resource; output ledgers with the same name in other templates remain unchanged. Updates neither remove old configuration files that disappeared from the template nor replace entire project resource directories.
+Only the `vibe-coding` Manifest treats `VIBE.md` as an updatable instruction resource; output ledgers with the same name in other templates remain unchanged. Updates neither remove old configuration files that disappeared from the template nor replace entire project resource directories.
 
 Required Skills are synced only when already installed. Missing dependencies are reported without installation; unrelated Skills remain untouched.
 

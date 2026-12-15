@@ -208,7 +208,7 @@ def install(target, scenario, force):
     writes = {rel: src for rel, src in copies.items() if force or not exists(root / rel)}
     # Generated data is initialized only once, including on --force.
     generated = {"notes/_index.md": INDEX.encode("utf-8"),
-                 "MANIFEST.md": (source / "MANIFEST.md").read_bytes()}
+                 "VIBE.md": (source / "VIBE.md").read_bytes()}
     generated.update({rel + "/.gitkeep": b"" for rel in PROJECT_DIRS
                       if rel.startswith(("materials/", "flashcards/"))})
     generated = {rel: content for rel, content in generated.items() if not exists(root / rel)}

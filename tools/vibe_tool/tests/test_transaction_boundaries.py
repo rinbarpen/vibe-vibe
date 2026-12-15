@@ -39,7 +39,7 @@ def test_directory_to_leaf_link_conflict_is_preflighted(tmp_path: Path) -> None:
     (target / "CLAUDE.md").mkdir(parents=True)
     (target / "CLAUDE.md/valuable.txt").write_text("project content")
     source = tmp_path / "new-link"
-    source.symlink_to("MANIFEST.md")
+    source.symlink_to("VIBE.md")
     assert transaction.apply_update(
         target, [transaction.Change(Path("CLAUDE.md"), source)], label="conflict",
     ) == 1

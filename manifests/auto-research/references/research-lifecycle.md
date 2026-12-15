@@ -24,4 +24,4 @@
 
 写作继续遵循 research → outline → plan-writing → validate → resolve → render-plan → approval-gates → write → review → revise；writer 只接收 resolved node。见 [Writing Plan](../writing/README.md)。
 
-论文各版本使用 paper-version-manager；生命周期 Git 管理包括规划、失败日志、评审、投稿、返修和录用。每次产物登记 MANIFEST.md，关联阶段 checkpoint。
+论文各版本使用 paper-version-manager；生命周期 Git 管理包括规划、失败日志、评审、投稿、返修和录用。每次产物登记 VIBE.md，关联阶段 checkpoint。

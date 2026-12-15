@@ -11,7 +11,7 @@
 | long-task.json | 章节、图表、补充项、依赖及当前检查点 |
 | archives/revisions/ | 不可复用 ID 的版本快照、内容寻址对象与修订恢复记录 |
 
-首次需要引用管理时，将 [空引用登记表](../templates/references.json) 保存为项目根 references.json。旧项目没有此文件时仍保留原有行为；加入空表不会无故使所有旧章节失效。修订请求可使用 [修订记录模板](../templates/revision-request.md)。产物有效版本仍追加到 MANIFEST.md，不在这里另建成果清单。
+首次需要引用管理时，将 [空引用登记表](../templates/references.json) 保存为项目根 references.json。旧项目没有此文件时仍保留原有行为；加入空表不会无故使所有旧章节失效。修订请求可使用 [修订记录模板](../templates/revision-request.md)。产物有效版本仍追加到 VIBE.md，不在这里另建成果清单。
 
 ## 用户上传的资料如何进入项目
 

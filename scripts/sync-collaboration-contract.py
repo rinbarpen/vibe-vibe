@@ -29,14 +29,14 @@ def targets(root: Path) -> list[Path]:
             # On Windows Git may materialize the two tracked symlinks as
             # files containing their target name rather than actual links.
             if (manifest.name == 'vibe-coding' and name in ('AGENTS.md', 'CLAUDE.md')
-                    and not path.is_symlink() and path.read_text(encoding='utf-8').strip() == 'MANIFEST.md'):
+                    and not path.is_symlink() and path.read_text(encoding='utf-8').strip() == 'VIBE.md'):
                 continue
             files.append(path)
-        # The vibe-coding installers use MANIFEST.md as the generated root entry.
+        # The vibe-coding installers use VIBE.md as the generated root entry.
         if manifest.name == 'vibe-coding':
-            source = manifest.path / 'MANIFEST.md'
+            source = manifest.path / 'VIBE.md'
             if not source.is_file():
-                raise ValueError('vibe-coding installer source MANIFEST.md is missing')
+                raise ValueError('vibe-coding installer source VIBE.md is missing')
             files.append(source)
     # Several entries may be symlinks to one canonical file. Preserve those
     # links and update the in-repository target only once.

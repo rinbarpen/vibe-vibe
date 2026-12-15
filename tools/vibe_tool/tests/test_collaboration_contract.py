@@ -91,7 +91,7 @@ class CollaborationContractTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         for manifest in discover_manifests(ROOT / 'manifests'):
             with self.subTest(manifest=manifest.name):
-                entry = (manifest.path / 'MANIFEST.md' if manifest.name == 'vibe-coding' else
+                entry = (manifest.path / 'VIBE.md' if manifest.name == 'vibe-coding' else
                          next(manifest.path / name for name in ('AGENTS.md', 'CLAUDE.md', 'PROJECT_RULES.md')
                               if (manifest.path / name).is_file()))
                 self.assertIn(CONTRACT, entry.read_text(encoding='utf-8'))

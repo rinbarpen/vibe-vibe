@@ -117,7 +117,7 @@ def test_existing_package_version_and_conflict_preflight(tmp_path: Path) -> None
     assert bad.returncode != 0
     assert "conflicting package versions" in bad.stderr
     assert not (other / "VERSION").exists()
-    assert not (other / "MANIFEST.md").exists()
+    assert not (other / "VIBE.md").exists()
     java = tmp_path / "java"
     java.mkdir()
     (java / "pom.xml").write_text('<project xmlns="http://maven.apache.org/POM/4.0.0"><version>3.2.1</version></project>')

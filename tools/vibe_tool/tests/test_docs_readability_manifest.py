@@ -113,7 +113,7 @@ def check_installed_docs(target):
                "--output", target / ASSETS[3], "--check"]
     ok(run(command, cwd=target))
     assert snapshot(target) == before
-    assert "readme-guide.md" in (target / "MANIFEST.md").read_text()
+    assert "readme-guide.md" in (target / "VIBE.md").read_text()
 
 
 @pytest.mark.parametrize("operation", ["init", "add"])

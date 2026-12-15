@@ -16,7 +16,7 @@ from reference_tools import atomic, commit, json_bytes, load, project
 
 
 def managed_files(root, bid, plan, refs):
-    paths = {"bid.json", "long-task.json", "references.json", "brief.md", "MANIFEST.md"}
+    paths = {"bid.json", "long-task.json", "references.json", "brief.md", "VIBE.md"}
     originals = {s["path"] for s in bid["sources"] if s["path"]}
     paths.update(originals)
     paths.update(plan.get("context_paths", []))
@@ -247,7 +247,7 @@ def current_record(root, fallback=None):
         # Recovery still works when a user is halfway through editing JSON.
         files, missing = {}, []
         scope = dict(fallback["files"])
-        for relative in ("bid.json", "long-task.json", "references.json", "brief.md", "MANIFEST.md"):
+        for relative in ("bid.json", "long-task.json", "references.json", "brief.md", "VIBE.md"):
             scope.setdefault(relative, {"role": "working"})
         for relative, entry in scope.items():
             p = local_path(root, relative)

@@ -23,7 +23,7 @@ setup 不需要 Bash。安装后用 `vibe project list` 查看登记名，再通
 
 `mine/` 子技能分工：`z-writing` 负责大纲与章节写作，`z-humanizer` 按需做学术语域润色，`omnidraw` 负责按结构、流程和实际交付约束路由图示。它们的子资源随对应 skill 复制；所选外部工具或 MCP 仍需按任务检查。
 
-借鉴 auto-research：按需直觉成题、核对原始文献与新颖性、按章节维护轻量写作计划、按证据审查并局部返工；不继承论文投稿或实验执行的专用门槛。章节计划写入 `outline/skeleton.md`，产物仍只登记在 `MANIFEST.md`。
+借鉴 auto-research：按需直觉成题、核对原始文献与新颖性、按章节维护轻量写作计划、按证据审查并局部返工；不继承论文投稿或实验执行的专用门槛。章节计划写入 `outline/skeleton.md`，产物仍只登记在 `VIBE.md`。
 
 [工作流图](references/workflow.svg) · [可编辑源](references/workflow.json)
 
@@ -50,7 +50,7 @@ LibreOffice 有 Windows 和 macOS 版本，但不是这两个系统的预装前�
 
 ## 多模板和 LaTeX 输出
 
-[六类基金框架目录](templates/families/catalog.md) 涵盖国自然、国社科、教育部人文社科、国家重点研发、省市科技和省市社科；均为规划框架，不是官方申请书。每项申请需核对当年官方指南、系统和原件；不同申请保存在各自目录，重要记录追加到 `MANIFEST.md`。
+[六类基金框架目录](templates/families/catalog.md) 涵盖国自然、国社科、教育部人文社科、国家重点研发、省市科技和省市社科；均为规划框架，不是官方申请书。每项申请需核对当年官方指南、系统和原件；不同申请保存在各自目录，重要记录追加到 `VIBE.md`。
 
 以官方 DOCX 模板或现有文档的工作副本为基准，完成正文、图表、字段及版式，再由该 DOCX 导出 PDF 并逐页对照。可选 [LaTeX 工作稿](templates/latex/README.md) 先转换为 DOCX 候选；处理模板、引用宏和排版后再从 DOCX 导出最终 PDF，LaTeX 直接生成的 PDF 仅供参考。[DOCX 字体与排版验收](references/docx-layout.md) 说明纸张、字体、段落、表格和文本框间距的检查。没有指定 LibreOffice 作为必需软件。
 

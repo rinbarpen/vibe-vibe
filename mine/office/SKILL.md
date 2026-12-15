@@ -39,7 +39,7 @@ description: "制作、编辑与验收 Word、Excel、PowerPoint、PDF 办公文
 - 宏源码、项目保留与实际应用编译/执行分别验收。宏或新增图表的决定沿用已有明确范围；未决时继续独立工作，不把文件存在当成运行成功。详见 [Excel](xlsx/references/charts-and-macros.md) 与 [PPTX](pptx/CLAUDE.md)。
 - 重新打开最终文件，核对内容、数据与原生特性，再实际查看全部页面；XLSX 核对全部表的数据/公式和约定打印视图。修订后更新哈希、检查和预览。
 - 创建/修改交付文件后取得独立 QA；可用角色源为 [Claude](agents/claude/) / [Codex](agents/codex/)，只选择本次角色。独立上下文不可用时记录该门 pending，不把制作人自检冒充独立 QA。只读提取使用轻量来源核对。
-- 输出 `draft` / `pending` / `passed`、路径/哈希、实际命令与退出状态、检查与覆盖证据和剩余项。只依据当前最终版本；项目已有 `MANIFEST.md` 时追加登记，不另造重复账本。
+- 输出 `draft` / `pending` / `passed`、路径/哈希、实际命令与退出状态、检查与覆盖证据和剩余项。只依据当前最终版本；项目已有 `VIBE.md` 时追加登记，不另造重复账本。
 
 ## 随包工具
 

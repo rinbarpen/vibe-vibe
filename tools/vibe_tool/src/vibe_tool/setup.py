@@ -22,7 +22,7 @@ from .transaction import Change, apply_update, ensure_separate
 
 STATE = '.vibe-setup.json'
 AGENTS = ('generic', 'codex', 'claude', 'both')
-PROTECTED_NAMES = {'README.md', 'MANIFEST.md', 'VERSION', 'CHANGELOG.md', '.gitignore', '.editorconfig', 'CONTRIBUTING.md'}
+PROTECTED_NAMES = {'README.md', 'VIBE.md', 'VERSION', 'CHANGELOG.md', '.gitignore', '.editorconfig', 'CONTRIBUTING.md'}
 
 
 def digest(path):
@@ -168,22 +168,22 @@ def setup(source_root, name, target, *, agent='both', dry_run=False, skills=(), 
         # A Vibe Coding MANIFEST is executable guidance, not an output ledger.
         # Preserve a user's root ledger and point the imported contract at its
         # own version when those roles collide.
-        root_manifest = stage / 'MANIFEST.md'
-        old_manifest = target / 'MANIFEST.md'
-        if name == 'vibe-coding' and old_manifest.is_file() and root_manifest.is_file() and old_manifest.read_bytes() != root_manifest.read_bytes() and state['files'].get('MANIFEST.md', {}).get('owner') != name:
-            alternate = f'MANIFEST.vibe-{name}.md'
+        root_manifest = stage / 'VIBE.md'
+        old_manifest = target / 'VIBE.md'
+        if name == 'vibe-coding' and old_manifest.is_file() and root_manifest.is_file() and old_manifest.read_bytes() != root_manifest.read_bytes() and state['files'].get('VIBE.md', {}).get('owner') != name:
+            alternate = f'VIBE.vibe-{name}.md'
             shutil.copy2(root_manifest, stage / alternate)
             root_manifest.unlink()
             for host in ('AGENTS', 'CLAUDE'):
                 p = stage / f'{host}.vibe-{name}.md'
                 if p.is_file():
-                    p.write_text(p.read_text(encoding='utf-8').replace('MANIFEST.md', alternate), encoding='utf-8')
+                    p.write_text(p.read_text(encoding='utf-8').replace('VIBE.md', alternate), encoding='utf-8')
         # Fresh native ledgers must not claim preserved or imported root files.
         for relative in ('.unity-game/install.json', '.game-design/install.json'):
             p = stage / relative
             if p.is_file():
                 data = json.loads(p.read_text(encoding='utf-8'))
-                for key in ('AGENTS.md', 'CLAUDE.md', 'MANIFEST.md', 'README.md'):
+                for key in ('AGENTS.md', 'CLAUDE.md', 'VIBE.md', 'README.md'):
                     data.get('files', {}).pop(key, None)
                 p.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
         entry = dict(agent=agent, options=options, skills=list(dependencies), source=f'manifests/{name}')

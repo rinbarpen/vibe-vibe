@@ -101,7 +101,7 @@ Writing Plan 阶段自动排齐动机图、方法总览、数据图、可视化�
 
 1. 使用 `mine/export-paper-zip "path" --mode submission --venue <venue>` 导出投稿 ZIP
 2. 或使用 `mine/export-paper-zip "path" --mode bundle --include <files...>` 自定义打包
-3. 产出：`paper-submission_<venue>_YYYYMMDD.zip` + 记录到 [`MANIFEST.md`](MANIFEST.md)
+3. 产出：`paper-submission_<venue>_YYYYMMDD.zip` + 记录到 [`VIBE.md`](VIBE.md)
 
 ## Idea 验证与迭代保真
 
@@ -131,7 +131,7 @@ Writing Plan 阶段自动排齐动机图、方法总览、数据图、可视化�
 
 ## 产物登记
 
-所有产物登记规则、唯一账本与表格格式见 [`MANIFEST.md`](MANIFEST.md)。本文件不维护重复的清单协议。
+所有产物登记规则、唯一账本与表格格式见 [`VIBE.md`](VIBE.md)。本文件不维护重复的清单协议。
 
 - 阶段值：`idea-discovery` / `implementation` / `review` / `paper` / `version`
 - 文件版本化：带时间戳副本 + 固定名称最新副本并存；使用 `mine/paper-version-manager` 管理论文版本历史

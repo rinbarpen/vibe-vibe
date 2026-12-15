@@ -37,7 +37,7 @@ def test_render_every_manifest_never_writes_project(tmp_path: Path, name: str) -
     target.mkdir()
     for relative, value in {
         "CLAUDE.md": "project customized instructions",
-        "MANIFEST.md": "project output ledger",
+        "VIBE.md": "project output ledger",
         "README.md": "project documentation",
         "VERSION": "8.4.2",
         "CHANGELOG.md": "project history",
@@ -59,7 +59,7 @@ def test_render_every_manifest_never_writes_project(tmp_path: Path, name: str) -
     assert all((stage / path).is_file() or (stage / path).is_symlink() for path in paths)
     assert Path("CLAUDE.md") in paths
     assert Path("AGENTS.md") in paths
-    assert (Path("MANIFEST.md") in paths) == (name == "vibe-coding")
+    assert (Path("VIBE.md") in paths) == (name == "vibe-coding")
     # rules/<manifest>/ is a managed static bundle, not project documentation.
     # Its supporting README files are updateable; project-owned files remain protected.
     assert not any(path.name in {"README.md", "CONTRIBUTING.md", "VERSION", "CHANGELOG.md", ".gitkeep"}
@@ -92,7 +92,7 @@ def test_vibe_provider_args_and_real_target_references(tmp_path: Path, provider:
     assert (Path(".gitea/ISSUE_TEMPLATE/bug-report.md") in paths) == (provider == "gitea")
     assert Path("references/gitea-guide.md") in paths
     assert (stage / "CLAUDE.md").is_symlink()
-    assert os.readlink(stage / "CLAUDE.md") == "MANIFEST.md"
+    assert os.readlink(stage / "CLAUDE.md") == "VIBE.md"
     assert (stage / "AGENTS.md").is_symlink()
     assert Path("scripts/version_guard.py") in paths
     assert Path(".editorconfig") in paths

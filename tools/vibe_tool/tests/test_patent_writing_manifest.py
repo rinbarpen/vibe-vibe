@@ -96,7 +96,7 @@ class PatentWritingTests(unittest.TestCase):
         self.assertEqual(rule['source'], 'scenarios/patent/rules/patent.md')
         self.assertIs(rule['always'], True)
         self.assertFalse((self.target / '.cursor').exists())
-        self.assertFalse((self.target / 'MANIFEST.md').exists())  # Business state is created at task start.
+        self.assertFalse((self.target / 'VIBE.md').exists())  # Business state is created at task start.
         for base in (self.target, self.target / 'rules/writing'):
             before = snapshot(base)
             result = self.render(base, '--check')
@@ -156,7 +156,7 @@ class PatentWritingTests(unittest.TestCase):
     def test_existing_content_ledger_and_noop_are_preserved(self):
         self.target.mkdir()
         originals = {'AGENTS.md': 'Existing project constraints\n', 'README.md': 'User README',
-                     'MANIFEST.md': 'User output ledger', 'drafts/说明书.html': 'User draft'}
+                     'VIBE.md': 'User output ledger', 'drafts/说明书.html': 'User draft'}
         for name, text in originals.items():
             p = self.target / name; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(text)
         self.assertEqual(self.install(), 0)
@@ -258,7 +258,7 @@ class PatentWritingTests(unittest.TestCase):
 
     def test_project_refresh_and_standalone_rollback_preserve_business_data(self):
         self.assertEqual(self.install(agent='both'), 0)
-        ledger = self.target / 'MANIFEST.md'; ledger.write_text('Live business ledger\n')
+        ledger = self.target / 'VIBE.md'; ledger.write_text('Live business ledger\n')
         draft = self.target / 'drafts/v1/说明书.html'
         draft.parent.mkdir(parents=True); draft.write_text('Live draft\n')
         before = snapshot(self.target)

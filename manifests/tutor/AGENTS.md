@@ -1,6 +1,6 @@
 # Agent Instructions for Tutor Manifest
 
-> 重要产物的唯一登记账本是项目根目录 [`MANIFEST.md`](MANIFEST.md)，只追加路径与状态。学习记录与笔记正文仍保存在各自文件，不在指令文档中复制清单。
+> 重要产物的唯一登记账本是项目根目录 [`VIBE.md`](VIBE.md)，只追加路径与状态。学习记录与笔记正文仍保存在各自文件，不在指令文档中复制清单。
 
 ## Role and Interaction
 

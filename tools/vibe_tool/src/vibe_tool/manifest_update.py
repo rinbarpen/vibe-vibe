@@ -129,7 +129,7 @@ def _copy_resource(source: Path, destination: Path) -> None:
 
 def _render_generic(manifest: ManifestInfo, stage: Path, target: Path) -> None:
     source = manifest.path
-    for filename in ("CLAUDE.md", "AGENTS.md", "MANIFEST.md", ".cursorrules",
+    for filename in ("CLAUDE.md", "AGENTS.md", "VIBE.md", ".cursorrules",
                      "README.md", "CONTRIBUTING.md"):
         path = source / filename
         if path.is_file() or path.is_symlink():
@@ -219,7 +219,7 @@ def _is_resource(name: str, relative: Path, options: dict[str, str]) -> bool:
         if relative.as_posix() in VIBE_WORKFLOW_ASSETS:
             return True
         if relative.as_posix() in {
-            "MANIFEST.md", ".editorconfig", ".gitignore", "scripts/version_guard.py",
+            "VIBE.md", ".editorconfig", ".gitignore", "scripts/version_guard.py",
             "references/codegraph-workflow.json", "references/codegraph-workflow.svg",
             "scripts/render_codegraph_workflow.py",
             "references/ui-usability.md", "references/ui-usability-workflow.json",

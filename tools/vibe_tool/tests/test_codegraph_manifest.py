@@ -29,7 +29,7 @@ ASSETS = (
     "scripts/render_codegraph_workflow.py",
 )
 INSTRUCTIONS = (
-    "MANIFEST.md", ".cursorrules", "rules/vibe-coding-core.mdc",
+    "VIBE.md", ".cursorrules", "rules/vibe-coding-core.mdc",
     ".claude/agents/explore.md", ".codex/agents/explore.toml",
 )
 
@@ -95,11 +95,11 @@ def test_explore_agents_have_identical_behavior_and_keep_shell_access():
     assert "Do not modify files" in claude
     for name in ("AGENTS.md", "CLAUDE.md"):
         assert (MANIFEST / name).is_symlink()
-        assert os.readlink(MANIFEST / name) == "MANIFEST.md"
+        assert os.readlink(MANIFEST / name) == "VIBE.md"
 
 
 def test_examples_use_verified_cli_interfaces_and_preserve_test_responsibility():
-    text = (MANIFEST / "MANIFEST.md").read_text()
+    text = (MANIFEST / "VIBE.md").read_text()
     for command in ('codegraph explore "', 'codegraph node "', 'codegraph node --file ',
                     'codegraph impact "', 'codegraph affected '):
         assert command in text
@@ -120,7 +120,7 @@ def render(root, *, check=False, output=None):
 def assert_portable_resources(root):
     for name in ASSETS:
         assert (root / name).read_bytes() == (MANIFEST / name).read_bytes(), name
-    for name in ("MANIFEST.md", "README.md"):
+    for name in ("VIBE.md", "README.md"):
         text = (root / name).read_text()
         links = re.findall(r"\]\(([^)#]+codegraph[^)#]*)\)", text)
         assert links
@@ -135,7 +135,7 @@ def assert_portable_resources(root):
     ok(render(root))
     assert (root / ASSETS[1]).read_bytes() == (MANIFEST / ASSETS[1]).read_bytes()
     for name in ("CLAUDE.md", "AGENTS.md"):
-        assert os.readlink(root / name) == "MANIFEST.md"
+        assert os.readlink(root / name) == "VIBE.md"
     assert not (root / ".codegraph").exists()
 
 
@@ -227,7 +227,7 @@ def test_cli_dry_run_does_not_write_assets_or_create_index(repo, tmp_path, opera
 def test_update_distributes_exact_assets_and_restores_modified_and_added_resources(repo, tmp_path):
     target = tmp_path / "update project with spaces"
     ok(cli(repo, "init", "vibe-coding", target, "--provider=git"))
-    (target / "MANIFEST.md").write_text("# Old instructions\n")
+    (target / "VIBE.md").write_text("# Old instructions\n")
     (target / ASSETS[2]).write_text("# Old renderer\n")
     # Legacy project: these resources were not distributed before this feature.
     for relative in ASSETS[:2]:
@@ -242,7 +242,7 @@ def test_update_distributes_exact_assets_and_restores_modified_and_added_resourc
     assert not list((target / ".vibe-tool/backups").glob("*/restore.py"))
     result = cli(repo, "update", "manifest", "vibe-coding", target)
     ok(result)
-    assert (target / "MANIFEST.md").read_bytes() == (MANIFEST / "MANIFEST.md").read_bytes()
+    assert (target / "VIBE.md").read_bytes() == (MANIFEST / "VIBE.md").read_bytes()
     for name in ASSETS:
         assert (target / name).read_bytes() == (MANIFEST / name).read_bytes()
     ok(render(target, check=True))
@@ -298,7 +298,7 @@ def test_scaffold_and_update_never_invoke_codegraph_or_touch_existing_state(repo
     monkeypatch.setenv("PATH", str(binary.parent) + os.pathsep + os.environ["PATH"])
     ok(cli(repo, "add", "manifest", "vibe-coding", target, "--provider=git"))
     ok(cli(repo, "init", "vibe-coding", target, "--provider=git", "--force"))
-    (target / "MANIFEST.md").write_text("# Old instructions\n")
+    (target / "VIBE.md").write_text("# Old instructions\n")
     ok(cli(repo, "update", "manifest", "vibe-coding", target))
     for name, value in protected.items():
         assert (target / name).read_text() == value

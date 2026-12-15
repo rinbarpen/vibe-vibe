@@ -99,7 +99,7 @@ vibe hook add --all /path/to/project
 
 ## Updating installed project resources
 
-`vibe update skill <name> [target]` replaces the whole installed `.agents/skills/<name>` directory, including removing stale files. `vibe update manifest <name> [target]` updates only generated configuration/tool resources, preserving project data, README, VERSION, CHANGELOG, and output ledgers. Only `vibe-coding`'s `MANIFEST.md` is an updatable instruction source. Required Skills are updated only when already installed; unrelated Skills and missing dependencies are left untouched.
+`vibe update skill <name> [target]` replaces the whole installed `.agents/skills/<name>` directory, including removing stale files. `vibe update manifest <name> [target]` updates only generated configuration/tool resources, preserving project data, README, VERSION, CHANGELOG, and output ledgers. Only `vibe-coding`'s `VIBE.md` is an updatable instruction source. Required Skills are updated only when already installed; unrelated Skills and missing dependencies are left untouched.
 
 These commands read local sources without fetching Git. They default to the current directory, accept `-n/--dry-run`, and require one name (no `--all`). Dry-run writes no project state or backups. Add/init retain their existing overwrite policy; direct update overwrites with a backup under `.vibe-tool/backups/<id>/`, including `changes.json`, originals, and standalone `restore.py`. Run the printed `python .../restore.py` command to restore. Application failure automatically rolls back the same transaction, including dependencies and installation records; no-op updates create no backup.
 

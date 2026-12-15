@@ -28,7 +28,7 @@ before or alongside `aris/auto-review-loop`:
    implication; check baseline fairness and ablation isolation.
 5. Produce the requested venue/language format, then prune and verify references.
 6. Save review outputs under the research project's `outputs/` directory and
-   append the result to `MANIFEST.md`.
+   append the result to `VIBE.md`.
 
 ## Fetch, update, and rollback
 

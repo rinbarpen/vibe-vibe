@@ -38,7 +38,7 @@ def _setup_resource(name, relative, state):
         return False
     if text.startswith('outline/') or text == 'notes/_index.md':
         return False
-    if text == 'MANIFEST.md' and name != 'vibe-coding':
+    if text == 'VIBE.md' and name != 'vibe-coding':
         return False
     return True
 
@@ -82,11 +82,11 @@ def _stage_setup_manifest(manifest, target, stage, state, options):
             changes.append(Change(relative, root_stage))
             relative = Path(sidecar)
             # An existing project ledger may have a separate Vibe contract.
-            alternate = f'MANIFEST.vibe-{manifest.name}.md'
+            alternate = f'VIBE.vibe-{manifest.name}.md'
             if alternate in state['files']:
-                file.write_text(file.read_text(encoding='utf-8').replace('MANIFEST.md', alternate), encoding='utf-8')
-        elif relative.as_posix() == 'MANIFEST.md':
-            alternate = f'MANIFEST.vibe-{manifest.name}.md'
+                file.write_text(file.read_text(encoding='utf-8').replace('VIBE.md', alternate), encoding='utf-8')
+        elif relative.as_posix() == 'VIBE.md':
+            alternate = f'VIBE.vibe-{manifest.name}.md'
             if alternate in state['files']:
                 relative = Path(alternate)
         changes.append(Change(relative, file))

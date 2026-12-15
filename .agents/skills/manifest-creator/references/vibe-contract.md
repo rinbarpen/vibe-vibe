@@ -58,7 +58,7 @@ vibe add manifest "$NAME" "$TMP/existing-project"
 
 当前契约要点：
 
-- `vibe update manifest <name> [target]` 从本地源同步受管配置/工具资源，不拉取 Git。保留项目 README、VERSION、CHANGELOG、数据与产物账本；`vibe-coding` 的 `MANIFEST.md` 有专门例外。不要把该例外推广到其他模板。
+- `vibe update manifest <name> [target]` 从本地源同步受管配置/工具资源，不拉取 Git。保留项目 README、VERSION、CHANGELOG、数据与产物账本；`vibe-coding` 的 `VIBE.md` 有专门例外。不要把该例外推广到其他模板。
 - 必需 skills 只更新已安装项，缺失依赖和无关 skills 保留原状；这一行为与 init/add 的依赖安装不同。
 - 生成选项来自 `.vibe-tool/installations.json` 与显式覆盖。旧项目可能需要补齐适用选项，省略与显式空字符串语义不同。
 - 有变更时生成 `.vibe-tool/backups/<id>/changes.json`、原文件和独立 `restore.py`；只读预览和无变更更新不应创建备份。恢复命令使用本次实际打印的路径。

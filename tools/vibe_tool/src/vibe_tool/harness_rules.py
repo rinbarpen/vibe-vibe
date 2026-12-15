@@ -211,8 +211,8 @@ def compile_bundle(manifest, stage, options, *, strip_cursor=True):
         records.append(dict(file='legacy-root.md', source='.cursorrules', always=True,
                             paths_expression='', when='Legacy root project contract', frontmatter_raw=''))
     contract = stage / 'AGENTS.md'
-    if manifest.name == 'vibe-coding' and (stage / 'MANIFEST.md').is_file():
-        contract = stage / 'MANIFEST.md'
+    if manifest.name == 'vibe-coding' and (stage / 'VIBE.md').is_file():
+        contract = stage / 'VIBE.md'
     elif not contract.is_file():
         contract = stage / 'CLAUDE.md'
     if not contract.is_file():

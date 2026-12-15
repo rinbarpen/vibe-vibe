@@ -30,7 +30,7 @@ def installation_files(manifest: Path):
     skill = manifest.parents[1] / "mine" / "office"
     if not (skill / "SKILL.md").is_file():
         raise FileNotFoundError(f"Office capability source missing: {skill / 'SKILL.md'}")
-    for name in ("CLAUDE.md", "AGENTS.md", "README.md", "MANIFEST.md"):
+    for name in ("CLAUDE.md", "AGENTS.md", "README.md", "VIBE.md"):
         source = manifest / name
         if source.is_file():
             yield source, Path(name)
@@ -94,9 +94,9 @@ def main(argv=None) -> int:
             raise NotADirectoryError(str(target))
         for source, relative in installation_files(manifest):
             destination = target / relative
-            if os.path.lexists(destination) and (not args.force or relative == Path("MANIFEST.md")):
+            if os.path.lexists(destination) and (not args.force or relative == Path("VIBE.md")):
                 skipped += 1
-                reason = "project output ledger; preserve history" if relative == Path("MANIFEST.md") else "exists; use --force to replace"
+                reason = "project output ledger; preserve history" if relative == Path("VIBE.md") else "exists; use --force to replace"
                 print(f"  SKIP  {relative} ({reason})")
                 continue
             if args.dry_run:

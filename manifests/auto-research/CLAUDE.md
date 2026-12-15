@@ -171,7 +171,7 @@ aris/figure-spec + aris/paper-illustration：图规格 (JSON) → 确定性 SVG 
 ## Gotchas
 
 - 评审者独立性：评审者必须从原始工件直接评估，执行者不可提前消化或总结
-- 输出登记的唯一账本及追加规则见 [`MANIFEST.md`](MANIFEST.md)；本文件不重复维护清单格式
+- 输出登记的唯一账本及追加规则见 [`VIBE.md`](VIBE.md)；本文件不重复维护清单格式
 - 跨模型协议：建议执行者和评审者使用不同模型家族
 - 文件版本化：每个产出需要带时间戳副本 + 固定名称最新副本
 - 论文版本管理：每次修改后使用 `mine/paper-version-manager` 创建版本快照，v1/v2 为大改、vx.1/vx.2 为小改

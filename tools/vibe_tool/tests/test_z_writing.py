@@ -61,7 +61,7 @@ def test_standalone_writer_materializes_all_real_resources_without_project_chang
     assert {p.name for p in installed.parent.iterdir()} == {"z-writing"}
     assert (target / "AGENTS.md").read_text() == "existing project contract\n"
     assert profile.read_text() == "author-confirmed existing style\n"
-    assert not (target / "MANIFEST.md").exists()
+    assert not (target / "VIBE.md").exists()
     assert not any(p.is_symlink() for p in installed.rglob("*"))
     assert not any(p.name == ".git" for p in installed.rglob("*"))
     for relative in (

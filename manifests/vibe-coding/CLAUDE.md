@@ -1,1 +1,1 @@
-MANIFEST.md
+VIBE.md

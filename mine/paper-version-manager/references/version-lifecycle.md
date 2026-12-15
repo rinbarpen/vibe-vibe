@@ -63,7 +63,7 @@ paper/
 ├── paper.tex          ← Active (working) version
 ├── figures/
 ├── refs.bib
-├── MANIFEST.md
+├── VIBE.md
 └── .versions/
     ├── VERSION        ← Current version string, e.g. "v1.2"
     ├── CHANGELOG.md   ← Historical changelog
@@ -73,7 +73,7 @@ paper/
     └── v2/
 ```
 
-## MANIFEST.md Integration
+## VIBE.md Integration
 
 Each version bump appends a row:
 

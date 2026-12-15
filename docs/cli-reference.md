@@ -158,7 +158,7 @@ vibe add manifest ui-testing ../my-project --scenario=component
 
 Skill 更新会替换整个已安装目录，自定义文件也包含在更新前的备份中。尚未安装时先运行 `vibe add skill <name> [target]`。
 
-Manifest 更新只覆盖模板生成的指令、规则、commands、agents、平台配置和工具资源；保留业务文件、研究成果、README、CONTRIBUTING、VERSION、CHANGELOG、运行记录及初始化大纲/笔记索引。仅 `vibe-coding` 的 `MANIFEST.md` 是更新资源，其他模板的同名产出账本保持原样。不删除新模板已移除的旧配置，也不整体替换项目资源目录。必需 Skills 中只同步已经安装的条目，缺失依赖仅提示，无关 Skills 不变。
+Manifest 更新只覆盖模板生成的指令、规则、commands、agents、平台配置和工具资源；保留业务文件、研究成果、README、CONTRIBUTING、VERSION、CHANGELOG、运行记录及初始化大纲/笔记索引。仅 `vibe-coding` 的 `VIBE.md` 是更新资源，其他模板的同名产出账本保持原样。不删除新模板已移除的旧配置，也不整体替换项目资源目录。必需 Skills 中只同步已经安装的条目，缺失依赖仅提示，无关 Skills 不变。
 
 `init/add` 会在目标项目的 `.vibe-tool/installations.json` 记录来源及适用的生成参数。之后更新默认复用记录，显式选项优先。没有记录的旧项目，需已有至少一项模板资源，首次更新还需明确所有适用参数（命令会列出缺项）；全新项目先使用 `vibe init` 或 `vibe add manifest`。空字符串表示模板默认值或无场景，例如：
 

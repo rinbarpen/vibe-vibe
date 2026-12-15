@@ -18,7 +18,7 @@ mkdir -p draft outline refs assets final rules/fund-proposal/rules rules/fund-pr
 # 2. 复制核心配置文件
 [ ! -f CLAUDE.md ] && cp "$MANIFEST_DIR/CLAUDE.md" CLAUDE.md && echo "Created CLAUDE.md"
 [ ! -f AGENTS.md ] && cp "$MANIFEST_DIR/AGENTS.md" AGENTS.md && echo "Created AGENTS.md"
-[ ! -f MANIFEST.md ] && cp "$MANIFEST_DIR/MANIFEST.md" MANIFEST.md && echo "Created MANIFEST.md"
+[ ! -f VIBE.md ] && cp "$MANIFEST_DIR/VIBE.md" VIBE.md && echo "Created VIBE.md"
 # 普通 Markdown 规则和参考资料：保留用户已有文件。
 [ -e rules/fund-proposal/rules/fund-proposal.md ] || cp "$MANIFEST_DIR/rules/fund-proposal.md" rules/fund-proposal/rules/fund-proposal.md
 for file in "$MANIFEST_DIR"/references/* "$MANIFEST_DIR"/scripts/render_workflow.py; do

@@ -6,7 +6,7 @@ on:
     paths:
       - "paper/**"
       - "figures/**"
-      - "MANIFEST.md"
+      - "VIBE.md"
   workflow_dispatch:
 
 jobs:
@@ -31,17 +31,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check MANIFEST.md
+      - name: Check VIBE.md
         run: |
-          if [ -f MANIFEST.md ]; then
-            HEADER=$(head -1 MANIFEST.md)
+          if [ -f VIBE.md ]; then
+            HEADER=$(head -1 VIBE.md)
             if [ "$HEADER" != "# Research Output Manifest" ]; then
-              echo "✗ MANIFEST.md header mismatch"
+              echo "✗ VIBE.md header mismatch"
               exit 1
             fi
-            echo "✓ MANIFEST.md is valid"
+            echo "✓ VIBE.md is valid"
           else
-            echo "! No MANIFEST.md found (this is ok for new projects)"
+            echo "! No VIBE.md found (this is ok for new projects)"
           fi
 
   verify-paper-compiles:

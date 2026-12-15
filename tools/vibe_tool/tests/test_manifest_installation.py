@@ -247,7 +247,7 @@ class TutorInstallationTests(unittest.TestCase):
         managed = [relative for _, relative in _managed_files()] + [Path(".cursor/scenario.md")]
         for relative in managed:
             (target / relative).write_text(f"local edit: {relative}\n", encoding="utf-8")
-        personal = [Path("MANIFEST.md"), Path("materials/pdf/my textbook.pdf"), Path("references/my notes.md"),
+        personal = [Path("VIBE.md"), Path("materials/pdf/my textbook.pdf"), Path("references/my notes.md"),
                     Path("skills/custom/SKILL.md"), Path(".cursor/commands/custom/COMMAND.md"),
                     Path(".cursor/templates/custom.md"), Path("projects/custom/LEARNING_PATH.md"),
                     Path("projects/custom/LEARNING_RECORD.md"),

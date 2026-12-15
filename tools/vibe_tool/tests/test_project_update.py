@@ -75,7 +75,7 @@ def repo(tmp_path: Path) -> Path:
     for relative, content in {
         "CLAUDE.md": "# Office v1\n",
         "AGENTS.md": "# Agents v1\n",
-        "MANIFEST.md": "# Template ledger\n",
+        "VIBE.md": "# Template ledger\n",
         "README.md": "# Template readme\n",
         "rules/office.mdc": "# Rules v1 {{VIBE_MANIFEST}}\n",
         "commands/review/COMMAND.md": "# Review v1\n",
@@ -216,9 +216,9 @@ def test_skill_source_target_overlap_is_rejected(repo):
 
 def test_manifest_update_only_changes_resources_and_keeps_removed_files(repo, target):
     ok(cli(repo, "add", "manifest", "office", target))
-    for relative in ("README.md", "MANIFEST.md", "CONTRIBUTING.md", "VERSION", "CHANGELOG.md", "notes/_index.md", "PAPER_OUTLINE.md", ".cursor/rules/local.mdc"):
+    for relative in ("README.md", "VIBE.md", "CONTRIBUTING.md", "VERSION", "CHANGELOG.md", "notes/_index.md", "PAPER_OUTLINE.md", ".cursor/rules/local.mdc"):
         write(target / relative, f"user data {relative}\n")
-    preserved = {p: (target / p).read_bytes() for p in ("README.md", "MANIFEST.md", "CONTRIBUTING.md", "VERSION", "CHANGELOG.md", "notes/_index.md", "PAPER_OUTLINE.md", ".cursor/rules/local.mdc", "business.txt")}
+    preserved = {p: (target / p).read_bytes() for p in ("README.md", "VIBE.md", "CONTRIBUTING.md", "VERSION", "CHANGELOG.md", "notes/_index.md", "PAPER_OUTLINE.md", ".cursor/rules/local.mdc", "business.txt")}
     write(repo / "manifests/office/CLAUDE.md", "# Office v2\n")
     write(repo / "manifests/office/.claude/agents/reviewer.md", "# Reviewer v2\n")
     (repo / "manifests/office/rules/office.mdc").unlink()
@@ -326,7 +326,7 @@ def test_every_real_manifest_dry_run_is_isolated(repo, target, name):
         shutil.rmtree(repo / "manifests/office")
     install_real_manifest(repo, name)
     write(target / "CLAUDE.md", "# Project context\n")
-    write(target / "MANIFEST.md", "# Output ledger\n")
+    write(target / "VIBE.md", "# Output ledger\n")
     from vibe_tool.installations import manifest_option_keys
 
     options = {key: "git" if key == "provider" else "" for key in manifest_option_keys(name)}
@@ -416,7 +416,7 @@ def test_transaction_rejects_path_traversal(tmp_path):
 def test_vibe_manifest_provider_update_preserves_release_state_and_uses_real_paths(repo, target, provider, expected):
     install_real_manifest(repo, "vibe-coding")
     write(target / "CLAUDE.md", "# Legacy project\n")
-    write(target / "MANIFEST.md", "# Old instructions\n")
+    write(target / "VIBE.md", "# Old instructions\n")
     write(target / "README.md", "# Project documentation\n")
     write(target / "VERSION", "8.2.1\n")
     write(target / "CHANGELOG.md", "# Project release notes\n")
@@ -427,9 +427,9 @@ def test_vibe_manifest_provider_update_preserves_release_state_and_uses_real_pat
     assert (target / "VERSION").read_text() == "8.2.1\n"
     assert (target / "CHANGELOG.md").read_text() == "# Project release notes\n"
     assert (target / "README.md").read_text() == "# Project documentation\n"
-    assert (target / "MANIFEST.md").read_text() != "# Old instructions\n"
+    assert (target / "VIBE.md").read_text() != "# Old instructions\n"
     assert (target / "CLAUDE.md").is_symlink()
-    assert os.readlink(target / "CLAUDE.md") == "MANIFEST.md"
+    assert os.readlink(target / "CLAUDE.md") == "VIBE.md"
     if expected:
         assert (target / expected).is_file()
     assert (target / ".github").exists() == (provider == "github")

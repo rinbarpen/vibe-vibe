@@ -6029,7 +6029,7 @@
         "camera-ready",
         "proofs",
         "ARCHIVE_INDEX.json",
-        "final MANIFEST.md"
+        "final VIBE.md"
       ],
       "return_to": {
         "proof_error": "acceptance/final",
@@ -6884,7 +6884,7 @@
         "camera-ready",
         "proofs",
         "ARCHIVE_INDEX.json",
-        "final MANIFEST.md"
+        "final VIBE.md"
       ],
       "gates": [
         "通知与最终稿版本对应",

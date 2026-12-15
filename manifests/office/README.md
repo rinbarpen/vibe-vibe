@@ -39,7 +39,7 @@ vibe add skill office "./existing project"
 
 项目中 `office/` 仅含项目说明、简报模板、业务规则与工作流再生成资源；通用指南/工具位于 `.agents/skills/office/`。`skills.txt` 显式声明 Office 和九项配套依赖，缺来源会返回非零。原生 Claude/Codex 角色从 Office Skill 的同一份源安装到宿主目录，单独安装 Skill 不注册这些角色。
 
-[项目简报模板](templates/task-brief.md)。产物仍追加至项目根 MANIFEST.md；不写进已安装技能。
+[项目简报模板](templates/task-brief.md)。产物仍追加至项目根 VIBE.md；不写进已安装技能。
 
 ## 项目工作流
 

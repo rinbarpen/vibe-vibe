@@ -113,7 +113,7 @@ class SetupTests(unittest.TestCase):
     def test_vibe_coding_installs_openui_for_both_hosts(self):
         real = resolve_manifest(ROOT / 'manifests', 'vibe-coding')
         self.assertEqual(real.required_skills.count('openui'), 1)
-        self.assertIn('`openui`', (real.path / 'MANIFEST.md').read_text(encoding='utf-8'))
+        self.assertIn('`openui`', (real.path / 'VIBE.md').read_text(encoding='utf-8'))
         manifest = self.repo / 'manifests/vibe-coding'
         shutil.copytree(real.path, manifest)
         (manifest / 'skills.txt').write_text('openui\n', encoding='utf-8')

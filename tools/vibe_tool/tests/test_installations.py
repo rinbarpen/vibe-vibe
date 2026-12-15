@@ -155,7 +155,7 @@ def test_tutor_upgrade_preserves_legacy_record_readability_and_inferred_scenario
         "source": "manifests/tutor", "options": {"scenario": "course-learning"},
     }}
     assert records["skills"] == legacy["skills"]
-    ledger = target / "MANIFEST.md"
+    ledger = target / "VIBE.md"
     assert ledger.is_file()
     ledger.write_text("# My output ledger\nPreserve actual learning artifacts.\n")
     before = ledger.read_bytes(), ledger.stat().st_mtime_ns

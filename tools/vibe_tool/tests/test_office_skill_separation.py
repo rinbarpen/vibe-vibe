@@ -167,7 +167,7 @@ def test_project_update_and_standalone_restore_preserve_business_data(project_re
     runtime.write_text("local previous runtime\n")
     project_rule = target / "office/rules/office-project.md"
     project_rule.write_text("local previous project rule\n")
-    (target / "MANIFEST.md").write_text("project output history\n")
+    (target / "VIBE.md").write_text("project output history\n")
     (target / "README.md").write_text("project README\n")
     before = snapshot(target)
     cli("update", "manifest", "office", target, "--dry-run")
@@ -175,7 +175,7 @@ def test_project_update_and_standalone_restore_preserve_business_data(project_re
     cli("update", "manifest", "office", target)
     assert runtime.read_bytes() == (repo / "mine/office/rules/quality.md").read_bytes()
     assert project_rule.read_bytes() == (repo / "manifests/office/rules/office-project.md").read_bytes()
-    assert (target / "MANIFEST.md").read_text() == "project output history\n"
+    assert (target / "VIBE.md").read_text() == "project output history\n"
     assert (target / "README.md").read_text() == "project README\n"
     restore = list((target / ".vibe-tool/backups").glob("*/restore.py"))
     assert len(restore) == 1

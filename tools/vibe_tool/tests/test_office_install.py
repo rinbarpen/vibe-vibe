@@ -31,7 +31,7 @@ class OfficeInstallTests(unittest.TestCase):
         self.manifest.mkdir(parents=True)
         (self.repo / "skills").mkdir()
         (self.repo / "mine").mkdir()
-        for filename in ("CLAUDE.md", "AGENTS.md", "README.md", "MANIFEST.md"):
+        for filename in ("CLAUDE.md", "AGENTS.md", "README.md", "VIBE.md"):
             self.write(self.manifest / filename, f"# Office fixture {filename}\nRead office/rules/quality.md.\n")
         self.write(self.skill / "SKILL.md", "---\nname: office\ndescription: fixture\n---\n")
         for fmt in (*FORMATS, "planning"):
@@ -88,7 +88,7 @@ class OfficeInstallTests(unittest.TestCase):
 
     def test_init_installs_resources_skills_rules_and_both_native_agents(self):
         self.assert_ok(self.cli("init", "office", self.target))
-        expected = ["CLAUDE.md", "AGENTS.md", "README.md", "MANIFEST.md", "office/README.md",
+        expected = ["CLAUDE.md", "AGENTS.md", "README.md", "VIBE.md", "office/README.md",
                     ".agents/skills/office/rules/quality.md", "office/rules/office-project.md",
                     ".agents/skills/office/docx/rules/patent.md", ".agents/skills/office/xlsx/scripts/recalc.sh",
                     ".agents/skills/office/scripts/check_dependencies.py",
@@ -124,13 +124,13 @@ class OfficeInstallTests(unittest.TestCase):
         self.write(self.target / ".agents/skills/office/docx/CLAUDE.md", "edited guide")
         self.write(self.target / ".agents/skills/anthropics-skills-docx/SKILL.md", "edited skill")
         self.write(self.target / "office/custom note.txt", "project data")
-        self.write(self.target / "MANIFEST.md", "# Output history\nPreserve prior deliverables.\n")
+        self.write(self.target / "VIBE.md", "# Output history\nPreserve prior deliverables.\n")
         self.assert_ok(self.cli("add", "manifest", "office", self.target, "--force"))
         self.assertEqual((self.target / "CLAUDE.md").read_bytes(), (self.manifest / "CLAUDE.md").read_bytes())
         self.assertEqual((self.target / ".agents/skills/office/docx/CLAUDE.md").read_text(), "# docx guide\n")
         self.assertEqual((self.target / ".agents/skills/anthropics-skills-docx/SKILL.md").read_text(), "# docx\n")
         self.assertEqual((self.target / "office/custom note.txt").read_text(), "project data")
-        self.assertEqual((self.target / "MANIFEST.md").read_text(), "# Output history\nPreserve prior deliverables.\n")
+        self.assertEqual((self.target / "VIBE.md").read_text(), "# Output history\nPreserve prior deliverables.\n")
 
     def test_cli_and_direct_dry_run_do_not_create_or_modify_target(self):
         for run in (lambda: self.cli("init", "office", self.target, "-n"),

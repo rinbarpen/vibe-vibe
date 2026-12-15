@@ -210,9 +210,9 @@ fi
 # ── Zone 2: Core Files ──
 echo ""
 echo "── Zone 2: Core Files ──"
-copy_file "$MANIFEST_DIR/MANIFEST.md"   "$TARGET/MANIFEST.md"
-link_file "MANIFEST.md"                 "$TARGET/CLAUDE.md"
-link_file "MANIFEST.md"                 "$TARGET/AGENTS.md"
+copy_file "$MANIFEST_DIR/VIBE.md"   "$TARGET/VIBE.md"
+link_file "VIBE.md"                 "$TARGET/CLAUDE.md"
+link_file "VIBE.md"                 "$TARGET/AGENTS.md"
 copy_file "$MANIFEST_DIR/README.md"      "$TARGET/README.md"
 copy_file "$MANIFEST_DIR/CONTRIBUTING.md" "$TARGET/CONTRIBUTING.md"
 copy_file "$MANIFEST_DIR/.cursorrules"   "$TARGET/.cursorrules"

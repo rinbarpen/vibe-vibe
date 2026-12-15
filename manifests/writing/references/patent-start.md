@@ -18,7 +18,7 @@ python3 scripts/setup-project.py writing ../patent-project --check
 
 > 按 patent 场景继续。先读取我的技术交底和已有文稿，梳理技术问题、必要技术特征与待补材料；输出专利规划和权利要求支持矩阵，不编造实验数据。已有明确决定直接复用。
 
-需要简报时复制 [交底模板](../templates/patent-brief.md) 到项目的 `brief.md` 并填写；已有材料直接引用，不重新抄录。以项目的 `MANIFEST.md` 为唯一产物账本；开始制作时沿用已有账本，或复制 [账本模板](../templates/patent-ledger.md) 后记录工作路径。配置阶段不创建业务账本，避免将可变状态当作受管资源。阶段验收、人工决定与返工路径见 [执行指南](patent-guide.md)。
+需要简报时复制 [交底模板](../templates/patent-brief.md) 到项目的 `brief.md` 并填写；已有材料直接引用，不重新抄录。以项目的 `VIBE.md` 为唯一产物账本；开始制作时沿用已有账本，或复制 [账本模板](../templates/patent-ledger.md) 后记录工作路径。配置阶段不创建业务账本，避免将可变状态当作受管资源。阶段验收、人工决定与返工路径见 [执行指南](patent-guide.md)。
 
 ## 安装内容与运行条件
 

@@ -130,7 +130,7 @@ def _render_raw(manifest, stage: Path, target: Path, options: dict[str, str]):
     if manifest.has_init_script and name not in LEGACY:
         raise ValueError(f'{name}: add a portable Python renderer before using setup; legacy init is unchanged')
     # Root files and native agent definitions retain the existing source layout.
-    for file in ('CLAUDE.md', 'AGENTS.md', 'PROJECT_RULES.md', 'MANIFEST.md', 'README.md', 'CONTRIBUTING.md', '.cursorrules', '.editorconfig', '.gitignore'):
+    for file in ('CLAUDE.md', 'AGENTS.md', 'PROJECT_RULES.md', 'VIBE.md', 'README.md', 'CONTRIBUTING.md', '.cursorrules', '.editorconfig', '.gitignore'):
         if (src / file).is_file():
             _copy(src / file, stage, file)
     for directory in ('.claude/agents', '.codex/agents'):
@@ -182,7 +182,7 @@ def _vibe(src, stage, target, options):
         raise ValueError('Unknown code provider: ' + provider)
     # Copies instead of symlinks: no Windows Developer Mode/admin requirement.
     for name in ('AGENTS.md', 'CLAUDE.md'):
-        _copy(src / 'MANIFEST.md', stage, name)
+        _copy(src / 'VIBE.md', stage, name)
     subst = {'{{VIBE_MANIFEST}}': src.as_posix()}
     _tree(src / 'rules', stage, '.cursor/rules', subst)
     for scenario in filter(None, options.get('scenario', '').split(',')):

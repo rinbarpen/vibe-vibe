@@ -251,7 +251,7 @@ class ProjectTests(unittest.TestCase):
                 self.assertEqual(update_project(self.repo, self.target, manifests=['auto-research']), 0)
         self.assertTrue((self.target / 'references/idea-validation.md').is_file())
         self.assertFalse((self.target / 'README.md').exists())
-        self.assertFalse((self.target / 'MANIFEST.md').exists())
+        self.assertFalse((self.target / 'VIBE.md').exists())
         self.assertFalse((self.target / '.vibe-setup.json').exists())
 
     def test_batch_continues_after_missing_path_and_returns_failure(self):

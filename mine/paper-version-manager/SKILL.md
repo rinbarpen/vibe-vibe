@@ -66,7 +66,7 @@ bash mine/paper-version-manager/scripts/pvm-rollback.sh /path/to/paper v1
 - The active paper files in `<paper-dir>` are considered the "working latest" — version bumps snapshot them.
 - Rollback overwrites the working files with the selected version's snapshot.
 - All snapshots are plain file copies inside `.versions/` — no git dependency required.
-- Record each bump in MANIFEST.md with stage=`version`.
+- Record each bump in VIBE.md with stage=`version`.
 
 ## Integration with auto-research
 

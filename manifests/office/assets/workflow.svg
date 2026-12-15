@@ -68,12 +68,12 @@
       <text x="466" y="1166" font-size="14" fill="#334155">单和当前版本哈希。</text>
     </g>
     <g id="node-archive" data-kind="ai" data-row="5">
-      <title>归档与交付登记 — 在既有 MANIFEST.md 登记成品、证据、未决项与用户反馈；修订另存版本。</title>
+      <title>归档与交付登记 — 在既有 VIBE.md 登记成品、证据、未决项与用户反馈；修订另存版本。</title>
       <rect x="40" y="1272" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
       <text x="56" y="1296" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
       <text x="56" y="1322" font-size="18" font-weight="700">归档与交付登记</text>
-      <text x="56" y="1346" font-size="14" fill="#334155">在既有 MANIFEST.md 登记成品、证据、未决项与</text>
-      <text x="56" y="1366" font-size="14" fill="#334155">用户反馈；修订另存版本。</text>
+      <text x="56" y="1346" font-size="14" fill="#334155">在既有 VIBE.md 登记成品、证据、未决项与用户</text>
+      <text x="56" y="1366" font-size="14" fill="#334155">反馈；修订另存版本。</text>
     </g>
     <g id="node-done" data-kind="terminal" data-row="6">
       <title>项目阶段交付 — 仅按任务范围宣告完成；对外发送另按已有业务决定执行。</title>

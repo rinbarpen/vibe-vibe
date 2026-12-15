@@ -8,7 +8,7 @@
 
 沿用已有目录；新项目推荐 `inputs/` 存原件，`drafts/<版本>/` 存规划、矩阵、HTML 与 `images/`，`reviews/` 存问题及复验，`deliverables/<版本>/` 存交付包，`history/` 存修订前副本。只在开始对应任务时创建；原始材料不覆盖。源稿旁保留 images，导出脚本从 HTML 所在目录解析本地图路径。
 
-`MANIFEST.md` 是唯一产物/决定/检查点账本；不另造审批数据库。用 [交底简报](../templates/patent-brief.md)、[支持矩阵](../templates/claim-support.csv) 和 [审阅记录](../templates/patent-review.md) 作为工作副本起点。
+`VIBE.md` 是唯一产物/决定/检查点账本；不另造审批数据库。用 [交底简报](../templates/patent-brief.md)、[支持矩阵](../templates/claim-support.csv) 和 [审阅记录](../templates/patent-review.md) 作为工作副本起点。
 
 ## 阶段、完成条件与返工 owner
 

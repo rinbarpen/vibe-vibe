@@ -15,7 +15,7 @@ vibe init vibe-coding ./my-app --scenario=fullstack-web --provider=git --dry-run
 vibe init vibe-coding ./my-app --scenario=fullstack-web --provider=git
 ```
 
-进入 `my-app`，让 AI 助手读取项目指令，再交给它第一个开发任务。你会得到 `MANIFEST.md`、指向它的 `AGENTS.md` / `CLAUDE.md`、规则、命令和必需技能；**装好的是协作配置，不是业务应用**。首次使用 Matt Pocock 工程技能前，运行 `/setup-matt-pocock-skills`。
+进入 `my-app`，让 AI 助手读取项目指令，再交给它第一个开发任务。你会得到 `VIBE.md`、指向它的 `AGENTS.md` / `CLAUDE.md`、规则、命令和必需技能；**装好的是协作配置，不是业务应用**。首次使用 Matt Pocock 工程技能前，运行 `/setup-matt-pocock-skills`。
 
 - 已有项目：`vibe add manifest vibe-coding <项目目录>`。
 - 已用 init/add 安装：用 `vibe update manifest vibe-coding <项目目录> --dry-run` 预览更新；用 setup 安装的项目沿用原 setup 命令。
@@ -45,7 +45,7 @@ python3 scripts/render_roadmap.py ROADMAP.md --output roadmap.html
 
 | 你现在要做什么 | 从这里开始 |
 | --- | --- |
-| 改一个功能或修复一个问题 | [项目协作规则](MANIFEST.md)按任务规模决定直接改，还是先拆解再实现 |
+| 改一个功能或修复一个问题 | [项目协作规则](VIBE.md)按任务规模决定直接改，还是先拆解再实现 |
 | 做原型、演示、功能交付或重构 | [四种交付模式](references/delivery-modes.md)说明各自的产物与验收条件 |
 | 在本地拆分分支或 worktree | [Git 协作](references/git-collaboration.md)先预览本地计划，再按需使用 PR / Issue |
 | 校对模块边界、依赖或性能 | [代码结构](references/code-structure.md) · [复杂系统](references/complex-systems.md) · [性能](references/performance-modules.md) · [支付与认证](references/sensitive-modules.md) |
@@ -90,7 +90,7 @@ python3 scripts/render_roadmap.py ROADMAP.md --output roadmap.html
 
 ### 可选 CodeGraph
 
-[CodeGraph](https://github.com/colbymchenry/codegraph) 仅在项目已经有 `.codegraph/` 时优先使用 CLI；没有索引就直接普通搜索。安装和更新不会自动装工具、建立索引或改全局配置。用户决定启用时，按上游安装说明手动执行 `codegraph init`，详见 [查询规则](MANIFEST.md#code-navigation-cli-first-codegraph)。
+[CodeGraph](https://github.com/colbymchenry/codegraph) 仅在项目已经有 `.codegraph/` 时优先使用 CLI；没有索引就直接普通搜索。安装和更新不会自动装工具、建立索引或改全局配置。用户决定启用时，按上游安装说明手动执行 `codegraph init`，详见 [查询规则](VIBE.md#code-navigation-cli-first-codegraph)。
 
 <details>
 <summary>流程图再生成与只读检查命令</summary>

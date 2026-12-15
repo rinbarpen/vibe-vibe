@@ -39,7 +39,7 @@ def render(root, *, check=False):
 def assert_resources(root):
     for relative in ASSETS:
         assert (root / relative).read_bytes() == (MANIFEST / relative).read_bytes()
-    for relative in ("MANIFEST.md", "README.md", ASSETS[0]):
+    for relative in ("VIBE.md", "README.md", ASSETS[0]):
         text = (root / relative).read_text()
         links = re.findall(r"\]\(([^)#]+)\)", text)
         ui_links = [link for link in links if "ui-usability" in link]
@@ -47,7 +47,7 @@ def assert_resources(root):
         for link in ui_links:
             assert (root / relative).parent.joinpath(link).is_file(), (relative, link)
         assert "--check" in text
-    for relative in ("MANIFEST.md", "AGENTS.md", "CLAUDE.md",
+    for relative in ("VIBE.md", "AGENTS.md", "CLAUDE.md",
                      ".cursor/rules/vibe-coding-ui-design.mdc", ASSETS[0]):
         assert COPY_RESTRAINT in (root / relative).read_text(), relative
     assert "redundant secondary" in (root / ".cursor/commands/frontend-check/COMMAND.md").read_text()
@@ -56,8 +56,8 @@ def assert_resources(root):
     assert snapshot(root) == before
     ok(render(root))
     assert (root / ASSETS[2]).read_bytes() == (MANIFEST / ASSETS[2]).read_bytes()
-    assert (root / "AGENTS.md").resolve() == root / "MANIFEST.md"
-    assert (root / "CLAUDE.md").resolve() == root / "MANIFEST.md"
+    assert (root / "AGENTS.md").resolve() == root / "VIBE.md"
+    assert (root / "CLAUDE.md").resolve() == root / "VIBE.md"
 
 
 def test_contract_modes_and_local_e2e_policy():
@@ -78,7 +78,7 @@ def test_contract_modes_and_local_e2e_policy():
     assert "不是用户研究" in contract
 
 
-@pytest.mark.parametrize("relative", ["MANIFEST.md", "rules/vibe-coding-ui-design.mdc", ASSETS[0]])
+@pytest.mark.parametrize("relative", ["VIBE.md", "rules/vibe-coding-ui-design.mdc", ASSETS[0]])
 def test_redundant_secondary_copy_restraint_is_explicit(relative):
     assert COPY_RESTRAINT in (MANIFEST / relative).read_text()
 

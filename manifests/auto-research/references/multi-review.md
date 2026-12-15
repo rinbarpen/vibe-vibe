@@ -15,7 +15,7 @@ The host-run `paper-review` and `academic-paper-reviewer` agents use the lifecyc
 the host binding before dispatch and record the actual model and effort in each
 report. The independent gptweb route retains its explicit API model configuration.
 
-Each reviewer starts a fresh session and receives the original manuscript plus appendices/supplementary files directly. Do not pass a runner-written summary, a filtered concern list, or any other reviewer's conclusions. Preserve each report separately under the research project's `outputs/` (for example, `review_<id>_paper-review.md`, `review_<id>_academic.md`, and `review_<id>_gptweb.md`). Include timestamp, route/skill, model identity when available, input file list, and status in `MANIFEST.md`.
+Each reviewer starts a fresh session and receives the original manuscript plus appendices/supplementary files directly. Do not pass a runner-written summary, a filtered concern list, or any other reviewer's conclusions. Preserve each report separately under the research project's `outputs/` (for example, `review_<id>_paper-review.md`, `review_<id>_academic.md`, and `review_<id>_gptweb.md`). Include timestamp, route/skill, model identity when available, input file list, and status in `VIBE.md`.
 
 The third route takes UTF-8 text or Markdown. For PDFs, first extract text while preserving page boundaries and labels, for example `pdftotext -layout paper.pdf paper.txt`; extract supplementary PDFs separately and pass all files as inputs. Include tables, captions, references, and appendix content. A reviewer should cite the source filename and page/section/table/figure/equation/appendix label where available. Binary PDFs are not sent as raw bytes by the helper.
 
@@ -68,4 +68,4 @@ Only after all completed reviewers have saved their reports, create a synthesis 
 4. Gives an overall recommendation using the target venue's official scale when available; otherwise use a reasoned qualitative synthesis without inventing a venue score. Do not compute a simple mean. Retain individual scores and explain any difference from them.
 5. Lists actionable revision priorities. Mark unavailable reviewers as not completed and do not treat missing reviews as positive or negative evidence.
 
-Keep the synthesis as a separate artifact (for example, `review_<id>_synthesis.md`) and append it to `MANIFEST.md`. The individual reviews remain independent records.
+Keep the synthesis as a separate artifact (for example, `review_<id>_synthesis.md`) and append it to `VIBE.md`. The individual reviews remain independent records.
