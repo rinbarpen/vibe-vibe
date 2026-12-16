@@ -120,7 +120,9 @@ $DRY_RUN && VERSION_ARGS+=(--dry-run)
 if ! $DRY_RUN; then
   python3 "$MANIFEST_DIR/scripts/init_version.py" "$TARGET" --dry-run >/dev/null
 fi
-python3 "$MANIFEST_DIR/scripts/collaboration_mode.py" "${VERSION_ARGS[@]}" "${COLLABORATION_ARGS[@]}"
+# Include the target before expanding: macOS Bash treats an empty array as unset under set -u.
+COLLABORATION_ARGS+=("${VERSION_ARGS[@]}")
+python3 "$MANIFEST_DIR/scripts/collaboration_mode.py" "${COLLABORATION_ARGS[@]}"
 python3 "$MANIFEST_DIR/scripts/init_version.py" "${VERSION_ARGS[@]}"
 
 echo "=== Vibe Coding Unified Manifest Init ==="
