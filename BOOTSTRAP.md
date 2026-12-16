@@ -33,6 +33,10 @@
 
 ## 4. 预览、安装与冲突处理
 
+`vibe-coding` 的托管平台独立于协作模式。首次省略 `--provider` 默认 GitHub；内网项目按现有约定选 `gitea`、`gitee`、`gitlab`，纯本地用 `git`。重复配置时沿用记录。下例明确选择本地 Git。并行分析用[只读检查](manifests/vibe-coding/references/parallel-check.md)，不依赖远程服务。
+
+`vibe-coding` 首次初始化默认 Solo；仅在用户明确选择团队或跨团队模式时，向预览和安装传同一个 `--collaboration=team` 或 `--collaboration=cross-team`。已有项目沿用根目录 `VIBE_COLLABORATION`；不得从场景、远程、会话、角色或工作区数量推断模式，不代改该文件。
+
 例如，从来源仓库配置一个全栈项目（目标换成用户原始目录）：
 
 ```text

@@ -84,7 +84,7 @@ def keyed(data, fields, at, minimum=1):
     return result
 
 
-def plan(data):
+def package_graph(data):
     obj(data, ("schema_version", "topology", "parallelism", "subsystems", "interfaces", "packages"), "plan")
     topology = choice(data["topology"], "topology", {"modular", "distributed"})
     cap = data["parallelism"]
@@ -129,30 +129,46 @@ def plan(data):
         for field in ("owner", "acceptance", "rollback"):
             nonblank(package[field], f"{context}.{field}")
         needs[name] = set(values(package["after"], f"{context}.after", identifier))
-        if missing := needs[name] - packages.keys():
-            raise ValueError(f"{context}: unknown dependencies {sorted(missing)}")
         writes[name] = [path_parts(path, f"{context}.writes") for path in seq(package["writes"], f"{context}.writes")]
         if len(set(writes[name])) != len(writes[name]):
             raise ValueError(f"{context}.writes: duplicate path")
         locks[name] = set(values(package["locks"], f"{context}.locks", identifier))
 
+    return packages, needs, writes, locks
+
+
+def plan_waves(needs, cap, conflict):
+    """Greedy deterministic batches, not evidence of predecessor acceptance."""
     waves, done = [], set()
-    while pending := set(packages) - done:
+    while pending := set(needs) - done:
         ready = sorted(name for name in pending if needs[name] <= done)
         if not ready:
             raise ValueError(f"dependency cycle among remaining packages: {sorted(pending)}")
         wave = []
         for name in ready:
-            if any(locks[name] & locks[other] or any(
-                    overlap(a, b) for a in writes[name] for b in writes[other]) for other in wave):
+            if any(conflict(name, other) for other in wave):
                 continue
             wave.append(name)
             if len(wave) == cap:
                 break
         waves.append(wave)
         done.update(wave)
+    return waves
+
+
+def plan(data):
+    packages, needs, writes, locks = package_graph(data)
+    for name in packages:
+        if missing := needs[name] - packages.keys():
+            raise ValueError(f"packages.{name}: unknown dependencies {sorted(missing)}")
+
+    def conflict(name, other):
+        return locks[name] & locks[other] or any(
+            overlap(a, b) for a in writes[name] for b in writes[other])
+
+    waves = plan_waves(needs, data["parallelism"], conflict)
     return {
-        "status": "planned", "topology": topology, "waves": waves,
+        "status": "planned", "topology": data["topology"], "waves": waves,
         "limits": "Static plan only; verify real paths, shared resources, reviews and predecessor acceptance before dispatch.",
     }, 0
 

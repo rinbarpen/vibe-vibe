@@ -8,7 +8,38 @@
 
 安装不会自动完成业务应用、部署服务或运行测试。[项目路线图](roadmap.md)按需启用；安装和更新只分发工具与示例，保留已有路线图。项目已有的业务约定优先，不把模板规则当成用户对外部动作的批准。
 
+## 首次设置协作方式
+
+仅此模板的 `vibe setup`、`vibe init`、`vibe add manifest` 和直接运行的 `scripts/vibe-init.sh` 接受 `--collaboration=solo|team|cross-team`。预览与正式安装使用同一选项。省略时新项目写入 `solo`，已有模式则保留。项目根目录 `VIBE_COLLABORATION` 是可跟踪的普通文本文件，放一行模式名。不要放在忽略的本地工具目录中。
+
+重复安装不能用不同值或 `--force` 改模式；更新不会把模板默认值写回项目。旧项目缺少此文件时按单人处理；如需团队协作，首次补配时显式选择。若文件丢失或损坏，先从项目可信版本恢复，不从任务记录猜测。现有项目的模式变更属于单独的项目决策，本版本不提供运行时切换命令。详见[协作责任](collaboration-modes.md)与[工作检查点](task-context.md)。
+
+## 托管平台与内网实例
+
+首次安装默认 `--provider=github`。选择的是模板和托管工作流，不是协作模式、远程地址或联网许可。团队也能只用本地 Git；单人选择 Gitea 仍是 Solo。以下是不同新项目的示例，任选一条：
+
+```bash
+vibe setup vibe-coding ./solo-app --harness generic
+vibe setup vibe-coding ./team-app --harness generic --collaboration=team --provider=gitea
+vibe setup vibe-coding ./shared-app --harness generic --collaboration=cross-team --provider=gitee
+vibe setup vibe-coding ./offline-app --harness generic --collaboration=team --provider=git
+```
+
+- `github`、`gitlab`、`gitee`、`gitea` 分别生成对应的 `.github/`、`.gitlab-ci.yml`、`.workflow/`、`.gitea/` 资源。`git` 不加托管流水线。所有平台使用同一套[本地并行检查](parallel-check.md)。
+- 内网域名、端口和仓库路径沿用项目已有 Git remote，不把账号或令牌写进计划。已有 `origin` 时可按下例只读核对；Gitee 换成 `--provider gitee`。命令不验证实例、Issue 或 CI 的实时状态。
+- 流水线另按实际实例配置。隔离网络中的 [Gitea](gitea-guide.md) Runner 需可访问所用 action 或配置内部镜像。Gitee 发布模板默认面向公共 API；自建实例先核对兼容性并为发布命令显式设置内部 `--api-base`。只需内网 Git 和本地检查时选 `git`。
+
+```bash
+python3 scripts/git_collaboration.py inspect --root . --mode hosted --remote origin --provider gitea
+```
+
+**修改平台**：CLI 重复安装省略 `--provider` 时沿用已有记录。setup 项目重跑原命令，加新 `--provider`，先用 `--dry-run` 预览；init/add 项目用 `vibe update manifest vibe-coding <项目目录> --provider=gitea --dry-run`，确认后去掉预览参数。不会切换 `VIBE_COLLABORATION`，也不迁移远程仓库、工单或自动删除旧流水线。setup 切换后不再校验旧平台专用文件；它们仍可能触发任务，启用新流水线前需核对和处理。直接运行 Bash 脚本不登记 CLI 安装记录，每次应显式传入非默认平台。
+
+**要连接内部工单系统？** 安装时只选平台，不登记账号或令牌。[工单同步](task-sync.md)按请求用 `--api-base` 指明 API 的实际 HTTPS 地址（含路径前缀和版本），`--token-env` 指定环境变量名。仅用本地 Git 的团队也可在独立工作区[联调与合并](integration.md)，无需工单服务。
+
 ## 更新与回退
+
+用 `setup` 安装的项目沿用原命令刷新；也可用 `vibe project update <登记名> --manifest vibe-coding`。项目自行修改过的 README 在刷新时保留，不再按初始模板哈希校验。未改动的受管 `VIBE.md` 会更新协作指令；本地另有修改时先解决冲突。原本就有独立项目账本的项目继续用单独的指令文件。
 
 `vibe update manifest vibe-coding <项目目录> --dry-run` 预览，去掉 `--dry-run` 后更新。默认复用安装记录；旧项目按提示补齐适用的 provider/scenario/owner/org/repo/email 参数。更新保留项目 README、版本和数据，有变更时打印本次独立恢复命令。
 
@@ -103,7 +134,7 @@ Initialization creates root `VERSION` and `CHANGELOG.md` unless already present.
 
 Optional POSIX hooks are `scripts/ci.sh` and `scripts/build.sh`; existing `dist/` files are attached to the release.
 
-Select `--provider=git` for a local-only workflow, or choose GitHub, GitLab, or Gitee. GitLab needs runners; Gitee needs Gitee Go plus `GITEE_OWNER`, `GITEE_REPO`, and secret `GITEE_TOKEN`. Release details are maintained in the project's `.cursor/references/release-process.md`.
+Select `--provider=git` for a local-only workflow, or choose GitHub, GitLab, Gitee, or Gitea. GitLab needs runners; Gitee needs Gitee Go plus `GITEE_OWNER`, `GITEE_REPO`, and secret `GITEE_TOKEN`. Release details are maintained in the project's `.cursor/references/release-process.md`.
 
 ## Dependencies
 

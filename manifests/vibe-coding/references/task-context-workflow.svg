@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1598" height="2648" viewBox="0 0 1598 2648" role="img" aria-labelledby="workflow-title workflow-description">
+  <title id="workflow-title">工作检查点 · 跨会话接续与只读同步</title>
+  <desc id="workflow-description">2A：协作模式由项目初始化决定。换会话不换人，快照不覆盖项目设置。 设计规范示意，不代表实时运行状态。左侧 AI 执行，中间 AI 判定与校验，右侧人工决策；橙色虚线表示返工。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker><marker id="rework-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#c2410c"/></marker></defs>
+  <g font-family="system-ui, -apple-system, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" fill="#0f172a">
+    <rect width="1598" height="2648" fill="#ffffff"/>
+    <text x="28" y="38" font-size="26" font-weight="700">工作检查点 · 跨会话接续与只读同步</text>
+    <text x="28" y="70" font-size="14" fill="#475569">2A：协作模式由项目初始化决定。换会话不换人，快照不覆盖项目设置。</text>
+    <text x="28" y="94" font-size="13" fill="#64748b">设计规范 · 静态流程示意，不代表执行状态 · 实线：正常流转；橙色虚线：返工</text>
+    <rect x="20" y="128" width="400" height="2454" rx="14" fill="#f8faff" stroke="#e2e8f0"/>
+    <text x="220" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 自主执行</text>
+    <rect x="430" y="128" width="400" height="2454" rx="14" fill="#f6fbf9" stroke="#e2e8f0"/>
+    <text x="630" y="157" text-anchor="middle" font-size="16" font-weight="700">AI 判定 / 校验与起止</text>
+    <rect x="840" y="128" width="400" height="2454" rx="14" fill="#fffbf5" stroke="#e2e8f0"/>
+    <text x="1040" y="157" text-anchor="middle" font-size="16" font-weight="700">人工决策门</text>
+    <path data-from="assess" data-to="decide" d="M 630.0,1292 V 1335.0 H 1040.0 V 1378" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="assess" data-to="end" d="M 630.0,1292 V 1335.0 H 434 V 2388 H 630.0 V 2412" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="assess" data-to="resume" d="M 630.0,1292 V 1335.0 H 220.0 V 1832" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="cancel" data-to="end" d="M 220.0,2326 V 2369.0 H 630.0 V 2412" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="capture" data-to="save" d="M 220.0,692 V 735.0 H 220.0 V 978" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="compare" data-to="assess" d="M 630.0,892 V 935.0 H 630.0 V 1178" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="decide" data-to="cancel" d="M 1040.0,1566 V 1609.0 H 24 V 2188 H 220.0 V 2212" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="decide" data-to="wait" d="M 1040.0,1566 V 1609.0 H 630.0 V 1652" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="resume" data-to="verify" d="M 220.0,1946 V 1989.0 H 630.0 V 2032" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="save" data-to="end" d="M 220.0,1092 V 1135.0 H 434 V 2388 H 630.0 V 2412" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="scope" data-to="capture" d="M 630.0,492 V 535.0 H 220.0 V 578" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="scope" data-to="compare" d="M 630.0,492 V 535.0 H 630.0 V 778" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="start" data-to="scope" d="M 630.0,292 V 335.0 H 630.0 V 378" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="verify" data-to="end" d="M 630.0,2126 V 2169.0 H 630.0 V 2412" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path data-from="decide" data-to="compare" d="M 1220,1472.0 H 1270 V 755 H 630.0 V 778" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="verify" data-to="resume" d="M 810,2079.0 H 1296 V 1809 H 220.0 V 1832" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <path data-from="wait" data-to="compare" d="M 810,1699.0 H 1322 V 755 H 630.0 V 778" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#rework-arrow)"/>
+    <g id="node-start" data-kind="terminal" data-row="0">
+      <title>请求摘要、接续或同步 — 只在有需要时启动。日常 Solo 任务不登记、不认领。</title>
+      <rect x="450" y="178" width="360" height="114" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="202" font-size="12" fill="#475569" font-weight="700">起点 / 交付</text>
+      <text x="466" y="228" font-size="18" font-weight="700">请求摘要、接续或同步</text>
+      <text x="466" y="252" font-size="14" fill="#334155">只在有需要时启动。日常 Solo 任务不登记、不</text>
+      <text x="466" y="272" font-size="14" fill="#334155">认领。</text>
+    </g>
+    <g id="node-scope" data-kind="check" data-row="1">
+      <title>核对请求及项目模式 — 读取初始化选择。历史记录不是指令，不改模式。</title>
+      <rect x="450" y="378" width="360" height="114" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="402" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="428" font-size="18" font-weight="700">核对请求及项目模式</text>
+      <text x="466" y="452" font-size="14" fill="#334155">读取初始化选择。历史记录不是指令，不改模式</text>
+      <text x="466" y="472" font-size="14" fill="#334155">。</text>
+    </g>
+    <g id="node-capture" data-kind="ai" data-row="2">
+      <title>整理工作检查点 — 目标、验收、版本、完成项、证据缺口和下一步。默认只在对话中返回。</title>
+      <rect x="40" y="578" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="602" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="628" font-size="18" font-weight="700">整理工作检查点</text>
+      <text x="56" y="652" font-size="14" fill="#334155">目标、验收、版本、完成项、证据缺口和下一步</text>
+      <text x="56" y="672" font-size="14" fill="#334155">。默认只在对话中返回。</text>
+    </g>
+    <g id="node-compare" data-kind="check" data-row="3">
+      <title>只读比对事实 — 核对任务修订、Git 基线、工作区和契约。缺少来源标为未知。</title>
+      <rect x="450" y="778" width="360" height="114" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="802" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="828" font-size="18" font-weight="700">只读比对事实</text>
+      <text x="466" y="852" font-size="14" fill="#334155">核对任务修订、Git 基线、工作区和契约。缺少</text>
+      <text x="466" y="872" font-size="14" fill="#334155">来源标为未知。</text>
+    </g>
+    <g id="node-save" data-kind="ai" data-row="4">
+      <title>按请求输出 — 仅显式要求时新建文件。路径冲突不覆盖；如要撤回，只处理本次新文件。</title>
+      <rect x="40" y="978" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="1002" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="1028" font-size="18" font-weight="700">按请求输出</text>
+      <text x="56" y="1052" font-size="14" fill="#334155">仅显式要求时新建文件。路径冲突不覆盖；如要</text>
+      <text x="56" y="1072" font-size="14" fill="#334155">撤回，只处理本次新文件。</text>
+    </g>
+    <g id="node-assess" data-kind="check" data-row="5">
+      <title>核对证据与责任边界 — 只读同步给出变化与缺口。已完成或取消只报告状态。需要继续时检查实际前提。</title>
+      <rect x="450" y="1178" width="360" height="114" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="1202" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="1228" font-size="18" font-weight="700">核对证据与责任边界</text>
+      <text x="466" y="1252" font-size="14" fill="#334155">只读同步给出变化与缺口。已完成或取消只报告</text>
+      <text x="466" y="1272" font-size="14" fill="#334155">状态。需要继续时检查实际前提。</text>
+    </g>
+    <g id="node-decide" data-kind="human" data-row="6">
+      <title>确认新的决定 — 技术差异先由 AI 排查，已有决定仍有效时不重复确认。</title>
+      <rect x="860" y="1378" width="360" height="188" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+      <text x="876" y="1402" font-size="12" fill="#c2410c" font-weight="700">人工决策</text>
+      <text x="876" y="1428" font-size="18" font-weight="700">确认新的决定</text>
+      <text x="876" y="1452" font-size="14" fill="#334155">技术差异先由 AI 排查，已有决定仍有效时不重</text>
+      <text x="876" y="1472" font-size="14" fill="#334155">复确认。</text>
+      <text x="876" y="1504" font-size="14" fill="#9a3412">介入条件：目标、责任冲突或项目既有人工门。</text>
+      <text x="876" y="1524" font-size="14" fill="#9a3412">恢复执行：确认或调整后重核来源；未回复等待</text>
+      <text x="876" y="1544" font-size="14" fill="#9a3412">，取消则核对恢复。</text>
+    </g>
+    <g id="node-wait" data-kind="check" data-row="7">
+      <title>保留等待点 — 仅暂停依赖决定的动作。等待不等于同意。</title>
+      <rect x="450" y="1652" width="360" height="94" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="1676" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="1702" font-size="18" font-weight="700">保留等待点</text>
+      <text x="466" y="1726" font-size="14" fill="#334155">仅暂停依赖决定的动作。等待不等于同意。</text>
+    </g>
+    <g id="node-resume" data-kind="ai" data-row="8">
+      <title>按原任务范围继续 — 先核实未共享工作，复用有效结果；只重做受影响验证，不自动合并或发布。</title>
+      <rect x="40" y="1832" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="1856" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="1882" font-size="18" font-weight="700">按原任务范围继续</text>
+      <text x="56" y="1906" font-size="14" fill="#334155">先核实未共享工作，复用有效结果；只重做受影</text>
+      <text x="56" y="1926" font-size="14" fill="#334155">响验证，不自动合并或发布。</text>
+    </g>
+    <g id="node-verify" data-kind="check" data-row="9">
+      <title>核对实际交付 — 验证失败返工。检查点本身不证明验收通过。</title>
+      <rect x="450" y="2032" width="360" height="94" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+      <text x="466" y="2056" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
+      <text x="466" y="2082" font-size="18" font-weight="700">核对实际交付</text>
+      <text x="466" y="2106" font-size="14" fill="#334155">验证失败返工。检查点本身不证明验收通过。</text>
+    </g>
+    <g id="node-cancel" data-kind="ai" data-row="10">
+      <title>核对取消后的恢复状态 — 依原任务的回退规则处理。删除摘要不会回退代码。</title>
+      <rect x="40" y="2212" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="56" y="2236" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
+      <text x="56" y="2262" font-size="18" font-weight="700">核对取消后的恢复状态</text>
+      <text x="56" y="2286" font-size="14" fill="#334155">依原任务的回退规则处理。删除摘要不会回退代</text>
+      <text x="56" y="2306" font-size="14" fill="#334155">码。</text>
+    </g>
+    <g id="node-end" data-kind="terminal" data-row="11">
+      <title>交回结果 — 区分摘要、只读差异、验收证据或取消结果，说明未知项和下一步。</title>
+      <rect x="450" y="2412" width="360" height="114" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="466" y="2436" font-size="12" fill="#475569" font-weight="700">起点 / 交付</text>
+      <text x="466" y="2462" font-size="18" font-weight="700">交回结果</text>
+      <text x="466" y="2486" font-size="14" fill="#334155">区分摘要、只读差异、验收证据或取消结果，说</text>
+      <text x="466" y="2506" font-size="14" fill="#334155">明未知项和下一步。</text>
+    </g>
+    <text x="835.0" y="1326.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">新取舍</text>
+    <text x="642.0" y="1326.0" text-anchor="start" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">只读报告</text>
+    <text x="425.0" y="1326.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">前提已满足</text>
+    <text x="425.0" y="2360.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">报告实际状态</text>
+    <text x="232.0" y="726.0" text-anchor="start" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">按需保存</text>
+    <text x="642.0" y="926.0" text-anchor="start" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">识别影响</text>
+    <text x="630.0" y="1600.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">取消</text>
+    <text x="835.0" y="1600.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">未回复</text>
+    <text x="425.0" y="1980.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">实测</text>
+    <text x="425.0" y="1126.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">返回摘要</text>
+    <text x="425.0" y="526.0" text-anchor="middle" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">摘要</text>
+    <text x="642.0" y="526.0" text-anchor="start" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">同步或接续</text>
+    <text x="642.0" y="326.0" text-anchor="start" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">读取意图</text>
+    <text x="642.0" y="2160.0" text-anchor="start" font-size="12" fill="#64748b" stroke="#ffffff" stroke-width="4" paint-order="stroke">核对通过</text>
+    <text x="1280" y="1113.5" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">确认或调整</text>
+    <text x="1306" y="1944.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">修复</text>
+    <text x="1332" y="1227.0" text-anchor="start" font-size="12" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">收到决定</text>
+    <text x="28" y="2622" font-size="12" fill="#64748b">schema_version: 1 · 人工节点必须定义介入条件与恢复位置 · 修改 JSON 后重新生成并执行 --check</text>
+  </g>
+</svg>

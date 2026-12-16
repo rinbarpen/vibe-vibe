@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "title": "团队任务 · 认领与责任交接",
+  "description": "2B：只在多人模式下登记。接受并核实之前，责任不转移。",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "terminal",
+      "row": 0,
+      "label": "认领、查询或换人",
+      "detail": "Solo 沿用单人流程。换 AI、查进度或做评审不改变责任。"
+    },
+    {
+      "id": "read",
+      "kind": "check",
+      "row": 1,
+      "label": "核对模式、意图与唯一来源",
+      "detail": "核对修订、执行人、写入范围和实际版本。离线不推定无人负责。"
+    },
+    {
+      "id": "claim",
+      "kind": "ai",
+      "row": 2,
+      "label": "按当前修订认领",
+      "detail": "仅明确申请、无人负责、任务未关闭时条件登记。已有负责人不覆盖。"
+    },
+    {
+      "id": "offer",
+      "kind": "ai",
+      "row": 3,
+      "label": "登记交接提议",
+      "detail": "冻结编号、版本、证据和缺口。原负责人保留责任，双方暂停该范围写入。"
+    },
+    {
+      "id": "inspect",
+      "kind": "check",
+      "row": 4,
+      "label": "接收方只读复核",
+      "detail": "检查实际产物、验证入口、未共享工作和下一步。版本变化需重核。"
+    },
+    {
+      "id": "decision",
+      "kind": "human",
+      "row": 5,
+      "label": "明确接受、退回或撤回",
+      "detail": "例外改派另需有效决定，仍待接收。",
+      "trigger": "执行责任即将变更，或需要取消任务。",
+      "resume": "接受后按原修订登记，拒绝说明缺口，未回复保持等待。"
+    },
+    {
+      "id": "wait",
+      "kind": "check",
+      "row": 6,
+      "label": "等待或退回补齐",
+      "detail": "没有接受不换人。退回或撤回后原负责人可补交，重新发起用新编号。"
+    },
+    {
+      "id": "accept",
+      "kind": "ai",
+      "row": 7,
+      "label": "有条件地登记接收",
+      "detail": "校验接收人、编号、修订和产物。过期拒绝，重复接受只查回执。"
+    },
+    {
+      "id": "verify",
+      "kind": "check",
+      "row": 8,
+      "label": "回读登记结果",
+      "detail": "核对执行人和最新修订。超时先查来源，不盲目重试。"
+    },
+    {
+      "id": "resume",
+      "kind": "ai",
+      "row": 9,
+      "label": "当前执行人继续",
+      "detail": "按范围复验。已交接后转回须新交接，不覆盖历史。"
+    },
+    {
+      "id": "cancel",
+      "kind": "ai",
+      "row": 10,
+      "label": "核对取消及恢复",
+      "detail": "使未决交接失效。按项目规则回退、复验，分开登记恢复状态。"
+    },
+    {
+      "id": "end",
+      "kind": "terminal",
+      "row": 11,
+      "label": "报告责任与下一步",
+      "detail": "说明已确认的负责人、版本及待核实项。责任变化不等于完成。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "read",
+      "label": "先核对",
+      "kind": "normal"
+    },
+    {
+      "from": "read",
+      "to": "end",
+      "label": "单人或只读",
+      "kind": "normal"
+    },
+    {
+      "from": "read",
+      "to": "claim",
+      "label": "明确认领",
+      "kind": "normal"
+    },
+    {
+      "from": "read",
+      "to": "offer",
+      "label": "授权交接",
+      "kind": "normal"
+    },
+    {
+      "from": "claim",
+      "to": "verify",
+      "label": "核实结果",
+      "kind": "normal"
+    },
+    {
+      "from": "offer",
+      "to": "inspect",
+      "label": "待接收",
+      "kind": "normal"
+    },
+    {
+      "from": "inspect",
+      "to": "decision",
+      "label": "已复核",
+      "kind": "normal"
+    },
+    {
+      "from": "inspect",
+      "to": "read",
+      "label": "版本变化",
+      "kind": "rework"
+    },
+    {
+      "from": "decision",
+      "to": "wait",
+      "label": "等待或退回",
+      "kind": "normal"
+    },
+    {
+      "from": "wait",
+      "to": "read",
+      "label": "收到回复或补交",
+      "kind": "rework"
+    },
+    {
+      "from": "decision",
+      "to": "accept",
+      "label": "明确接受",
+      "kind": "normal"
+    },
+    {
+      "from": "decision",
+      "to": "cancel",
+      "label": "有效取消",
+      "kind": "normal"
+    },
+    {
+      "from": "accept",
+      "to": "verify",
+      "label": "核实结果",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "read",
+      "label": "冲突或未知",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "resume",
+      "label": "登记一致",
+      "kind": "normal"
+    },
+    {
+      "from": "resume",
+      "to": "end",
+      "label": "按范围推进",
+      "kind": "normal"
+    },
+    {
+      "from": "cancel",
+      "to": "end",
+      "label": "报告恢复情况",
+      "kind": "normal"
+    }
+  ]
+}

@@ -44,6 +44,8 @@ vibe hook add ralph-loop demo
 
 ## 跨平台项目配置：`vibe setup`
 
+仅 `vibe-coding`：初次 `setup`、`init`、`add manifest` 支持 `--collaboration=solo|team|cross-team`，默认 `solo`。模式保存在项目根目录 `VIBE_COLLABORATION`；重复安装沿用原值，冲突报错，更新不切换。见[配置与任务接续](../manifests/vibe-coding/README.md#协作模式设置)。
+
 一句自然语言入口见 [BOOTSTRAP.md](../BOOTSTRAP.md)。AI 负责按需求选择/生成 manifest；安装器不对自然语言做关键词路由。无需全局 CLI 时，在来源仓库用实际探测的 Python 3.10+ 执行 `scripts/setup-project.py`，参数与下列命令一致。
 
 ```text
@@ -54,7 +56,9 @@ vibe setup vibe-coding ../my-project --check
 ```
 
 - `--harness generic|codex|claude|both`（`--agent` 为别名）默认 both；所有模式保留 `.agents/skills` 规范副本，Claude/both 另有 `.claude/skills` 完整副本。`--skill <规范名称>` 可重复补充能力，不默认全装。
-- 默认 provider=git；不初始化 Git、不提交、不启用云。所有当前模板都有不经 Bash 的资源渲染路径；已有 Python 初始化器直接复用，旧 shell 安装器的 `init/add` 行为保持原样。
+- `vibe-coding` 首次默认 `--provider=github`，可选 `gitea`、`gitee`、`gitlab` 或本地 `git`。省略时沿用已有设置。平台与协作模式独立，见[内网配置](../manifests/vibe-coding/references/setup-guide.md#托管平台与内网实例)。
+- 在安装后的项目中，按需使用[工单同步](../manifests/vibe-coding/references/task-sync.md)和[集成检查](../manifests/vibe-coding/references/integration.md)。前者显式联网、单项写回；后者支持离线核对与本地快进。两者都是项目脚本，不是初始化时自动执行的步骤。
+- setup 不初始化 Git、不提交、不启用云。所有当前模板都有不经 Bash 的资源渲染路径；已有 Python 初始化器直接复用，旧 shell 安装器的 `init/add` 行为保持原样。
 - 根指令保留用户内容，以导入块引用根目录的 `AGENTS.vibe-<name>.md` / `CLAUDE.vibe-<name>.md`；已有 README、输出账本、版本记录和业务状态保留。其他本地冲突在写入前停止，不提供隐式强制覆盖。
 - setup 在一次现有备份事务中应用文件、双端技能和安装记录；失败自动回退，输出独立恢复脚本。`.vibe-setup.json` 保存配置与哈希，`--check` 是只读结构验收，不模拟宿主技能激活。
 - 同一 setup 命令可刷新未被本地修改的受管资源；先预览。也可用 `vibe project update <项目名>` 统一更新；不要混用旧 update 来维护 Claude 副本与 setup 记录。Windows/macOS/Linux 的具体 skill 运行依赖仍按各 skill 检查。

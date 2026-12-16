@@ -62,7 +62,7 @@ vibe-vibe/
 - [Z-Writing](../mine/z-writing/SKILL.md)：中英文统一写作入口，组合 AI Vibe 的文风/写作与 z-humanizer 的保真润色；普通文本、办公、论文和基金按需分流；`vibe add skill z-writing <target>`
 - [Chinese-WebNovel-Skill](../skills/chinese-webnovel-skill)：中文网文选材、构思、章纲、写作与完稿审查
 - [Pretty Mermaid Skills](../skills/Pretty-mermaid-skills)：Mermaid 图表生成与渲染
-- [Visual Explainer](../skills/visual-explainer/plugins/visual-explainer)：将架构、流程、代码变更、方案和对比表制作成独立 HTML 可视化图解；完整安装命令见下方。
+- [Visual Explainer](#可视化图解visual-explainer)：将架构、流程、代码变更、方案和对比表制作成独立 HTML 可视化图解。
 - [Unity Game Development](../mine/unity-game-development)：覆盖游戏制作全流程、3D/DCC 建模、游戏测试与执行/Reviewer 角色，可整包、阶段或单项安装。
 - [State Machine Reasoning](../mine/state-machine-reasoning)：将决策、排障、研究和工作流分析建模为状态机，并生成 Mermaid 可视化图。
 - [Omnippt](../mine/omnippt)：按需加载需求调研、叙事大纲、逐页策划、视觉设计、原生制作和独立审查子技能，支持可编辑演示文稿交付。
@@ -101,9 +101,12 @@ vibe add skill omnidraw ../my-project
 
 ### 可视化图解：Visual Explainer
 
-[上游项目](https://github.com/nicobailon/visual-explainer) 以 Git 子模块保留在 `skills/visual-explainer/`，可安装入口是其中的 `plugins/visual-explainer/`。适合架构与数据流说明、代码变更评审、方案对比、项目回顾及 HTML 幻灯片；已有统计绘图与科研图表继续使用 Matplotlib、Plotly、scientific-visualization 等技能。
+Visual Explainer 适合架构与数据流说明、代码变更评审、方案对比、项目回顾及 HTML 幻灯片。统计绘图与科研图表继续使用 Matplotlib、Plotly、scientific-visualization 等技能。
+
+[上游项目](https://github.com/nicobailon/visual-explainer) 以 Git 子模块引入，安装源为 `skills/visual-explainer/plugins/visual-explainer/`。在仓库根目录运行以下命令；已检出子模块时跳过第一条。
 
 ```bash
+git submodule update --init -- skills/visual-explainer
 vibe add skill visual-explainer ../my-project
 ```
 

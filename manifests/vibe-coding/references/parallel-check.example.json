@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "parallelism": 3,
+  "tasks": [
+    {"id": "N-20", "writes": ["contracts/preferences.json"], "changes": {"preferences": "v2"}},
+    {"id": "N-21", "after": ["N-20"], "writes": ["web/settings"], "branch": "task/settings", "requires": {"preferences": "v2"}},
+    {"id": "N-22", "after": ["N-20"], "writes": ["services/preferences"], "locks": ["test-db"], "requires": {"preferences": "v2"}},
+    {"id": "N-23", "writes": ["services/mail"], "requires": {"delivery-event": "v2"}},
+    {"id": "N-24", "after": ["N-21", "N-22", "N-23"], "writes": ["tests/integration"], "locks": ["mail-sandbox"]},
+    {"id": "N-25", "writes": ["web/settings/errors.ts"], "locks": ["test-db"]},
+    {"id": "N-26", "writes": []}
+  ],
+  "facts": {
+    "accepted": {"N-20": "review D-4"},
+    "contracts": {
+      "preferences": {"version": "v2", "evidence": "preferences E-12"},
+      "delivery-event": {"version": "v1", "evidence": "mail E-9"}
+    }
+  }
+}

@@ -6,6 +6,31 @@ A Manifest is a human–AI collaboration contract. When creating a Manifest or c
 
 Principle: **AI executes by default; involve a human when a new human decision is needed, then resume AI work from an explicit point.** AI investigates, experiments, and validates technical uncertainty first. Conflicting goals, changed agreements, or predefined high-impact boundaries trigger human decisions.
 
+Each Manifest includes the [GPT collaboration contract](collaboration-contract.md). It specifies when the rules apply and preserves the Manifest's own workflow and decision gates. See the [GPT workflow](collaboration-workflow.svg) and [editable source](collaboration-workflow.json).
+
+The [multi-model contract](multi-llm-contract.md) describes how to choose a lead agent, delegate, and hand off work when the host supports it. Its [workflow](multi-llm-workflow.svg) and [editable source](multi-llm-workflow.json) describe an optional layer, not a replacement for the business workflow.
+
+Run these commands from the repository root. For a read-only review, run only the lines ending in `--check`. After editing a contract, sync its text with `--write`; after editing a diagram source, regenerate its SVG.
+
+```bash
+# Multi-model contract: sync Manifest entries and maintain the diagram.
+python3 scripts/sync-multi-llm-contract.py --write
+python3 scripts/sync-multi-llm-contract.py --check
+python3 scripts/render-manifest-workflow.py --source docs/multi-llm-workflow.json --output docs/multi-llm-workflow.svg
+python3 scripts/render-manifest-workflow.py --source docs/multi-llm-workflow.json --output docs/multi-llm-workflow.svg --check
+```
+
+The GPT contract also applies to the repository's own entry points:
+
+```bash
+python3 scripts/sync-collaboration-contract.py --write
+python3 scripts/sync-collaboration-contract.py --check
+python3 scripts/render-manifest-workflow.py --source docs/collaboration-workflow.json --output docs/collaboration-workflow.svg
+python3 scripts/render-manifest-workflow.py --source docs/collaboration-workflow.json --output docs/collaboration-workflow.svg --check
+```
+
+Projects installed with `init`, `add`, or `setup` carry their own copies of the rules. Updating this repository does not refresh existing projects. Use the original installation method's update procedure; ordinary `add` preserves existing user instructions.
+
 ## 1. Required deliverables
 
 Suggested layout:

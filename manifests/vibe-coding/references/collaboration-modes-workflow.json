@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "title": "Vibe Coding · 协作模式与决策权",
+  "description": "单人模式复用现行流程；多人模式只在责任边界增加协调。图表示规则，不代表已执行。",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "terminal",
+      "row": 0,
+      "label": "接收任务",
+      "detail": "读目标、交付范围、现行项目规则和已有决定。"
+    },
+    {
+      "id": "mode",
+      "kind": "check",
+      "row": 1,
+      "label": "核对项目初始化模式",
+      "detail": "首次安装选择，默认 Solo。按根目录 VIBE_COLLABORATION 执行，不由任务、模型或检查点覆盖。"
+    },
+    {
+      "id": "solo",
+      "kind": "ai",
+      "row": 2,
+      "label": "Solo · 沿用原流程",
+      "detail": "保留已有评审与责任约定。不增加登记或确认，按原模式执行、验证、等待、返工或回退。"
+    },
+    {
+      "id": "team",
+      "kind": "check",
+      "row": 3,
+      "label": "多人分工 · 定位相关负责人",
+      "detail": "区分执行、模块、决定与集成责任；只找本次涉及的角色。"
+    },
+    {
+      "id": "cross",
+      "kind": "ai",
+      "row": 4,
+      "label": "Cross-team · 补充共同约定",
+      "detail": "明确契约版本、提供方、受影响消费方和集成负责人。内部工作各自推进。"
+    },
+    {
+      "id": "scope",
+      "kind": "check",
+      "row": 5,
+      "label": "核对本次行动边界",
+      "detail": "按事项核对决定来源、必要确认与上游条件；只暂停依赖该决定的部分。"
+    },
+    {
+      "id": "wait",
+      "kind": "check",
+      "row": 6,
+      "label": "等待上游条件",
+      "detail": "记下待交付版本或环境。独立工作继续，依赖就绪后复核。"
+    },
+    {
+      "id": "decide",
+      "kind": "human",
+      "row": 6,
+      "label": "由相应负责人决定",
+      "detail": "处理归属、范围、公共契约或独立评审问题，不通过任务改项目模式。",
+      "trigger": "新增决定、归属冲突或必需人工门。",
+      "resume": "确认后复核原节点；调整则重判；取消则核对恢复。"
+    },
+    {
+      "id": "pending",
+      "kind": "ai",
+      "row": 7,
+      "label": "等待有效答复",
+      "detail": "记录问题、所需参与方和恢复位置。超时不等于同意。"
+    },
+    {
+      "id": "resume",
+      "kind": "check",
+      "row": 8,
+      "label": "复核决定适用性",
+      "detail": "核对来源、范围、版本和实际执行状态。已有有效结果不重复执行。"
+    },
+    {
+      "id": "work",
+      "kind": "ai",
+      "row": 9,
+      "label": "各执行方按约定实施",
+      "detail": "依据既有交付模式产出组件和证据。已完成的步骤直接复用。"
+    },
+    {
+      "id": "test",
+      "kind": "check",
+      "row": 10,
+      "label": "验证请求范围内的结果",
+      "detail": "组件交付核对局部结果；整体交付还需组合验证与适用的人员确认。"
+    },
+    {
+      "id": "cancel",
+      "kind": "ai",
+      "row": 11,
+      "label": "核对取消后的实际状态",
+      "detail": "只按授权恢复本次变更，验证结果；未完成的恢复标为待处理。"
+    },
+    {
+      "id": "end",
+      "kind": "terminal",
+      "row": 12,
+      "label": "交付实际结果",
+      "detail": "区分组件、整体、取消与恢复结果。未通过的项目明确列出，交付不自动触发发布。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "mode",
+      "label": "读取约定",
+      "kind": "normal"
+    },
+    {
+      "from": "mode",
+      "to": "solo",
+      "label": "Solo 或旧项目缺省",
+      "kind": "normal"
+    },
+    {
+      "from": "solo",
+      "to": "end",
+      "label": "按原流程报告",
+      "kind": "normal"
+    },
+    {
+      "from": "mode",
+      "to": "team",
+      "label": "两种多人模式",
+      "kind": "normal"
+    },
+    {
+      "from": "mode",
+      "to": "decide",
+      "label": "声明冲突",
+      "kind": "normal"
+    },
+    {
+      "from": "team",
+      "to": "cross",
+      "label": "Cross-team",
+      "kind": "normal"
+    },
+    {
+      "from": "team",
+      "to": "scope",
+      "label": "团队内",
+      "kind": "normal"
+    },
+    {
+      "from": "cross",
+      "to": "scope",
+      "label": "核对共同边界",
+      "kind": "normal"
+    },
+    {
+      "from": "scope",
+      "to": "decide",
+      "label": "缺有效决定",
+      "kind": "normal"
+    },
+    {
+      "from": "scope",
+      "to": "wait",
+      "label": "缺依赖",
+      "kind": "normal"
+    },
+    {
+      "from": "wait",
+      "to": "scope",
+      "label": "条件就绪",
+      "kind": "rework"
+    },
+    {
+      "from": "scope",
+      "to": "work",
+      "label": "范围已明确",
+      "kind": "normal"
+    },
+    {
+      "from": "decide",
+      "to": "pending",
+      "label": "等待中",
+      "kind": "normal"
+    },
+    {
+      "from": "pending",
+      "to": "resume",
+      "label": "收到答复",
+      "kind": "normal"
+    },
+    {
+      "from": "decide",
+      "to": "resume",
+      "label": "已有结论",
+      "kind": "normal"
+    },
+    {
+      "from": "resume",
+      "to": "mode",
+      "label": "核实原设置",
+      "kind": "rework"
+    },
+    {
+      "from": "resume",
+      "to": "scope",
+      "label": "继续或调整",
+      "kind": "rework"
+    },
+    {
+      "from": "resume",
+      "to": "cancel",
+      "label": "确认取消",
+      "kind": "normal"
+    },
+    {
+      "from": "work",
+      "to": "test",
+      "label": "提交证据",
+      "kind": "normal"
+    },
+    {
+      "from": "test",
+      "to": "work",
+      "label": "技术失败返工",
+      "kind": "rework"
+    },
+    {
+      "from": "test",
+      "to": "scope",
+      "label": "需决定或依赖",
+      "kind": "rework"
+    },
+    {
+      "from": "test",
+      "to": "end",
+      "label": "验收通过",
+      "kind": "normal"
+    },
+    {
+      "from": "cancel",
+      "to": "end",
+      "label": "报告实际状态",
+      "kind": "normal"
+    }
+  ]
+}
