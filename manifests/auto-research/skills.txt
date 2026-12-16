@@ -36,6 +36,7 @@ aris/skills/paper-illustration
 
 # maintained multi-perspective paper review
 academic-paper-reviewer
+p-accept
 
 # first-party mine/* skills
 paperreview-ai-review

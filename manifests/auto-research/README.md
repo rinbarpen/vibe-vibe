@@ -9,6 +9,7 @@
 - **aris** — 研究编排框架（文献调研、想法发现、实验规划、论文写作）
 - **paper-review** — 证据驱动的 ML/AI 论文评审与投稿前自审（由根目录 `skills/paper-review` Git 子模块管理）
 - **paperreview** — 自动论文评审（4 轮自主评审循环、数值声明校验、引用校验）
+- **p-accept** — 与目标会议历史录用论文做匿名比较，独立于 PaperReview。模板安装技能说明，首次使用按 `.agents/skills/p-accept/SKILL.md` 配置 [上游引擎](https://github.com/mikutyan4/P-Accept)。示例：“用 P-Accept 对标 ICLR 2027，评估 draft.pdf。”
 - **autofigure** — 自动图表生成（确定性 SVG 架构图、AI 插图、数据驱动图表）
 - **nature-figure** — `skills/nature-skills` 上游子模块中的 Nature 级论文绘图技能，依赖同仓库 `nature-shared`；用于高质量数据图、多面板结果图和 venue-aware figure QA
 - **anti-defensive-writing** — 中英文 anti-defensive writing skill，作为可选写作审计器，按需单独获取，默认安装不包含
