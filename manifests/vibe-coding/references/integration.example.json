@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "N-24",
+  "integrator": "集成人",
+  "candidate": "notification:rc3",
+  "components": {
+    "N-21": {
+      "version": "web:r8",
+      "owner": "小周",
+      "test": {"version": "web:r8", "contracts": {"preferences": "v2"}, "result": "pass", "evidence": "E-21"}
+    },
+    "N-22": {
+      "version": "account:r5",
+      "owner": "阿岚",
+      "test": {"version": "account:r5", "contracts": {"preferences": "v2", "delivery-event": "v2"}, "result": "pass", "evidence": "E-22"}
+    },
+    "N-23": {
+      "version": "mail:r7",
+      "owner": "邮件组",
+      "test": {"version": "mail:r7", "contracts": {"delivery-event": "v1"}, "result": "pass", "evidence": "E-23"}
+    }
+  },
+  "contracts": {
+    "preferences": {"version": "v2", "provider": "N-22", "consumers": ["N-21"]},
+    "delivery-event": {"version": "v2", "provider": "N-22", "consumers": ["N-23"]}
+  },
+  "required_checks": ["关闭营销邮件后重登，交易通知仍送达"],
+  "required_approvals": ["账户组", "邮件组"],
+  "checks": {},
+  "approvals": {}
+}

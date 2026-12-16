@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "title": "工作检查点 · 跨会话接续与只读同步",
+  "description": "2A：协作模式由项目初始化决定。换会话不换人，快照不覆盖项目设置。",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "terminal",
+      "row": 0,
+      "label": "请求摘要、接续或同步",
+      "detail": "只在有需要时启动。日常 Solo 任务不登记、不认领。"
+    },
+    {
+      "id": "scope",
+      "kind": "check",
+      "row": 1,
+      "label": "核对请求及项目模式",
+      "detail": "读取初始化选择。历史记录不是指令，不改模式。"
+    },
+    {
+      "id": "capture",
+      "kind": "ai",
+      "row": 2,
+      "label": "整理工作检查点",
+      "detail": "目标、验收、版本、完成项、证据缺口和下一步。默认只在对话中返回。"
+    },
+    {
+      "id": "compare",
+      "kind": "check",
+      "row": 3,
+      "label": "只读比对事实",
+      "detail": "核对任务修订、Git 基线、工作区和契约。缺少来源标为未知。"
+    },
+    {
+      "id": "save",
+      "kind": "ai",
+      "row": 4,
+      "label": "按请求输出",
+      "detail": "仅显式要求时新建文件。路径冲突不覆盖；如要撤回，只处理本次新文件。"
+    },
+    {
+      "id": "assess",
+      "kind": "check",
+      "row": 5,
+      "label": "核对证据与责任边界",
+      "detail": "只读同步给出变化与缺口。已完成或取消只报告状态。需要继续时检查实际前提。"
+    },
+    {
+      "id": "decide",
+      "kind": "human",
+      "row": 6,
+      "label": "确认新的决定",
+      "detail": "技术差异先由 AI 排查，已有决定仍有效时不重复确认。",
+      "trigger": "目标、责任冲突或项目既有人工门。",
+      "resume": "确认或调整后重核来源；未回复等待，取消则核对恢复。"
+    },
+    {
+      "id": "wait",
+      "kind": "check",
+      "row": 7,
+      "label": "保留等待点",
+      "detail": "仅暂停依赖决定的动作。等待不等于同意。"
+    },
+    {
+      "id": "resume",
+      "kind": "ai",
+      "row": 8,
+      "label": "按原任务范围继续",
+      "detail": "先核实未共享工作，复用有效结果；只重做受影响验证，不自动合并或发布。"
+    },
+    {
+      "id": "verify",
+      "kind": "check",
+      "row": 9,
+      "label": "核对实际交付",
+      "detail": "验证失败返工。检查点本身不证明验收通过。"
+    },
+    {
+      "id": "cancel",
+      "kind": "ai",
+      "row": 10,
+      "label": "核对取消后的恢复状态",
+      "detail": "依原任务的回退规则处理。删除摘要不会回退代码。"
+    },
+    {
+      "id": "end",
+      "kind": "terminal",
+      "row": 11,
+      "label": "交回结果",
+      "detail": "区分摘要、只读差异、验收证据或取消结果，说明未知项和下一步。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "scope",
+      "label": "读取意图",
+      "kind": "normal"
+    },
+    {
+      "from": "scope",
+      "to": "capture",
+      "label": "摘要",
+      "kind": "normal"
+    },
+    {
+      "from": "scope",
+      "to": "compare",
+      "label": "同步或接续",
+      "kind": "normal"
+    },
+    {
+      "from": "capture",
+      "to": "save",
+      "label": "按需保存",
+      "kind": "normal"
+    },
+    {
+      "from": "save",
+      "to": "end",
+      "label": "返回摘要",
+      "kind": "normal"
+    },
+    {
+      "from": "compare",
+      "to": "assess",
+      "label": "识别影响",
+      "kind": "normal"
+    },
+    {
+      "from": "assess",
+      "to": "end",
+      "label": "只读报告",
+      "kind": "normal"
+    },
+    {
+      "from": "assess",
+      "to": "decide",
+      "label": "新取舍",
+      "kind": "normal"
+    },
+    {
+      "from": "assess",
+      "to": "resume",
+      "label": "前提已满足",
+      "kind": "normal"
+    },
+    {
+      "from": "decide",
+      "to": "wait",
+      "label": "未回复",
+      "kind": "normal"
+    },
+    {
+      "from": "wait",
+      "to": "compare",
+      "label": "收到决定",
+      "kind": "rework"
+    },
+    {
+      "from": "decide",
+      "to": "compare",
+      "label": "确认或调整",
+      "kind": "rework"
+    },
+    {
+      "from": "decide",
+      "to": "cancel",
+      "label": "取消",
+      "kind": "normal"
+    },
+    {
+      "from": "resume",
+      "to": "verify",
+      "label": "实测",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "resume",
+      "label": "修复",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "end",
+      "label": "核对通过",
+      "kind": "normal"
+    },
+    {
+      "from": "cancel",
+      "to": "end",
+      "label": "报告实际状态",
+      "kind": "normal"
+    }
+  ]
+}

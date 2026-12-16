@@ -12,7 +12,7 @@ from .manifest_update import _is_resource, render_manifest
 from .portable import LEGACY, NATIVE, render as render_portable
 from .project_update import _options, _recorded_skill, _stage_records, _stage_skill
 from .rollback import checked_path
-from .setup import STATE, digest, read_state, _merge_import, _import_block
+from .setup import STATE, digest, preserve_vibe_readme, read_state, setup_provider, _merge_import, _import_block
 from .harness_rules import PROJECT_INDEX, hosts, merge_project_index, project_index
 from .skill import _is_excluded, _copy_first_party_bundle, _BUNDLES
 from .transaction import Change, apply_update, ensure_separate
@@ -38,6 +38,8 @@ def _setup_resource(name, relative, state):
         return False
     if text.startswith('outline/') or text == 'notes/_index.md':
         return False
+    if name == 'vibe-coding' and text == 'VIBE_COLLABORATION':
+        return False  # Initialization-only project policy, never an update payload.
     if text == 'VIBE.md' and name != 'vibe-coding':
         return False
     return True
@@ -186,6 +188,9 @@ def update_project(root, target, *, manifests=None, skills=None, dry_run=False):
             effective = (dict(state['manifests'][name]['options']) if configured else _options(manifest, stored, {}))
             rendered = stage / f'manifest-{index}'
             if configured:
+                if name == 'vibe-coding':
+                    preserve_vibe_readme(target, state)
+                    effective['provider'] = setup_provider(state['manifests'][name])
                 proposed = _stage_setup_manifest(manifest, target, rendered, state, effective)
             else:
                 native = NATIVE.get(manifest.name)

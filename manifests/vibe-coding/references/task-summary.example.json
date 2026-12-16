@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {"id": "N-20", "milestone": "通知设置"},
+    {"id": "N-21", "parent": "N-20", "issue": "42"},
+    {"id": "N-22", "parent": "N-20", "issue": "43"},
+    {"id": "N-23", "parent": "N-20", "unknown": "等邮件组提供共享契约的验收引用"}
+  ]
+}

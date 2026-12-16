@@ -14,14 +14,18 @@ Inspect a user-supplied reference first. Otherwise select an accessible referenc
 
 Examples: actual comparisons → reproducible plotting; Markdown architecture → text-native structure; real map or edge table → spatial or network analysis; factory dashboard → operational tasks, data status and recovery; a scientific method plus result figure → separate semantic and data routes. Preserve requested tools and editable formats, verify availability, and report a specific missing dependency rather than silently substituting a static image.
 
-Optional structured aid, run from the installed Omnidraw skill directory:
+For a routing suggestion, choose each `--part` yourself and run the following examples from the Omnidraw skill directory. The helper does not classify free text.
 
 ```bash
+# Show how the research fits together, not a sequence of steps.
+python3 scripts/route_scene.py --part structure --structure-kind research --content ready --data not-needed --format 'SVG + editable source'
+# Use process for a confirmed sequence. Repeat --part for a mixed figure.
+python3 scripts/route_scene.py --part process --content ready --data not-needed --format svg
 python3 scripts/route_scene.py --part scientific --part data --data ready --format 'PDF + editable source' --scientific --user-reference
 python3 scripts/route_scene.py --part data --data missing --format png
 ```
 
-The assistant classifies each part; this helper does not interpret natural language, search references, inspect tool availability, or create figures. It returns candidates only. Missing data returns exit 1 and invalid combinations return exit 2.
+The helper suggests tools and reference criteria without searching for examples, checking tool availability, or drawing. For structure and process figures, omitting `--content` means `unknown`: check the source material first. Missing inputs return exit code 1, as in the last example; invalid combinations return 2.
 
 ## Choose a production route
 
@@ -39,8 +43,6 @@ The assistant classifies each part; this helper does not interpret natural langu
 | Geographic distributions, administrative areas, trajectories, or spatial relationships | `claude-scientific-skills/skills/geopandas` | Verify coordinate systems, spatial joins, boundaries, and data licensing; deliver maps with reproducible code rather than inferring geographic data from an image |
 
 These are capability sources, not a requirement to install every dependency. The current repository has no standalone `plotly` Skill: Plotly is a backend covered by `scientific-visualization`. `creating-dashboards` handles the application layer, while `visual-explainer` handles explanations; neither replaces metric definitions or actual data analysis.
-
-For the structured helper, the caller classifies first: `python3 scripts/route_scene.py --part structure --structure-kind research --content ready --data not-needed --format 'SVG + editable source'`; use `--part process` for a confirmed technical route. It does not classify free text, search references, probe tools, or draw. Missing content returns 1; the default `--content unknown` requires source checks.
 
 ## Installation and resolution in installed projects
 

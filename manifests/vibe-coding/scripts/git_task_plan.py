@@ -26,6 +26,13 @@ def overlap(left: str, right: str) -> bool:
     return left == right or left.startswith(right + "/") or right.startswith(left + "/")
 
 
+def task_branch(slug: str) -> str:
+    if (not isinstance(slug, str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,47}", slug)
+            or re.fullmatch(r"con|prn|aux|nul|com[1-9]|lpt[1-9]", slug)):
+        raise ValueError(f"Invalid or duplicate task id: {slug!r}")
+    return f"task/{slug}"
+
+
 def prepare(root: Path, worktree_root: Path, source: Path) -> tuple[Path, dict]:
     payload = json.loads(source.read_text(encoding="utf-8"))
     if not isinstance(payload, dict) or set(payload) != {"base", "tasks"}:
@@ -53,8 +60,8 @@ def prepare(root: Path, worktree_root: Path, source: Path) -> tuple[Path, dict]:
         if not isinstance(item, dict) or set(item) != {"id", "writes"}:
             raise ValueError("Each independent task needs exactly id and writes")
         slug, paths = item["id"], item["writes"]
-        if (not isinstance(slug, str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,47}", slug)
-                or re.fullmatch(r"con|prn|aux|nul|com[1-9]|lpt[1-9]", slug) or slug in ids):
+        branch = task_branch(slug)
+        if slug in ids:
             raise ValueError(f"Invalid or duplicate task id: {slug!r}")
         ids.add(slug)
         if not isinstance(paths, list) or not paths:
@@ -65,7 +72,6 @@ def prepare(root: Path, worktree_root: Path, source: Path) -> tuple[Path, dict]:
                 if overlap(key, claimed):
                     raise ValueError(f"{slug}: {path!r} overlaps {owner}'s claimed path {claimed!r}")
             claims.append((key, slug))
-        branch = f"task/{slug}"
         if any(overlap(branch, name.casefold()) for name in branches):
             raise ValueError(f"{branch} already exists or conflicts; inspect it instead of resetting it")
         destination = parent / slug

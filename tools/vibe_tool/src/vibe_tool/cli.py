@@ -45,7 +45,7 @@ def _build_parser() -> argparse.ArgumentParser:
     configure_projects(subs)
 
     # ── setup (portable, agent-facing project configuration) ──
-    from .setup import configure as configure_setup
+    from .setup import collaboration_option, configure as configure_setup
     setup_p = subs.add_parser("setup", help="Portable Codex/Claude project setup with preview and rollback")
     configure_setup(setup_p)
     setup_p.set_defaults(func=_cmd_setup)
@@ -54,8 +54,9 @@ def _build_parser() -> argparse.ArgumentParser:
     init_p = subs.add_parser("init", help="Initialize a new project from a manifest")
     init_p.add_argument("manifest", help="Manifest name")
     init_p.add_argument("target", nargs="?", default=".", help="Target directory (default: current)")
+    collaboration_option(init_p)
     init_p.add_argument("--scenario", default="", help="Comma-separated scenario names")
-    init_p.add_argument("--provider", choices=("git", "github", "gitlab", "gitee", "gitea"), default="github", help="Code hosting provider (default: github)")
+    init_p.add_argument("--provider", choices=("git", "github", "gitlab", "gitee", "gitea"), help="Code hosting provider (vibe-coding: reuse installed choice, initially github)")
     init_p.add_argument("-f", "--force", action="store_true", help="Overwrite existing files")
     init_p.add_argument("-n", "--dry-run", action="store_true", help="Preview changes without writing")
     init_p.add_argument("-o", "--owner", default="", help="Default owner (github-enterprise)")
@@ -72,10 +73,11 @@ def _build_parser() -> argparse.ArgumentParser:
     am_p = add_subs.add_parser("manifest", help="Add a manifest to an existing project")
     am_p.add_argument("manifest_name", help="Manifest name")
     am_p.add_argument("target", nargs="?", default=".", help="Target directory (default: current)")
+    collaboration_option(am_p)
     am_p.add_argument("--scenario", default="", help="Scenario selection (for manifests that support it)")
     am_p.add_argument("-f", "--force", action="store_true", help="Overwrite existing files")
     am_p.add_argument("-n", "--dry-run", action="store_true", help="Preview changes without writing")
-    am_p.add_argument("--provider", choices=("git", "github", "gitlab", "gitee", "gitea"), default="github", help="Code hosting provider (default: github)")
+    am_p.add_argument("--provider", choices=("git", "github", "gitlab", "gitee", "gitea"), help="Code hosting provider (vibe-coding: reuse installed choice, initially github)")
     am_p.add_argument("-o", "--owner", default="", help="Default owner (github-enterprise)")
     am_p.add_argument("--org", default="", help="GitHub organization (github-enterprise)")
     am_p.add_argument("--repo", default="", help="GitHub repository (github-enterprise)")
@@ -475,9 +477,23 @@ def _cmd_stats_reset(args) -> int:
     return 0
 
 
-def _collect_kwargs(args, source_attr: str = "manifest") -> list:
+def _collect_kwargs(args, source_attr: str = "manifest") -> dict[str, str]:
     """Collect extra keyword arguments for init scripts from parsed args."""
+    from .setup import collaboration_choice, installed_provider
     kwargs: dict[str, str] = {}
+    mode = collaboration_choice(args)
+    if mode:
+        if getattr(args, source_attr) != "vibe-coding":
+            raise ValueError("--collaboration applies only to vibe-coding")
+        kwargs["collaboration"] = mode
+    if getattr(args, source_attr) == "vibe-coding":
+        from .installations import load_installations
+        records = load_installations(Path(args.target or "."))
+        saved = installed_provider(records)
+        if args.provider and args.provider != saved and "vibe-coding" in records["manifests"] and not args.force:
+            raise ValueError(f"Installed provider is {saved}. To change it, use setup for setup projects "
+                             "or update manifest vibe-coding --provider for init/add projects.")
+        kwargs["provider"] = saved
     for key in ("scenario", "provider", "owner", "org", "repo", "email"):
         val = getattr(args, key, None)
         if val:

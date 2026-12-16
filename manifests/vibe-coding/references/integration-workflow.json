@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "title": "跨任务验收 · 从候选组合到本地合并",
+  "description": "2C-3：按同一组版本验证。局部结果、组合通过、代码合并和发布是不同事实。",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "terminal",
+      "row": 0,
+      "label": "请求联调或本地合并",
+      "detail": "每个组件标明版本和执行人，指定集成人。普通单人任务按原流程。"
+    },
+    {
+      "id": "collect",
+      "kind": "ai",
+      "row": 1,
+      "label": "确定候选组合",
+      "detail": "复用产物或在新工作区组合已确认的分支。目标分支暂不移动。"
+    },
+    {
+      "id": "components",
+      "kind": "check",
+      "row": 2,
+      "label": "核对依赖和各方测试",
+      "detail": "匹配组件、契约名称与版本。只暂停缺证据的范围，保留仍有效的局部结果。"
+    },
+    {
+      "id": "test",
+      "kind": "ai",
+      "row": 3,
+      "label": "在同一组版本运行联调",
+      "detail": "验证真实业务路径，记录组合指纹、测试结果和证据。失败定位到执行人。"
+    },
+    {
+      "id": "evidence",
+      "kind": "check",
+      "row": 4,
+      "label": "逐项核对结果与确认",
+      "detail": "按既定要求逐项复核。旧版本答复、缺失证据或模拟结果不替代规定的联调。"
+    },
+    {
+      "id": "decision",
+      "kind": "human",
+      "row": 5,
+      "label": "处理约定的人工决定",
+      "detail": "只处理需要的新决定。",
+      "trigger": "出现业务取舍、契约调整或约定的人审尚未完成。",
+      "resume": "确认后 AI 回到证据检查，版本改变则重新组合。"
+    },
+    {
+      "id": "wait",
+      "kind": "check",
+      "row": 6,
+      "label": "保留缺口与等待条件",
+      "detail": "只等待有关版本、证据或决定。独立工作继续，条件改变后重新核实。"
+    },
+    {
+      "id": "fix",
+      "kind": "ai",
+      "row": 7,
+      "label": "修复并保留有效进展",
+      "detail": "技术冲突由 AI 处理。依赖或决定未齐则保留等待，条件变化后复验。"
+    },
+    {
+      "id": "preflight",
+      "kind": "check",
+      "row": 8,
+      "label": "检查合并条件和范围",
+      "detail": "再次核对基线、分支、工作区和预览指纹。仅验收时不合并。"
+    },
+    {
+      "id": "land",
+      "kind": "ai",
+      "row": 9,
+      "label": "明确要求才快进本地目标",
+      "detail": "只合入已测试的精确提交。不推送、不删除分支，不代办远程合并。"
+    },
+    {
+      "id": "verify",
+      "kind": "check",
+      "row": 10,
+      "label": "核实目标提交并复验",
+      "detail": "核对实际目标、祖先关系与行为。状态不明时先查工作区，不盲目重试。"
+    },
+    {
+      "id": "rollback",
+      "kind": "ai",
+      "row": 11,
+      "label": "按恢复点撤销并复验",
+      "detail": "未完成合并在候选区处理，已共享变更按项目规则反向提交。保留其他任务。"
+    },
+    {
+      "id": "end",
+      "kind": "terminal",
+      "row": 12,
+      "label": "分别交付各项状态",
+      "detail": "说明局部通过、组合结果、确认缺口、实际合并及恢复结果。发布另行决定。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "collect",
+      "label": "选择范围",
+      "kind": "normal"
+    },
+    {
+      "from": "collect",
+      "to": "components",
+      "label": "已有候选",
+      "kind": "normal"
+    },
+    {
+      "from": "components",
+      "to": "test",
+      "label": "依赖齐备",
+      "kind": "normal"
+    },
+    {
+      "from": "components",
+      "to": "wait",
+      "label": "缺件或冲突",
+      "kind": "normal"
+    },
+    {
+      "from": "test",
+      "to": "evidence",
+      "label": "提交证据",
+      "kind": "normal"
+    },
+    {
+      "from": "evidence",
+      "to": "decision",
+      "label": "新决定或人审",
+      "kind": "normal"
+    },
+    {
+      "from": "evidence",
+      "to": "fix",
+      "label": "失败或过期",
+      "kind": "normal"
+    },
+    {
+      "from": "evidence",
+      "to": "preflight",
+      "label": "证据已齐",
+      "kind": "normal"
+    },
+    {
+      "from": "decision",
+      "to": "evidence",
+      "label": "确认后复核",
+      "kind": "rework"
+    },
+    {
+      "from": "decision",
+      "to": "wait",
+      "label": "调整或等待",
+      "kind": "normal"
+    },
+    {
+      "from": "decision",
+      "to": "rollback",
+      "label": "终止并恢复",
+      "kind": "normal"
+    },
+    {
+      "from": "fix",
+      "to": "collect",
+      "label": "修复或解除等待",
+      "kind": "rework"
+    },
+    {
+      "from": "fix",
+      "to": "end",
+      "label": "报告缺口",
+      "kind": "normal"
+    },
+    {
+      "from": "preflight",
+      "to": "end",
+      "label": "只读验收",
+      "kind": "normal"
+    },
+    {
+      "from": "preflight",
+      "to": "collect",
+      "label": "前提改变",
+      "kind": "rework"
+    },
+    {
+      "from": "preflight",
+      "to": "land",
+      "label": "允许合并",
+      "kind": "normal"
+    },
+    {
+      "from": "land",
+      "to": "verify",
+      "label": "回读结果",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "end",
+      "label": "确认或待核实",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "rollback",
+      "label": "已决定回退",
+      "kind": "normal"
+    },
+    {
+      "from": "rollback",
+      "to": "end",
+      "label": "报告恢复结果",
+      "kind": "normal"
+    },
+    {
+      "from": "wait",
+      "to": "collect",
+      "label": "条件改变",
+      "kind": "rework"
+    },
+    {
+      "from": "wait",
+      "to": "end",
+      "label": "暂未解除",
+      "kind": "normal"
+    }
+  ]
+}

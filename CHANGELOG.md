@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.20.1] - 2026-12-16
+
+### Fixed
+- 修复 macOS 上省略 `--collaboration` 时 `vibe-init.sh` 因空参数数组而中断的问题。首次安装仍默认单人，重复安装沿用项目已选的协作模式。
+
+## [0.20.0] - 2026-12-16
+
+### Added
+- vibe-coding 支持在首次安装时选择单人、团队或跨团队协作。项目根目录的 `VIBE_COLLABORATION` 保存模式，默认单人；更新、换会话或读取团队任务不会自动切换模式。
+- 新增任务检查点、接续、认领与交接工具。并行检查按任务依赖、写入路径、独占资源和接口版本识别冲突。
+- 支持按需读取 GitHub、Gitea、Gitee 和 GitLab 的工单与 PR/MR，汇总任务进度。工单写回需先预览、确认并回读；内网实例可指定 API 地址。
+- 支持在独立 Git 工作区准备联调版本，核对组件、契约、组合测试和验收记录。通过检查并明确确认后可快进本地目标分支，不自动推送或发布。
+
+### Changed
+- vibe-tool 0.7.0 为 `init`、`add manifest` 和 `setup` 增加 `--collaboration`。vibe-coding 新项目统一默认使用 GitHub，已有项目沿用记录的平台；纯本地 Git 可选 `--provider=git`。
+- 在中英文 README 和 CLI 参考中增加协作设置入口，随模板分发操作指南、示例、流程图及可编辑图源。
+
+### Fixed
+- 同步 CLI 版本声明和包元数据，修复 `vibe --version` 一直显示 0.1.0 的问题。
+- 刷新 setup 项目时保留用户修改的 README，更新未改动的受管 `VIBE.md`，遇到本地指令冲突时在写入前停止。
+- 补齐 Omnidraw 和 Manifest 工作流英文指南中的命令示例。中英文技能目录改为链接到本页的 Visual Explainer 安装说明，未检出子模块时也可阅读。
+
 ## [0.19.0] - 2026-12-16
 
 ### Added

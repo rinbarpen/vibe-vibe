@@ -62,7 +62,7 @@ Selected collections include:
 - [Z-Writing](../mine/z-writing/SKILL.md): Unified Chinese/English writing entry combining AI Vibe voice/drafting with z-humanizer editing, scoped to ordinary, office, academic and proposal writing; `vibe add skill z-writing <target>`
 - [Chinese-WebNovel-Skill](../skills/chinese-webnovel-skill): Chinese web-novel planning, chapter outlines, drafting, and completion review
 - [Pretty Mermaid Skills](../skills/Pretty-mermaid-skills): Mermaid diagram generation and rendering
-- [Visual Explainer](../skills/visual-explainer/plugins/visual-explainer): turn architectures, workflows, code changes, plans, and comparison tables into standalone HTML explanations; see the installation example below.
+- [Visual Explainer](#visual-explanations-visual-explainer): turn architectures, workflows, code changes, plans, and comparison tables into standalone HTML explanations.
 - [Unity Game Development](../mine/unity-game-development): end-to-end game production, 3D/DCC modeling, game testing, and executor/Reviewer roles; install a bundle, stage, or individual capability
 - [State Machine Reasoning](../mine/state-machine-reasoning): model decisions, debugging, research, and workflow analysis as state machines with Mermaid visualizations
 - [Omnippt](../mine/omnippt): on-demand sub-skills for requirements research, narrative outlines, slide planning, visual design, native production, and independent review of editable presentations
@@ -101,11 +101,12 @@ The entry point does not automatically install every optional source or runtime.
 
 ### Visual explanations: Visual Explainer
 
-The [upstream project](https://github.com/nicobailon/visual-explainer) is tracked as the `skills/visual-explainer/` Git submodule; its installable payload is `plugins/visual-explainer/`.
+Use Visual Explainer for architecture and data-flow explanations, visual diff reviews, plan comparisons, project recaps, and HTML slides. Keep using Matplotlib, Plotly, scientific-visualization, and related skills for statistical and research plots.
 
-Use it for architecture and data-flow explanations, visual diff reviews, plan comparisons, project recaps, and HTML slides. Keep using Matplotlib, Plotly, scientific-visualization, and related skills for their existing statistical and research plotting workflows.
+The [upstream project](https://github.com/nicobailon/visual-explainer) is a Git submodule. The skill installs from `skills/visual-explainer/plugins/visual-explainer/`. Run these commands from the repository root, skipping the first if the submodule is already checked out.
 
 ```bash
+git submodule update --init -- skills/visual-explainer
 vibe add skill visual-explainer ../my-project
 ```
 

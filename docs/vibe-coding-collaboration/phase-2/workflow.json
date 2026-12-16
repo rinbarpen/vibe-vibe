@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "title": "第二阶段设计 · 任务接续与责任转移",
+  "description": "默认 Solo 沿用原流程。多人任务中，认领要核实，交接要接收，证据要对应版本。等待只影响依赖该事项的部分。",
+  "nodes": [
+    {
+      "id": "start",
+      "row": 0,
+      "kind": "terminal",
+      "label": "开始、查询或恢复任务",
+      "detail": "核对第一阶段协作约定、请求范围及已有决定。"
+    },
+    {
+      "id": "read",
+      "row": 1,
+      "kind": "check",
+      "label": "谁继续？需要改状态吗？",
+      "detail": "读取可见的任务与实际版本。换会话不等于换人；仅查询始终只读。"
+    },
+    {
+      "id": "solo",
+      "row": 2,
+      "kind": "ai",
+      "label": "沿用原流程或只读同步",
+      "detail": "Solo 按原约定工作，按需生成摘要。任何模式下只查询就只报告快照，不更改指派。"
+    },
+    {
+      "id": "owner",
+      "row": 3,
+      "kind": "check",
+      "label": "多人 · 核对执行责任",
+      "detail": "核对修订及执行人。未申请交接而已有他人负责时，先协调，禁止抢占。"
+    },
+    {
+      "id": "assign",
+      "row": 4,
+      "kind": "ai",
+      "label": "认领或复用现有指派",
+      "detail": "本人负责则复用；无人负责时按约定条件登记。冲突或超时先刷新。"
+    },
+    {
+      "id": "handoff",
+      "row": 4,
+      "kind": "check",
+      "label": "换人 · 核对交接快照",
+      "detail": "新执行人只读检查版本可达性、未共享工作、证据与恢复点。缺件列出差异。"
+    },
+    {
+      "id": "accept",
+      "row": 5,
+      "kind": "human",
+      "label": "确认交接或协调归属",
+      "detail": "接收方确认版本，协调人处理冲突。未答复时等待；退回补件，撤回交接则原执行人继续。",
+      "trigger": "需要转移责任、缺少条件写入或归属冲突。",
+      "resume": "接受后登记；退回则原执行人补充；取消则核对恢复。"
+    },
+    {
+      "id": "confirm",
+      "row": 6,
+      "kind": "check",
+      "label": "回读最新责任和版本",
+      "detail": "未确认的范围暂缓写入。过期事件重读，重复确认不重复改派。"
+    },
+    {
+      "id": "scope",
+      "row": 7,
+      "kind": "check",
+      "label": "核对依赖、冲突与决定",
+      "detail": "检查写域、共享语义、约定版本与独占资源。只暂停相关动作。"
+    },
+    {
+      "id": "wait",
+      "row": 9,
+      "kind": "check",
+      "label": "等待依赖或资源",
+      "detail": "记下缺口和解除条件。独立工作继续，就绪后重新核对。"
+    },
+    {
+      "id": "decision",
+      "row": 8,
+      "kind": "human",
+      "label": "处理新取舍",
+      "detail": "找对应负责人。等待期间保留现有结论，不自动视为已批准。",
+      "trigger": "业务含义冲突、范围变化或必要人工门。",
+      "resume": "同意或调整后复核；取消则检查恢复。"
+    },
+    {
+      "id": "work",
+      "row": 10,
+      "kind": "ai",
+      "label": "从有效恢复点推进",
+      "detail": "复用仍有效的结果。记录变化、待验收产物与必要证据。"
+    },
+    {
+      "id": "verify",
+      "row": 11,
+      "kind": "check",
+      "label": "验证本轮交付",
+      "detail": "局部结果与整体结果分开。缺证据等依赖；技术失败由对应执行人返工。"
+    },
+    {
+      "id": "cancel",
+      "row": 12,
+      "kind": "ai",
+      "label": "取消后核对恢复",
+      "detail": "停止后续工作；按授权执行必要回退并验证。撤回交接不取消任务。"
+    },
+    {
+      "id": "finish",
+      "row": 13,
+      "kind": "terminal",
+      "label": "报告本轮实际结果",
+      "detail": "查询只给快照；交付按范围说明验收、缺口或恢复情况。未完成事项保留责任与下一步。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "read",
+      "label": "识别范围",
+      "kind": "normal"
+    },
+    {
+      "from": "read",
+      "to": "solo",
+      "label": "Solo 或仅查询",
+      "kind": "normal"
+    },
+    {
+      "from": "read",
+      "to": "owner",
+      "label": "多人写入",
+      "kind": "normal"
+    },
+    {
+      "from": "solo",
+      "to": "finish",
+      "label": "报告已知结果",
+      "kind": "normal"
+    },
+    {
+      "from": "owner",
+      "to": "assign",
+      "label": "本人或待领",
+      "kind": "normal"
+    },
+    {
+      "from": "owner",
+      "to": "handoff",
+      "label": "已提出交接",
+      "kind": "normal"
+    },
+    {
+      "from": "owner",
+      "to": "accept",
+      "label": "归属冲突",
+      "kind": "normal"
+    },
+    {
+      "from": "assign",
+      "to": "confirm",
+      "label": "读取结果",
+      "kind": "normal"
+    },
+    {
+      "from": "handoff",
+      "to": "accept",
+      "label": "提交复核结果",
+      "kind": "normal"
+    },
+    {
+      "from": "accept",
+      "to": "confirm",
+      "label": "接受并登记",
+      "kind": "normal"
+    },
+    {
+      "from": "accept",
+      "to": "handoff",
+      "label": "补件",
+      "kind": "rework"
+    },
+    {
+      "from": "accept",
+      "to": "cancel",
+      "label": "取消任务",
+      "kind": "normal"
+    },
+    {
+      "from": "confirm",
+      "to": "owner",
+      "label": "失效或冲突",
+      "kind": "rework"
+    },
+    {
+      "from": "confirm",
+      "to": "scope",
+      "label": "已核实",
+      "kind": "normal"
+    },
+    {
+      "from": "scope",
+      "to": "wait",
+      "label": "缺依赖",
+      "kind": "normal"
+    },
+    {
+      "from": "scope",
+      "to": "decision",
+      "label": "需人决定",
+      "kind": "normal"
+    },
+    {
+      "from": "scope",
+      "to": "work",
+      "label": "已就绪",
+      "kind": "normal"
+    },
+    {
+      "from": "wait",
+      "to": "confirm",
+      "label": "条件变化",
+      "kind": "rework"
+    },
+    {
+      "from": "decision",
+      "to": "confirm",
+      "label": "确认或调整",
+      "kind": "rework"
+    },
+    {
+      "from": "decision",
+      "to": "cancel",
+      "label": "取消",
+      "kind": "normal"
+    },
+    {
+      "from": "work",
+      "to": "verify",
+      "label": "提交产物",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "work",
+      "label": "技术返工",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "scope",
+      "label": "缺证据或评审",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "finish",
+      "label": "范围内通过",
+      "kind": "normal"
+    },
+    {
+      "from": "cancel",
+      "to": "finish",
+      "label": "说明恢复情况",
+      "kind": "normal"
+    }
+  ]
+}

@@ -29,14 +29,16 @@ def git(root: Path, *args: str, allowed=(0,)) -> str:
 def remote_info(name: str, url: str) -> dict:
     """Return provider metadata, never remote credentials, userinfo, or query strings."""
     host = None
+    port = None
     repository = None
     if "://" in url or url.startswith("file:"):
         try:
             parsed = urlsplit(url)
             host = parsed.hostname if parsed.scheme != "file" else None
+            port = parsed.port if host else None
             repository = parsed.path.strip("/") if host else None
         except ValueError:
-            pass
+            raise InspectionError("Malformed Git remote address; check its hostname and port") from None
     elif not re.match(r"^[A-Za-z]:[\\/]", url):
         match = re.fullmatch(r"(?:[^@/:]+@)?([^/:]+):(.+)", url)
         if match:
@@ -46,7 +48,8 @@ def remote_info(name: str, url: str) -> dict:
     provider = {"github.com": "github", "gitlab.com": "gitlab", "gitee.com": "gitee", "gitea.com": "gitea"}.get(
         host, "unknown" if host else "git",
     )
-    return {"name": name, "host": host, "repository": repository.removesuffix(".git") if repository else None,
+    return {"name": name, "host": host, "port": port,
+            "repository": repository.removesuffix(".git") if repository else None,
             "provider": provider}
 
 
@@ -84,6 +87,31 @@ def worktrees(root: Path) -> list[dict]:
     return result
 
 
+def recorded_provider(root: Path) -> str:
+    """Return the project selection, without guessing a provider from an internal domain."""
+    record = root / ".vibe-tool/installations.json"
+    if record.parent.is_symlink() or record.is_symlink():
+        raise InspectionError("Linked installation record; select --provider explicitly")
+    if not record.exists():
+        return "auto"
+    data = json.loads(record.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or type(data.get("schema_version")) is not int or data["schema_version"] != 1:
+        raise InspectionError("Invalid installation record; select --provider explicitly")
+    for key in ("manifests", "vibe-coding", "options"):
+        data = data.get(key, {})
+        if not isinstance(data, dict):
+            raise InspectionError("Invalid installation options; select --provider explicitly")
+    saved = data.get("provider")
+    if saved not in (None, "", "git", "github", "gitlab", "gitee", "gitea"):
+        raise InspectionError("Invalid provider in installation record")
+    return saved or "auto"
+
+
+def private_provider(root: Path) -> str:
+    saved = recorded_provider(root)
+    return saved if saved in ("gitea", "gitee", "gitlab") else "auto"
+
+
 def inspect_repo(root: Path | str, *, mode="local", remote=None, provider="auto",
                  branch=None, base=None, issue=None) -> dict:
     if mode not in ("local", "hosted") or provider not in ("auto", "github", "gitlab", "gitee", "gitea"):
@@ -109,6 +137,7 @@ def inspect_repo(root: Path | str, *, mode="local", remote=None, provider="auto"
     selected = next((r for r in remotes if r["name"] == remote), None)
     if selected is None and len(remotes) == 1:
         selected = remotes[0]
+    provider_source = "host" if provider == "auto" else "argument"
     if mode == "hosted":
         if not remotes:
             raise InspectionError("Hosted mode needs a configured remote; local mode remains available")
@@ -117,9 +146,17 @@ def inspect_repo(root: Path | str, *, mode="local", remote=None, provider="auto"
         if not selected["host"]:
             raise InspectionError("This remote is a local Git path; use local mode for plain Git collaboration")
         if provider == "auto" and selected["provider"] == "unknown":
-            raise InspectionError("Unknown host: select --provider github, gitlab, gitee, or gitea explicitly")
-    if selected is not None and provider != "auto":
-        selected = dict(selected, provider=provider)
+            if len(remotes) == 1:
+                provider = private_provider(root)
+                provider_source = "installation"
+            if provider == "auto":
+                raise InspectionError("Unknown host: select --provider github, gitlab, gitee, or gitea explicitly")
+    if selected is not None:
+        selected = dict(selected, provider_source=provider_source)
+        if provider != "auto":
+            selected["provider"] = provider
+            if all(selected[key] == selected["push_target"][key] for key in ("host", "port")):
+                selected["push_target"] = dict(selected["push_target"], provider=provider)
     names = {e["name"] for e in entries}
     if base is None:
         base = next((name for name in ("main", "master", current) if name in names), None)
@@ -138,7 +175,7 @@ def inspect_repo(root: Path | str, *, mode="local", remote=None, provider="auto"
     if mode == "local" and remotes:
         decisions.append("A remote is available; hosted PR/Issue interaction remains opt-in")
     if selected and any(selected.get(key) != selected["push_target"].get(key)
-                        for key in ("host", "repository")):
+                        for key in ("host", "port", "repository")):
         decisions.append("Fetch and push targets differ; confirm the publication target and PR base")
     return {
         "schema_version": 1, "root": str(root), "mode": mode, "network_performed": False,

@@ -14,6 +14,22 @@
 
 AI 会按 [配置契约](BOOTSTRAP.md) 识别环境、选择或编写项目规则、预览并安装，再核对结果与回退入口。配置入口使用 Python 3.10+ 标准库，面向 Windows、macOS、Linux，不要求 Bash 或全局安装 CLI；Git/Python 缺失时由 AI 先处理前置条件。业务代码、实验和文稿仍按你的实际任务继续完成。
 
+## Vibe Coding：初始化时选择协作模式
+
+`vibe-coding` 默认 **Solo（单人）**。首次用 `vibe setup`、`vibe init` 或 `vibe add manifest` 安装时，可加 `--collaboration=team`（团队分工）或 `--collaboration=cross-team`（跨团队契约）。选择保存在项目根目录的 `VIBE_COLLABORATION`。重复安装、更新、换 AI 或读取团队任务都不会把 Solo 自动切成 Team。
+
+**托管平台单独选。** 新项目默认 GitHub；团队用内网 Gitea 可运行 `vibe setup vibe-coding ./team-app --collaboration=team --provider=gitea`。也可选 `gitee`、`gitlab` 或纯本地 `git`。平台选择不改变单人模式。
+
+**哪些任务能一起做？** [本地并行检查](manifests/vibe-coding/references/parallel-check.md)按依赖、写入范围、共享资源和契约版本排批。支持单人多 AI，不联网、不派工。
+
+**明天还想接着做？** 说“给我一份接续摘要，不写文件”，或按需保存检查点。新会话可以核对实际代码、查看变化并从上次的下一步继续。单人开发不用建工单。
+
+**要把任务交给同事？** Team 和 Cross-team 可[查询、认领和交接任务](manifests/vibe-coding/references/task-handoff.md)。查询只读；接收人明确接受、登记并回读成功后才换人。优先沿用现有工单。
+
+**任务有变化，能合并了吗？** [工单同步](manifests/vibe-coding/references/task-sync.md)默认离线；按需联网查看 Issue、PR/MR，写回前先预览。[跨任务验收](manifests/vibe-coding/references/integration.md)核对同一组版本的联调和确认记录，明确要求后才合入本地分支。关闭工单不代表验收通过。
+
+[初始化示例](manifests/vibe-coding/README.md#协作模式设置) · [保存、恢复与进度同步](manifests/vibe-coding/README.md#跨会话接续) · [四种交付模式](manifests/vibe-coding/references/delivery-modes.md)
+
 ## 推荐的多模型协作方式
 
 对于需要规划、实现和审查的任务，推荐由 **Gemini-Neon 或 Opus-5.5 负责统筹，GPT 负责执行**：统筹模型明确目标、约束和验收标准，拆分工作并检查结果；GPT 在实际项目环境中读取规则、修改文件、运行检查，交回变更、命令、结果和未验证项。最终事实、关键取舍及提交决策仍由用户确认。模型名称按你的客户端实际提供的名称选择；这里是角色建议，不表示本仓库提供这些模型或自动调度功能。

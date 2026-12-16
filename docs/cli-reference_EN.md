@@ -48,6 +48,8 @@ vibe hook add ralph-loop demo
 
 ## Portable project configuration: `vibe setup`
 
+For `vibe-coding` only, the first `setup`, `init`, or `add manifest` accepts `--collaboration=solo|team|cross-team` (default: `solo`). The project stores its choice in `VIBE_COLLABORATION`. Reinstallation rejects conflicting modes. Updates preserve the setting. See [setup and task continuity](../manifests/vibe-coding/README.md) (Chinese).
+
 Use [BOOTSTRAP.md](../BOOTSTRAP.md) for the one-request AI workflow. The AI selects or authors a manifest; the installer does not keyword-classify natural language. Without a global CLI, run `scripts/setup-project.py` from the source checkout with a detected Python 3.10+ interpreter and the same arguments.
 
 ```text
@@ -57,7 +59,11 @@ vibe setup vibe-coding ../my-project --harness both --scenario fullstack-web --p
 vibe setup vibe-coding ../my-project --check
 ```
 
-`--harness generic|codex|claude|both` (`--agent` is an alias) defaults to both. `.agents/skills` remains canonical; Claude/both also receive complete `.claude/skills` copies. Repeat `--skill <canonical-name>` for additional capabilities. The default provider is git; setup does not initialize Git, commit, or start cloud work. All current templates have a shell-free rendering path; existing Python installers are reused and legacy init/add behavior is unchanged.
+For `vibe-coding`, the first install defaults to `--provider=github`; use `gitea`, `gitee`, `gitlab`, or plain `git` instead. Omitting the provider on subsequent setup keeps the recorded choice. Hosting and collaboration mode are independent. See [internal hosts](../manifests/vibe-coding/references/setup-guide.md) (Chinese).
+
+The installed project includes [issue sync](../manifests/vibe-coding/references/task-sync.md) and [integration checks](../manifests/vibe-coding/references/integration.md) (Chinese). The first offers opt-in network access and single-item writes. The second checks evidence offline and supports an explicit local fast-forward. Neither script runs during setup.
+
+`--harness generic|codex|claude|both` (`--agent` is an alias) defaults to both. `.agents/skills` remains canonical; Claude/both also receive complete `.claude/skills` copies. Repeat `--skill <canonical-name>` for additional capabilities. Setup does not initialize Git, commit, or start cloud work. All current templates have a shell-free rendering path; existing Python installers are reused and legacy init/add behavior is unchanged.
 
 Existing root instructions receive an idempotent import of `AGENTS.vibe-<name>.md` / `CLAUDE.vibe-<name>.md`; project README, output ledgers, release files, and business state are preserved. Other local conflicts stop before project writes. File changes, both skill locations, and installation records share one backed-up transaction with automatic failure rollback and a standalone restore script.
 

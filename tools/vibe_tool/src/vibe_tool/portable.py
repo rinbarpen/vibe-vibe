@@ -20,6 +20,37 @@ NATIVE = {
 LEGACY = {'vibe-coding', 'auto-research', 'ui-testing', 'fund-proposal'}
 
 VIBE_WORKFLOW_ASSETS = (
+    'references/collaboration-modes.md',
+    'references/collaboration-modes-workflow.json',
+    'references/collaboration-modes-workflow.svg',
+    'scripts/collaboration_route.py',
+    'scripts/collaboration_mode.py',
+    'scripts/collaboration_data.py',
+    'scripts/forge_issues.py',
+    'scripts/task_sync.py',
+    'references/task-sync.md',
+    'references/task-summary.example.json',
+    'references/task-sync-workflow.json',
+    'references/task-sync-workflow.svg',
+    'scripts/integration_git.py',
+    'scripts/integration_check.py',
+    'references/integration.md',
+    'references/integration.example.json',
+    'references/integration-workflow.json',
+    'references/integration-workflow.svg',
+    'scripts/parallel_check.py',
+    'references/parallel-check.md',
+    'references/parallel-check.example.json',
+    'references/parallel-check-workflow.json',
+    'references/parallel-check-workflow.svg',
+    'scripts/task_handoff.py',
+    'references/task-handoff.md',
+    'references/task-handoff-workflow.json',
+    'references/task-handoff-workflow.svg',
+    'scripts/task_context.py',
+    'references/task-context.md',
+    'references/task-context-workflow.json',
+    'references/task-context-workflow.svg',
     'references/roadmap.md',
     'references/roadmap-workflow.json',
     'references/roadmap-workflow.svg',
@@ -177,9 +208,17 @@ def _research(src, stage, options):
 
 
 def _vibe(src, stage, target, options):
-    provider = options.get('provider') or 'git'
+    provider = options.get('provider') or 'github'
     if provider not in {'git', 'github', 'gitlab', 'gitee', 'gitea'}:
         raise ValueError('Unknown code provider: ' + provider)
+    command = [sys.executable, str(src / 'scripts/collaboration_mode.py'),
+               str(target), '--stage', str(stage)]
+    if 'collaboration' in options:
+        command.append('--collaboration=' + options['collaboration'])
+    config = subprocess.run(command, capture_output=True, text=True, encoding='utf-8',
+                            env=dict(os.environ, PYTHONUTF8='1'))
+    if config.returncode:
+        raise ValueError(config.stderr.strip())
     # Copies instead of symlinks: no Windows Developer Mode/admin requirement.
     for name in ('AGENTS.md', 'CLAUDE.md'):
         _copy(src / 'VIBE.md', stage, name)

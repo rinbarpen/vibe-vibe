@@ -16,6 +16,22 @@ Already using an AI harness that reads/writes project files and runs commands, s
 
 The AI follows the [setup contract](BOOTSTRAP.md): inspect the environment, select or author the workflow, preview and install, then verify resources and report rollback. The setup entry uses Python 3.10+ standard libraries on Windows, macOS, and Linux; no Bash or globally installed CLI is needed. The AI handles missing Git/Python prerequisites first. Configuration does not replace the actual application, research, or writing task.
 
+## Vibe Coding: choose collaboration at initialization
+
+`vibe-coding` defaults to **Solo**. For a shared project, pass `--collaboration=team` or `--collaboration=cross-team` on the first `vibe setup`, `vibe init`, or `vibe add manifest`. The project stores the choice in `VIBE_COLLABORATION`. Reinstalling, updating, changing AI assistants, or opening a team task does not switch a Solo project to Team.
+
+**Choose hosting separately.** New projects default to GitHub. For an internal Gitea team, run `vibe setup vibe-coding ./team-app --collaboration=team --provider=gitea`. Other choices are `gitee`, `gitlab`, and local `git`. Choosing a host never enables Team mode.
+
+**What can run together?** [Offline parallel checks](manifests/vibe-coding/references/parallel-check.md) (Chinese) group tasks by dependencies, write paths, resources and contract versions. Solo users can plan multiple AI tasks without assigning work or going online.
+
+**Picking up tomorrow?** Ask for a summary without writing files, or save an optional checkpoint. A fresh session can compare it with local Git and show what changed. No ticket or team roster is required.
+
+**Passing work to a teammate?** Team and Cross-team support [claims and handoffs](manifests/vibe-coding/references/task-handoff.md) (Chinese). Use your existing tracker. Status checks are read-only; ownership changes only after the recipient accepts and the recorded change is verified.
+
+**What changed, and can we merge?** [Issue sync](manifests/vibe-coding/references/task-sync.md) (Chinese) is offline by default. Opt in to read issues and PRs/MRs; preview changes before writing. [Integration checks](manifests/vibe-coding/references/integration.md) (Chinese) match combined tests and decisions to the exact candidate. Local merges require an explicit request. A closed issue is not proof of acceptance.
+
+[Setup examples](manifests/vibe-coding/references/setup-guide.md) · [Checkpoint, resume and sync](manifests/vibe-coding/references/task-context.md) · [Delivery modes](manifests/vibe-coding/references/delivery-modes.md) (Chinese)
+
 ## Recommended multi-model workflow
 
 For tasks that need planning, implementation, and review, use **Gemini-Neon or Opus-5.5 to coordinate, and GPT to execute**. The coordinating model defines the goal, constraints, and acceptance criteria, delegates the work, and reviews the evidence. GPT reads the project rules, changes files, runs checks in the actual project environment, and reports changes, commands, results, and unverified items.

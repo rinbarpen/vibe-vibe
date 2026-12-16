@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "title": "并行任务 · 依赖与冲突检查",
+  "description": "2C-1：平台无关的本地预览。只有实际验收才能解除依赖，独立工作继续。",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "terminal",
+      "row": 0,
+      "label": "需要拆分或协调任务",
+      "detail": "普通单人工作按原流程。并行预览不依赖托管平台，不改变项目模式。"
+    },
+    {
+      "id": "collect",
+      "kind": "ai",
+      "row": 1,
+      "label": "整理本轮输入",
+      "detail": "复用已确认的任务、写入路径、独占资源、契约名称和版本证据。"
+    },
+    {
+      "id": "inspect",
+      "kind": "check",
+      "row": 2,
+      "label": "只读核对依赖与冲突",
+      "detail": "找出循环、缺失、取消、版本不符和语义冲突。路径或资源重叠安排错开。"
+    },
+    {
+      "id": "decision",
+      "kind": "human",
+      "row": 3,
+      "label": "确认新的边界或取舍",
+      "detail": "AI 先查现有约定，不重复请示。",
+      "trigger": "需要改变业务定义或解决未约定的职责冲突。",
+      "resume": "决定后更新相关约束重算；未决只等受影响部分。"
+    },
+    {
+      "id": "wait",
+      "kind": "check",
+      "row": 4,
+      "label": "保留等待条件",
+      "detail": "缺失证据或资源仍占用时记录原因。不影响独立任务。"
+    },
+    {
+      "id": "plan",
+      "kind": "ai",
+      "row": 5,
+      "label": "给出下一批与预计顺序",
+      "detail": "说明每项等待、错开或可并行的理由。只请求预览则交付结果。"
+    },
+    {
+      "id": "preflight",
+      "kind": "check",
+      "row": 6,
+      "label": "实际开工前重新核实",
+      "detail": "检查真实验收、版本、资源和写入范围；多人还要确认当前执行人。"
+    },
+    {
+      "id": "execute",
+      "kind": "ai",
+      "row": 7,
+      "label": "仅执行已授权的当前批次",
+      "detail": "复用原实现与验证流程。任务记录和锁由实际系统维护。"
+    },
+    {
+      "id": "verify",
+      "kind": "check",
+      "row": 8,
+      "label": "核对本批结果",
+      "detail": "复验接口和行为；未验收不解除下游依赖。失败返回修复。"
+    },
+    {
+      "id": "rollback",
+      "kind": "ai",
+      "row": 9,
+      "label": "核对恢复与保留项",
+      "detail": "取消后按原工作包恢复已执行的改动并复验。只读预览无需回退。"
+    },
+    {
+      "id": "end",
+      "kind": "terminal",
+      "row": 10,
+      "label": "报告实际结果及下一步",
+      "detail": "区分静态计划、已验收成果、等待对象与恢复证据。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "collect",
+      "label": "按需启动",
+      "kind": "normal"
+    },
+    {
+      "from": "collect",
+      "to": "inspect",
+      "label": "核实来源",
+      "kind": "normal"
+    },
+    {
+      "from": "inspect",
+      "to": "decision",
+      "label": "新的取舍",
+      "kind": "normal"
+    },
+    {
+      "from": "inspect",
+      "to": "wait",
+      "label": "仅相关任务受阻",
+      "kind": "normal"
+    },
+    {
+      "from": "inspect",
+      "to": "plan",
+      "label": "独立任务可排",
+      "kind": "normal"
+    },
+    {
+      "from": "decision",
+      "to": "wait",
+      "label": "尚未决定",
+      "kind": "normal"
+    },
+    {
+      "from": "decision",
+      "to": "collect",
+      "label": "确认或调整",
+      "kind": "rework"
+    },
+    {
+      "from": "decision",
+      "to": "rollback",
+      "label": "取消",
+      "kind": "normal"
+    },
+    {
+      "from": "wait",
+      "to": "collect",
+      "label": "条件变化",
+      "kind": "rework"
+    },
+    {
+      "from": "wait",
+      "to": "plan",
+      "label": "列出等待项",
+      "kind": "normal"
+    },
+    {
+      "from": "plan",
+      "to": "preflight",
+      "label": "核对请求",
+      "kind": "normal"
+    },
+    {
+      "from": "preflight",
+      "to": "end",
+      "label": "只读报告",
+      "kind": "normal"
+    },
+    {
+      "from": "preflight",
+      "to": "collect",
+      "label": "前提已变",
+      "kind": "rework"
+    },
+    {
+      "from": "preflight",
+      "to": "execute",
+      "label": "明确执行且已核实",
+      "kind": "normal"
+    },
+    {
+      "from": "execute",
+      "to": "verify",
+      "label": "验证本批",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "execute",
+      "label": "修复",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "collect",
+      "label": "下一批重算",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "end",
+      "label": "完成",
+      "kind": "normal"
+    },
+    {
+      "from": "rollback",
+      "to": "end",
+      "label": "说明恢复结果",
+      "kind": "normal"
+    }
+  ]
+}

@@ -19,6 +19,7 @@ RELATIVE_MANIFEST_DIR=$(realpath --relative-to="$(pwd)" "$MANIFEST_DIR" 2>/dev/n
 
 # ── Defaults ──
 SCENARIOS=""
+COLLABORATION_ARGS=()
 CLOUD_PROVIDER=""
 CODE_PROVIDER="github"
 DEFAULT_OWNER="default-owner"
@@ -36,6 +37,9 @@ print_usage() {
 Usage: $(basename "$0") [target-dir] [options]
 
 Initialize a project with the Unified Vibe Coding Manifest.
+
+Collaboration:
+  --collaboration=<mode>          Set on first install: solo (default), team, cross-team
 
 Scenarios:
   --scenario=<name>[,<name>...]    One or more scenarios to activate
@@ -77,6 +81,8 @@ EOF
 # ── Parse args ──
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --collaboration=*) COLLABORATION_ARGS+=("$1") ; shift ;;
+    --collaboration) COLLABORATION_ARGS+=("--collaboration=$2") ; shift 2 ;;
     --scenario=*) SCENARIOS="${1#*=}" ; shift ;;
     --scenario) SCENARIOS="$2" ; shift 2 ;;
     --cloud=*) CLOUD_PROVIDER="${1#*=}" ; shift ;;
@@ -110,6 +116,13 @@ TARGET="$(python3 -c 'import os, sys; print(os.path.abspath(sys.argv[1]))' "$TAR
 PROJECT_ROOT="$TARGET"
 VERSION_ARGS=("$TARGET")
 $DRY_RUN && VERSION_ARGS+=(--dry-run)
+# Do not persist a mode if version preflight rejects this project.
+if ! $DRY_RUN; then
+  python3 "$MANIFEST_DIR/scripts/init_version.py" "$TARGET" --dry-run >/dev/null
+fi
+# Include the target before expanding: macOS Bash treats an empty array as unset under set -u.
+COLLABORATION_ARGS+=("${VERSION_ARGS[@]}")
+python3 "$MANIFEST_DIR/scripts/collaboration_mode.py" "${COLLABORATION_ARGS[@]}"
 python3 "$MANIFEST_DIR/scripts/init_version.py" "${VERSION_ARGS[@]}"
 
 echo "=== Vibe Coding Unified Manifest Init ==="
@@ -231,6 +244,18 @@ for asset in references/codegraph-workflow.json references/codegraph-workflow.sv
   references/roadmap-demo.html templates/roadmap-demo.md scripts/render_roadmap.py \
   references/git-collaboration.md references/git-collaboration-workflow.json references/git-collaboration-workflow.svg \
   scripts/git_collaboration.py scripts/vibe-post-commit.sh \
+  references/collaboration-modes.md references/collaboration-modes-workflow.json \
+  references/collaboration-modes-workflow.svg scripts/collaboration_route.py scripts/collaboration_mode.py \
+  scripts/collaboration_data.py scripts/forge_issues.py scripts/task_sync.py \
+  references/task-sync.md references/task-summary.example.json \
+  references/task-sync-workflow.json references/task-sync-workflow.svg \
+  scripts/integration_git.py scripts/integration_check.py \
+  references/integration.md references/integration.example.json \
+  references/integration-workflow.json references/integration-workflow.svg \
+  scripts/parallel_check.py references/parallel-check.md references/parallel-check.example.json \
+  references/parallel-check-workflow.json references/parallel-check-workflow.svg \
+  scripts/task_handoff.py references/task-handoff.md references/task-handoff-workflow.json references/task-handoff-workflow.svg \
+  scripts/task_context.py references/task-context.md references/task-context-workflow.json references/task-context-workflow.svg \
   references/code-structure.md \
   references/code-structure.example.json \
   references/code-structure-workflow.json \

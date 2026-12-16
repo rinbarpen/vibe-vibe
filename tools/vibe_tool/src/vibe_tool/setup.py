@@ -14,6 +14,7 @@ import tempfile
 from .discovery import discover_manifests, resolve_manifest, resolve_skill
 from .installations import load_installations, record_manifest, write_installations
 from .harness_rules import PROJECT_INDEX, hosts, merge_project_index
+from .manifest_update import provider_resource
 from .manifest import _install_required_skills
 from .portable import render
 from .rollback import checked_path
@@ -96,6 +97,37 @@ def _merge_import(existing, name, block):
     return existing + ('\n' if existing.endswith('\n') else '\n\n') + block
 
 
+def preserve_vibe_readme(target, state):
+    """A starter README edited by the project is no longer a generated resource."""
+    previous = state['files'].get('README.md')
+    if previous and previous['owner'] == 'vibe-coding':
+        path = checked_path(target, 'README.md')
+        if path.is_file() and not path.is_symlink() and digest(path) != previous['sha256']:
+            del state['files']['README.md']
+
+
+def setup_provider(entry):
+    # Older programmatic setups omitted this key and rendered local Git resources.
+    return entry['options'].get('provider') or 'git'
+
+
+def installed_provider(records):
+    return records['manifests'].get('vibe-coding', {}).get('options', {}).get('provider') or 'github'
+
+
+def select_provider(state, records, requested):
+    previous = state['manifests'].get('vibe-coding')
+    saved = setup_provider(previous) if previous else installed_provider(records)
+    if requested and requested != saved and previous:
+        # Release the old checksums, never delete or overwrite a team's previous pipelines.
+        # In particular, removing a retired workflow afterwards must not break setup --check.
+        for path, record in list(state['files'].items()):
+            if record['owner'] == 'vibe-coding' and provider_resource(Path(path), saved):
+                del state['files'][path]
+        print(f'Provider {saved} -> {requested}: old files are preserved; review old triggers separately.')
+    return requested or saved
+
+
 def setup(source_root, name, target, *, agent='both', dry_run=False, skills=(), **options):
     repo, target = source_root.resolve(), target.expanduser().resolve()
     ensure_separate(repo, target)
@@ -103,6 +135,8 @@ def setup(source_root, name, target, *, agent='both', dry_run=False, skills=(), 
         raise ValueError('Target is not a directory: ' + str(target))
     manifest = resolve_manifest(repo / 'manifests', name)
     name = manifest.name
+    if name != 'vibe-coding' and 'collaboration' in options:
+        raise ValueError('--collaboration applies only to vibe-coding')
     if agent not in AGENTS:
         raise ValueError('Unknown agent: ' + agent)
     selected = list(filter(None, options.get('scenario', '').split(',')))
@@ -118,10 +152,21 @@ def setup(source_root, name, target, *, agent='both', dry_run=False, skills=(), 
         resolved = resolve_skill(roots, dependency)
         dependencies[resolved.name] = resolved
     state = read_state(target)
+    if name == 'vibe-coding' and 'VIBE_COLLABORATION' in state['files']:
+        path = checked_path(target, 'VIBE_COLLABORATION')
+        if not path.is_file() or path.is_symlink() or digest(path) != state['files']['VIBE_COLLABORATION']['sha256']:
+            raise ValueError('Changed or missing VIBE_COLLABORATION; restore the project setting before setup')
     existing_installations = load_installations(target)
+    if name == 'vibe-coding':
+        preserve_vibe_readme(target, state)
+        options['provider'] = select_provider(state, existing_installations, options.get('provider'))
+        print('Code provider: ' + options['provider'])
     with tempfile.TemporaryDirectory(prefix='vibe-setup-') as directory:
         stage = Path(directory) / 'rendered'
         render(manifest, stage, target, options)
+        if name == 'vibe-coding':
+            options['collaboration'] = (stage / 'VIBE_COLLABORATION').read_text(encoding='utf-8').strip()
+            print('Collaboration: ' + options['collaboration'])
         # Native initializers may create their own temporary install backups.
         # The outer setup transaction provides the real project rollback.
         for p in sorted(stage.rglob('*')):
@@ -204,7 +249,9 @@ def setup(source_root, name, target, *, agent='both', dry_run=False, skills=(), 
             if dest.exists() and not dest.is_file():
                 conflicts.append(relative); continue
             if dest.is_file() and dest.read_bytes() != source.read_bytes():
-                if protected:
+                # An installed Vibe contract is updatable guidance. An unrelated
+                # user ledger was already routed to the sidecar above.
+                if protected and not (name == 'vibe-coding' and relative == 'VIBE.md'):
                     print('  KEEP  ' + relative)
                     continue
                 if relative not in ('AGENTS.md', 'CLAUDE.md', 'PROJECT_RULES.md', '.vibe-tool/installations.json'):
@@ -231,12 +278,26 @@ def setup(source_root, name, target, *, agent='both', dry_run=False, skills=(), 
         return rc
 
 
+def collaboration_option(parser):
+    parser.add_argument('--collaboration', choices=('solo', 'team', 'cross-team'), action='append',
+                        help='vibe-coding only: select once on initial install (default: solo)')
+
+
+def collaboration_choice(args):
+    choices = set(args.collaboration or ())
+    if len(choices) > 1:
+        raise ValueError('Conflicting --collaboration values')
+    return next(iter(choices), None)
+
+
 def configure(parser):
+    collaboration_option(parser)
     parser.add_argument('manifest', nargs='?', help='Manifest selected by the AI (not a natural-language classifier)')
     parser.add_argument('target', nargs='?', default='.', type=Path)
     parser.add_argument('--harness', '--agent', dest='agent', choices=AGENTS, default='both', help='generic publishes ordinary Markdown; named modes add host entrypoints')
     parser.add_argument('--scenario', default='')
-    parser.add_argument('--provider', choices=('git', 'github', 'gitlab', 'gitee', 'gitea'), default='git')
+    parser.add_argument('--provider', choices=('git', 'github', 'gitlab', 'gitee', 'gitea'),
+                        help='vibe-coding: reuse the installed provider, initially github; git is local only')
     for option in ('owner', 'org', 'repo', 'email'):
         parser.add_argument('--' + option, default='')
     parser.add_argument('--skill', action='append', default=[], help='Additional skill; repeat as needed')
@@ -250,10 +311,24 @@ def dispatch(args, repo):
         print(json.dumps([asdict(m) for m in discover_manifests(repo / 'manifests')], default=str, ensure_ascii=False, indent=2))
         return 0
     if args.check:
-        return check(args.target.expanduser().resolve())
+        target = args.target.expanduser().resolve()
+        mode = collaboration_choice(args)
+        if mode and (args.manifest != 'vibe-coding' or
+                     read_state(target)['manifests'].get('vibe-coding', {}).get('options', {}).get('collaboration') != mode):
+            raise ValueError('Requested collaboration mode does not match the setup record')
+        if args.provider and args.manifest == 'vibe-coding':
+            saved = read_state(target)['manifests'].get('vibe-coding')
+            if not saved or setup_provider(saved) != args.provider:
+                raise ValueError('Requested provider does not match the setup record')
+        return check(target)
     if not args.manifest:
         raise ValueError('Select a manifest from --list; follow BOOTSTRAP.md for AI-guided selection or creation')
     options = {key: getattr(args, key) for key in ('scenario', 'provider', 'owner', 'org', 'repo', 'email')}
+    if args.manifest != 'vibe-coding' and args.provider is None:
+        options['provider'] = 'git'
+    mode = collaboration_choice(args)
+    if mode:
+        options['collaboration'] = mode
     return setup(repo, args.manifest, args.target, agent=args.agent, dry_run=args.dry_run, skills=args.skill, **options)
 
 

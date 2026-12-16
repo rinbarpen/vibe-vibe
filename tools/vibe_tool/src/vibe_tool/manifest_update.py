@@ -191,6 +191,18 @@ def _under(path: Path, root: Path) -> bool:
     return root in path.parents
 
 
+def provider_resource(relative: Path, provider: str) -> bool:
+    """Generated platform-specific resources, excluding shared instructions and project data."""
+    return (
+        provider == "github" and _under(relative, Path(".github"))
+        or provider == "gitlab" and relative == Path(".gitlab-ci.yml")
+        or provider == "gitee" and _under(relative, Path(".workflow"))
+        or provider == "gitea" and (
+            _under(relative, Path(".gitea")) or relative == Path("scripts/gitea_static_site.py")
+        )
+    )
+
+
 def _is_resource(name: str, relative: Path, options: dict[str, str]) -> bool:
     if (Path('rules') / name) in relative.parents or relative == Path('PROJECT_RULES.md'):
         return True  # Neutral static bundle, distinct from live project data.
@@ -237,15 +249,7 @@ def _is_resource(name: str, relative: Path, options: dict[str, str]) -> bool:
             "scripts/vibe-quality-gate.sh",
         }:
             return True
-        provider = options.get("provider") or "github"
-        return (
-            provider == "github" and _under(relative, Path(".github"))
-            or provider == "gitlab" and relative == Path(".gitlab-ci.yml")
-            or provider == "gitee" and _under(relative, Path(".workflow"))
-            or provider == "gitea" and (
-                _under(relative, Path(".gitea")) or relative == Path("scripts/gitea_static_site.py")
-            )
-        )
+        return provider_resource(relative, options.get("provider") or "github")
     if name == "office":
         return any(_under(relative, Path(root)) for root in (
             "office/rules", "office/scripts", "office/assets", "office/templates",

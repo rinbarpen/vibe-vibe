@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "title": "任务同步 · 按需读取与写回",
+  "description": "2C-2：沿用唯一任务来源。默认不联网，写入前预览，写入后核对回执。",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "terminal",
+      "row": 0,
+      "label": "请求同步或更新任务",
+      "detail": "Solo 无额外步骤。明确需要时才检查已有工单或本地记录。"
+    },
+    {
+      "id": "scope",
+      "kind": "ai",
+      "row": 1,
+      "label": "核对唯一任务来源",
+      "detail": "用项目的托管选择、仓库和 API 地址定位来源。凭据只从指定环境变量读取。"
+    },
+    {
+      "id": "read",
+      "kind": "check",
+      "row": 2,
+      "label": "只读比较已知状态",
+      "detail": "本地默认离线。明确联网才查工单、评论或 PR。来源不可见就标为未知。"
+    },
+    {
+      "id": "preview",
+      "kind": "ai",
+      "row": 3,
+      "label": "准备单项操作预览",
+      "detail": "核对最新修订、意图和重复项。创建、评论、关闭与重开分别操作，不改派。"
+    },
+    {
+      "id": "decision",
+      "kind": "human",
+      "row": 4,
+      "label": "决定新目标或范围",
+      "detail": "已有授权不重复请示。",
+      "trigger": "目标实例不清、写入超出约定，或更新需要新的业务选择。",
+      "resume": "确认后 AI 重新核实来源；未决定就保留等待项。"
+    },
+    {
+      "id": "verify",
+      "kind": "check",
+      "row": 5,
+      "label": "复核来源、修订和预览指纹",
+      "detail": "内容已存在则复用。任务或请求已改变，先查明差异，再决定是否重做。"
+    },
+    {
+      "id": "send",
+      "kind": "ai",
+      "row": 6,
+      "label": "仅提交本次明确的变更",
+      "detail": "向已确认的仓库发送一个请求。若连接中断，不自动重发。"
+    },
+    {
+      "id": "receipt",
+      "kind": "check",
+      "row": 7,
+      "label": "回读相同对象",
+      "detail": "比较编号、内容或状态。结果不明时查回执和操作标记，不猜测已成功。"
+    },
+    {
+      "id": "recover",
+      "kind": "ai",
+      "row": 8,
+      "label": "按决定纠正并复核",
+      "detail": "关闭与重开要重新预览。错误评论按约定补充更正，保留原始记录。"
+    },
+    {
+      "id": "end",
+      "kind": "terminal",
+      "row": 9,
+      "label": "报告事实、差异和下一步",
+      "detail": "分别说明已确认、等待和未知。工单关闭不替代组合验收或发布。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "scope",
+      "label": "按需开始",
+      "kind": "normal"
+    },
+    {
+      "from": "scope",
+      "to": "read",
+      "label": "核实读取范围",
+      "kind": "normal"
+    },
+    {
+      "from": "read",
+      "to": "end",
+      "label": "查询或未知",
+      "kind": "normal"
+    },
+    {
+      "from": "read",
+      "to": "preview",
+      "label": "明确要求写入",
+      "kind": "normal"
+    },
+    {
+      "from": "preview",
+      "to": "decision",
+      "label": "需要新决定",
+      "kind": "normal"
+    },
+    {
+      "from": "preview",
+      "to": "verify",
+      "label": "已获授权",
+      "kind": "normal"
+    },
+    {
+      "from": "decision",
+      "to": "scope",
+      "label": "确认或调整",
+      "kind": "rework"
+    },
+    {
+      "from": "decision",
+      "to": "end",
+      "label": "等待或取消",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "scope",
+      "label": "修订已变",
+      "kind": "rework"
+    },
+    {
+      "from": "verify",
+      "to": "end",
+      "label": "预览或已存在",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "send",
+      "label": "确认本次操作",
+      "kind": "normal"
+    },
+    {
+      "from": "send",
+      "to": "receipt",
+      "label": "按编号核对",
+      "kind": "normal"
+    },
+    {
+      "from": "receipt",
+      "to": "end",
+      "label": "确认或待核实",
+      "kind": "normal"
+    },
+    {
+      "from": "receipt",
+      "to": "recover",
+      "label": "需纠正且已确认",
+      "kind": "normal"
+    },
+    {
+      "from": "recover",
+      "to": "scope",
+      "label": "重新预览",
+      "kind": "rework"
+    }
+  ]
+}

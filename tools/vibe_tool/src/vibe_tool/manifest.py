@@ -19,6 +19,7 @@ from .installations import load_installations, record_manifest, source_ref
 
 _SCRIPT_FLAG_MAP: dict[str, dict[str, str]] = {
     "vibe-coding": {
+        "collaboration": "--collaboration={value}",
         "scenario": "--scenario={value}",
         "provider": "--provider={value}",
         "owner": "-o {value}",

@@ -41,6 +41,8 @@ git branch -d feat/search
 
 ## 并行拆分与变更记录
 
+要先看哪些任务可并行、哪些资源或契约有冲突，用[只读并行检查](parallel-check.md)。加 `--check-worktrees` 可核对本机分支占用。预览结果不是任务认领或创建分支的指令。
+
 先按验收结果拆分任务，再为每个任务标明写入路径。只把**无依赖且写入范围不重叠**的任务放在同一批：共享配置交给集成任务统一修改，下游等上游验收且合入基线后再开始。不要因 worktree 隔离就并行修改同一份接口或数据迁移。
 
 复制 [任务计划示例](git-task-plan.example.json) 并替换本地基线分支、任务 ID 和仓库相对写入路径。指定一个已存在、无链接且位于现有工作区之外的 worktree 父目录。先预览，核对任务范围和返回的完整 `base_sha`，再应用：
@@ -56,6 +58,8 @@ python3 scripts/git_task_plan.py ./tasks.json --worktree-root ../project-worktre
 
 ## 可选远程路径：按任务范围启用
 
+[任务同步工具](task-sync.md)可显式联网读取 Issue、讨论和 PR/MR，或按预览写回单项工单变更。需要先把多条本地分支组合验证时，按[集成检查](integration.md)准备独立工作区、核对精确提交和证据。普通 `inspect` 仍只读本地状态。
+
 用户要求提交 PR / MR、关联 Issue 或远程合并时，使用已配置的 remote 和实际托管平台。只读预检也可显式说明意图：
 
 ```bash
@@ -63,7 +67,7 @@ python3 scripts/git_collaboration.py inspect --root . --mode hosted --remote ori
 python3 scripts/git_collaboration.py inspect --root . --mode hosted --remote origin --issue 42
 ```
 
-该检查仍不联网。`issue.verified=false` 表示只是给定引用，尚未向平台核实。多个 remote 必须明确目标；私有托管域名可显式传 `--provider`（支持 `github`、`gitlab`、`gitee`、`gitea`）。文件系统路径 remote 可用于普通 Git 协作，但不被当成 PR 平台。`--provider` 只描述平台，不是发布许可。
+该检查仍不联网。`issue.verified=false` 表示只是给定引用，尚未向平台核实。多个 remote 必须明确目标。仅有一个 remote 且域名未知时，可复用本机安装记录中已选择的 Gitea、Gitee 或 GitLab；不会把未知域名猜作 GitHub。没有记录或存在多个内网实例时显式传 `--provider`（支持 `github`、`gitlab`、`gitee`、`gitea`）。文件系统路径 remote 可用于普通 Git 协作，但不被当成 PR 平台。`--provider` 只描述平台，不是发布许可。
 
 | 环节 | 行为与边界 |
 | --- | --- |
