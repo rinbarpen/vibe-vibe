@@ -1,5 +1,5 @@
 Metadata-Version: 2.4
 Name: vibe-tool
-Version: 0.9.0
+Version: 0.9.1
 Summary: Unified CLI for managing manifests and skills in the vibe-coding ecosystem
 Requires-Python: >=3.10

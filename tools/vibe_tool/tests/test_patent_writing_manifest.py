@@ -96,7 +96,12 @@ class PatentWritingTests(unittest.TestCase):
         self.assertEqual(rule['source'], 'scenarios/patent/rules/patent.md')
         self.assertIs(rule['always'], True)
         self.assertFalse((self.target / '.cursor').exists())
-        self.assertFalse((self.target / 'VIBE.md').exists())  # Business state is created at task start.
+        # Install the shared rules without adding patent decisions, outputs or active tasks.
+        rules = (self.target / 'VIBE.md').read_text(encoding='utf-8')
+        self.assertEqual(rules, (MANIFEST / 'VIBE.md').read_text(encoding='utf-8'))
+        self.assertIn('## To-Do List', rules)
+        todo = json.loads((self.target / 'VIBE.todo.json').read_text(encoding='utf-8'))
+        self.assertEqual(todo, {'tasks': []})
         for base in (self.target, self.target / 'rules/writing'):
             before = snapshot(base)
             result = self.render(base, '--check')
