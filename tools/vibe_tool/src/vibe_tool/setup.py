@@ -76,11 +76,26 @@ def _write(stage, relative, content):
     return path
 
 
-def _import_block(name, relative, agent):
+def _dispatch_request(contract):
+    """Only explicitly marked, unconditional instructions belong in the host entry."""
+    begin, roles, end = '<!-- vibe:dispatch:begin -->', '<!-- vibe:dispatch:roles -->', '<!-- vibe:dispatch:end -->'
+    if not any(marker in contract for marker in (begin, roles, end)):
+        return ''
+    body = contract.partition(begin)[2].partition(end)[0]
+    request, _, assignments = body.partition(roles)
+    if (any(contract.count(marker) != 1 for marker in (begin, roles, end))
+            or end not in contract.partition(begin)[2] or not request.strip()
+            or not assignments.strip() or '<!-- vibe:setup:' in body):
+        raise ValueError('Malformed manifest dispatch block')
+    return f'\n{request.strip()}\n\n{assignments.strip()}\n\n'
+
+
+def _import_block(name, relative, agent, contract):
     return (f'<!-- vibe:setup:{name}:begin -->\n'
             f'## {name}: project workflow\n\n'
             f'Read [{relative}]({relative}) and [portable rule scope](rules/{name}/INDEX.md) before related work. Paths in that contract are project-root-relative.\n'
             f'Preserve existing project goals and constraints; resolve substantive conflicts before execution.\n'
+            f'{_dispatch_request(contract)}'
             f'Skills: {".agents/skills" if agent == "codex" else ".claude/skills"}/.\n'
             f'<!-- vibe:setup:{name}:end -->\n')
 
@@ -204,7 +219,7 @@ def setup(source_root, name, target, *, agent='both', dry_run=False, skills=(), 
             if old.is_symlink():
                 raise ValueError('Resolve existing instruction symlink before setup: ' + root_name)
             existing = old.read_text(encoding='utf-8') if old.is_file() else '# Project instructions\n'
-            _write(stage, root_name, _merge_import(existing, name, _import_block(name, alternate, host)))
+            _write(stage, root_name, _merge_import(existing, name, _import_block(name, alternate, host, text)))
         merge_project_index(target, stage, name)
         # Retire old editor-specific tracking without deleting user files.
         for old_path in [p for p, record in state['files'].items()

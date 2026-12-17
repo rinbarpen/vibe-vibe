@@ -79,14 +79,15 @@ def _stage_setup_manifest(manifest, target, stage, state, options):
             root_stage = stage / 'root-imports' / relative
             root_stage.parent.mkdir(parents=True, exist_ok=True)
             sidecar = f'{relative.stem}.vibe-{manifest.name}.md'
-            root_stage.write_text(_merge_import(root_file.read_text(encoding='utf-8'), manifest.name,
-                                               _import_block(manifest.name, sidecar, host)), encoding='utf-8')
-            changes.append(Change(relative, root_stage))
-            relative = Path(sidecar)
             # An existing project ledger may have a separate Vibe contract.
             alternate = f'VIBE.vibe-{manifest.name}.md'
             if alternate in state['files']:
                 file.write_text(file.read_text(encoding='utf-8').replace('VIBE.md', alternate), encoding='utf-8')
+            # Merge once in add(), so each selected manifest contributes its own block.
+            block = _import_block(manifest.name, sidecar, host, file.read_text(encoding='utf-8'))
+            root_stage.write_text(block, encoding='utf-8')
+            changes.append(Change(relative, root_stage))
+            relative = Path(sidecar)
         elif relative.as_posix() == 'VIBE.md':
             alternate = f'VIBE.vibe-{manifest.name}.md'
             if alternate in state['files']:
@@ -163,9 +164,8 @@ def update_project(root, target, *, manifests=None, skills=None, dry_run=False):
             key = change.path.as_posix()
             if state and owner in state['manifests'] and key in ('AGENTS.md', 'CLAUDE.md'):
                 old = changes[key].source.read_text(encoding='utf-8') if key in changes else (target / key).read_text(encoding='utf-8')
-                host = 'codex' if key == 'AGENTS.md' else 'claude'
-                sidecar = f'{Path(key).stem}.vibe-{owner}.md'
-                change.source.write_text(_merge_import(old, owner, _import_block(owner, sidecar, host)), encoding='utf-8')
+                block = change.source.read_text(encoding='utf-8')
+                change.source.write_text(_merge_import(old, owner, block), encoding='utf-8')
                 changes[key] = change; owners[key] = 'shared'; return
             if key == PROJECT_INDEX.as_posix():
                 old = changes[key].source.read_text(encoding='utf-8') if key in changes else (

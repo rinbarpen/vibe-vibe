@@ -34,12 +34,14 @@ The AI follows the [setup contract](BOOTSTRAP.md): inspect the environment, sele
 
 ## Recommended multi-model workflow
 
-For tasks that need planning, implementation, and review, use **Gemini-Neon or Opus-5.5 to coordinate, and GPT to execute**. The coordinating model defines the goal, constraints, and acceptance criteria, delegates the work, and reviews the evidence. GPT reads the project rules, changes files, runs checks in the actual project environment, and reports changes, commands, results, and unverified items.
+By default, the lead splits work by dependency in every manifest. When the host and budget allow, it dispatches two or more independent tasks together, then integrates and verifies the results. For example, one agent can check user evidence while another looks for gaps in acceptance criteria. Simple tasks stay with the lead; hosts without delegation run tasks sequentially. The host runs the agents; `vibe` distributes the instructions.
+
+For optional cross-model collaboration, use **Gemini-Neon or Opus-5.5 to coordinate, and GPT to execute**. The coordinating model defines the goal, constraints, and acceptance criteria, delegates the work, and reviews the evidence. GPT reads the project rules, changes files, runs checks in the actual project environment, and reports changes, commands, results, and unverified items.
 
 The user retains decisions on facts, significant trade-offs, and submission. Choose the names actually offered by your client; these are suggested roles, not a claim that this repository provides the models or automatic orchestration.
 
 1. In an environment with access to the project and required tools, have the coordinating model read the project rules and give GPT a specific task, scope, acceptance criteria, and content to preserve.
-2. Delegate through a client that supports GPT, or manually copy the task to a GPT session and return its actual results and validation evidence to the coordinator.
+2. Use same-model subagents if cross-model delegation is unavailable. If GPT is required, delegate through a supported client or hand off manually and return the results and evidence to the coordinator.
 3. The coordinator checks the acceptance criteria and sends concrete findings back for fixes and retesting. The user decides when goals must change or essential access is missing.
 
 For example, validating Word equation editing and macros requires GPT to have actual access to desktop Word on Windows or macOS. When the models run on different machines, transfer the files and results explicitly. Linux file-structure checks do not demonstrate Word equation editing or VBA execution. Confirm the clients' and model providers' data-handling policies before sharing unpublished application materials. See the [common multi-model contract](docs/multi-llm-contract.md) and [workflow](docs/multi-llm-workflow.svg) used by all manifests.
@@ -96,7 +98,7 @@ Research, learning, writing, office, and game-production templates are in the [c
 git submodule update --init --recursive
 ```
 
-**The source repository changed, but an existing project did not?** Installed resources are copies. Sync them explicitly with `vibe update skill` or `vibe update manifest`. See [update semantics](docs/cli-reference_EN.md#sync-installed-skills-and-manifests) for scope, legacy options, and restore commands.
+**The source repository changed, but an existing project did not?** Installed resources are copies. For setup projects, use `vibe project list`, then preview with `vibe project update <project> --manifest <template> --dry-run` and remove `--dry-run` to apply. In Codex, check for “请使用 subagents” in the root `AGENTS.md` and start a new session. Use `vibe update manifest` for legacy init/add projects or `vibe update skill` for a single skill. See [update semantics](docs/cli-reference_EN.md#sync-installed-skills-and-manifests) for scope, legacy options, and restore commands.
 
 **Need MCP or Hooks?** Install them as needed; ordinary skills do not enable them automatically. See [MCP and supporting tools](docs/catalog_EN.md#mcp-servers).
 

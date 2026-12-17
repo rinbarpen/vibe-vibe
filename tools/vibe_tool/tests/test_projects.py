@@ -168,6 +168,34 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual((self.target / 'AGENTS.vibe-custom.md').read_text(), '# One entry v2\n')
         self.assertEqual((self.target / 'CLAUDE.vibe-custom.md').read_text(), '# One entry v2\n')
 
+    def test_refresh_inlines_only_marked_dispatch_and_preserves_local_instructions(self):
+        local = '# Project instructions\nKeep this project rule.\n'
+        entry = self.write(self.target / 'AGENTS.md', local)
+        name = self.install()
+        self.assertNotIn('Spawn two subagents', entry.read_text())
+        source = self.manifest / 'AGENTS.md'
+        body = ('# Sidecar only\n<!-- vibe:dispatch:begin -->\nSpawn two subagents.\n'
+                '<!-- vibe:dispatch:roles -->\nCompare sources and audit totals.\n'
+                '<!-- vibe:dispatch:end -->\nOther business rules.\n')
+        self.write(source, body)
+        before = snapshot(self.target)
+        self.cli('project', 'update', name, '--manifest', 'custom', '--dry-run')
+        self.assertEqual(snapshot(self.target), before)
+        self.cli('project', 'update', name, '--manifest', 'custom')
+        text = entry.read_text()
+        self.assertTrue(text.startswith(local))
+        self.assertEqual(text.count('Spawn two subagents'), 1)
+        self.assertIn('Compare sources and audit totals.', text)
+        self.assertNotIn('Sidecar only', text)
+        self.assertNotIn('Other business rules', text)
+        self.assertNotIn('Spawn two subagents', (self.target / 'CLAUDE.md').read_text())
+        after = snapshot(self.target)
+        self.cli('project', 'update', name, '--manifest', 'custom')
+        self.assertEqual(snapshot(self.target), after)
+        self.write(source, body.replace('<!-- vibe:dispatch:end -->', ''))
+        self.cli('project', 'update', name, '--manifest', 'custom', expected=1)
+        self.assertEqual(snapshot(self.target), after)
+
     def test_skill_only_scope_does_not_refresh_manifest_or_other_skills(self):
         name = self.install()
         old = (self.target / 'AGENTS.vibe-custom.md').read_bytes()

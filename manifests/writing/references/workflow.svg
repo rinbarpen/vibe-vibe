@@ -44,20 +44,20 @@
       <text x="466" y="272" font-size="14" fill="#334155">核对版本，不用旧候选覆盖新稿</text>
     </g>
     <g id="node-intake" data-kind="ai" data-row="1">
-      <title>接收原件、版本与条款依据 — 保留用户上传原件和哈希；核对提取/原页、资料用途、新旧版本与条款</title>
+      <title>接收原件、版本与条款依据 — 保留原件和哈希；核对版本与用途后，子代理对照原页并行提取资格否决项和评分提交项</title>
       <rect x="40" y="378" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
       <text x="56" y="402" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
       <text x="56" y="428" font-size="18" font-weight="700">接收原件、版本与条款依据</text>
-      <text x="56" y="452" font-size="14" fill="#334155">保留用户上传原件和哈希；核对提取/原页、资料</text>
-      <text x="56" y="472" font-size="14" fill="#334155">用途、新旧版本与条款</text>
+      <text x="56" y="452" font-size="14" fill="#334155">保留原件和哈希；核对版本与用途后，子代理对</text>
+      <text x="56" y="472" font-size="14" fill="#334155">照原页并行提取资格否决项和评分提交项</text>
     </g>
     <g id="node-basis" data-kind="check" data-row="2">
-      <title>逐页核对条款与缺口 — 核对原文与矩阵；技术问题自主调查，材料/业务缺口另列</title>
+      <title>逐页核对条款与缺口 — 主代理统一回填矩阵并核对原文；技术问题自主调查，材料与业务缺口另列</title>
       <rect x="450" y="578" width="360" height="114" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
       <text x="466" y="602" font-size="12" fill="#047857" font-weight="700">AI 判定 / 校验</text>
       <text x="466" y="628" font-size="18" font-weight="700">逐页核对条款与缺口</text>
-      <text x="466" y="652" font-size="14" fill="#334155">核对原文与矩阵；技术问题自主调查，材料/业务</text>
-      <text x="466" y="672" font-size="14" fill="#334155">缺口另列</text>
+      <text x="466" y="652" font-size="14" fill="#334155">主代理统一回填矩阵并核对原文；技术问题自主</text>
+      <text x="466" y="672" font-size="14" fill="#334155">调查，材料与业务缺口另列</text>
     </g>
     <g id="node-decision" data-kind="human" data-row="3">
       <title>业务决定 / 等待答复 — 汇总需要人补充的材料/内容/图文及业务决定；仅等待依赖部分，其他章节继续</title>
@@ -80,12 +80,12 @@
       <text x="56" y="1166" font-size="14" fill="#334155">与补充清单，不复制事实源</text>
     </g>
     <g id="node-write" data-kind="ai" data-row="5">
-      <title>基于当前稿分批续写 / 修订 — 保存修订基线、保留用户手改；按影响局部修改，图文回流并提示补充缺口</title>
+      <title>基于当前稿分批续写 / 修订 — 保留修订基线与用户手改；章内独立图文并行制作，主代理合稿、局部修订并提示缺口</title>
       <rect x="40" y="1272" width="360" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
       <text x="56" y="1296" font-size="12" fill="#2563eb" font-weight="700">AI 执行</text>
       <text x="56" y="1322" font-size="18" font-weight="700">基于当前稿分批续写 / 修订</text>
-      <text x="56" y="1346" font-size="14" fill="#334155">保存修订基线、保留用户手改；按影响局部修改</text>
-      <text x="56" y="1366" font-size="14" fill="#334155">，图文回流并提示补充缺口</text>
+      <text x="56" y="1346" font-size="14" fill="#334155">保留修订基线与用户手改；章内独立图文并行制</text>
+      <text x="56" y="1366" font-size="14" fill="#334155">作，主代理合稿、局部修订并提示缺口</text>
     </g>
     <g id="node-review" data-kind="check" data-row="6">
       <title>只读内容与矩阵审查 — 核对事实、定位、来源版本、图文与交叉引用；只读差异分析后局部复验和登记检查点</title>
