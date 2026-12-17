@@ -12,6 +12,8 @@ Manifest 是人与 AI 的协作契约。新建 manifest，或修改既有 manife
 
 在模板入口靠前的位置用 `<!-- vibe:dispatch:begin -->`、`<!-- vibe:dispatch:roles -->` 和 `<!-- vibe:dispatch:end -->` 依次标记派工请求与职责。同步脚本维护前两标记之间的通用请求；在后两标记之间写本模板特有的任务对、依赖和验收。仅放常驻规则。setup 和项目更新会把这两段直接写入相应宿主的受管导入块，不依赖宿主自动展开 Markdown 链接。不带标记的自定义模板保持原样。
 
+[待办与层级契约](todo-contract.md) 是各模板 `VIBE.md` 中 `vibe:todo` 区块的唯一维护源。新模板先建立 `VIBE.md`，保留原产物账本与业务队列，用同一命令同步。项目内 `VIBE.todo.json` 和 `VIBE.settings.json` 是仅在缺失时创建的数据，不放入受管文件哈希。旧账本不覆盖，必要时读取 `rules/<模板名>/VIBE.md`。
+
 生成与只读检查：
 
 ```bash

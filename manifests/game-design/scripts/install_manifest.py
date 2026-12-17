@@ -28,6 +28,7 @@ def source_files():
     result = []
     for name in ('CLAUDE.md', 'AGENTS.md'):
         result.append((SOURCE / name, name, False))
+    result.append((SOURCE / 'VIBE.md', 'VIBE.md', True))
     result.append((SOURCE / 'README.md', '.game-design/README.md', False))
     for directory in ('references', 'templates', 'scripts', 'agents', '.claude/agents', '.codex/agents'):
         for path in sorted((SOURCE / directory).rglob('*')):

@@ -34,7 +34,9 @@ The AI follows the [setup contract](BOOTSTRAP.md): inspect the environment, sele
 
 ## Recommended multi-model workflow
 
-By default, the lead splits work by dependency in every manifest. When the host and budget allow, it dispatches two or more independent tasks together, then integrates and verifies the results. For example, one agent can check user evidence while another looks for gaps in acceptance criteria. Simple tasks stay with the lead; hosts without delegation run tasks sequentially. The host runs the agents; `vibe` distributes the instructions.
+By default, the lead splits work by dependency in every manifest. When the host and budget allow, it dispatches two or more independent tasks together, then integrates and verifies the results. For example, one agent can check user evidence while another looks for gaps in acceptance criteria. Simple tasks stay with the lead; hosts without delegation run tasks sequentially. The host runs the agents.
+
+**Check the task list before delegation.** Both host entries link to the [To-Do rules](docs/todo-contract.md) in `VIBE.md`. Run `vibe todo` in the project root to inspect tasks, acceptance criteria and readiness. The lead maintains `VIBE.todo.json`; the command is read-only. Set `subagent_max_depth` in [VIBE.settings.json](VIBE.settings.json): 0 disables delegation, 1 (default) lets the lead delegate to multiple subagents, and 2 allows one more level. Repository defaults seed new settings. Edit the project copy independently; refresh preserves it and the task list.
 
 For optional cross-model collaboration, use **Gemini-Neon or Opus-5.5 to coordinate, and GPT to execute**. The coordinating model defines the goal, constraints, and acceptance criteria, delegates the work, and reviews the evidence. GPT reads the project rules, changes files, runs checks in the actual project environment, and reports changes, commands, results, and unverified items.
 

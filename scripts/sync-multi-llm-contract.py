@@ -17,9 +17,25 @@ shared.END = '<!-- vibe:multi-llm-contract:end -->'
 DISPATCH = '<!-- vibe:dispatch:begin -->'
 ROLES = '<!-- vibe:dispatch:roles -->'
 END = '<!-- vibe:dispatch:end -->'
-REQUEST = ('请使用 subagents 并行执行本项目任务。主代理先按依赖拆分；有两项以上独立就绪工作且宿主与预算允许时，'
-           '立即用原生委派工具同批启动至少两个子代理，不等用户再次指定。每个子代理只处理分配的范围，不递归派工。'
-           '主代理等待实际结果，合并并复验。简单任务直接做；受限时说明原因并串行处理，保留必需的审查和审批。')
+REQUEST = ('先读 [VIBE.md](VIBE.md) 中的 To-Do List 规则{fallback}。'
+           '按任务 ID 维护 `VIBE.todo.json`，逐项验收留证。'
+           '请使用 subagents 执行就绪项。每批读取 `VIBE.settings.json` 的 `subagent_max_depth`（默认 1，主代理为 0）。'
+           '仅在当前层小于上限、宿主和预算允许且有多个独立项时，同批启动至少两个子代理，不等用户再次指定。'
+           '子代理只在分配范围内按下一层深度执行；达上限则自行完成。保留业务审批，未完成项继续推进或明确阻塞。')
+TODO_BEGIN = '<!-- vibe:todo:begin -->'
+TODO_END = '<!-- vibe:todo:end -->'
+
+
+def sync_todo(text, rules, path):
+    nl = '\r\n' if '\r\n' in text else '\n'
+    block = nl.join([TODO_BEGIN, rules.replace('\n', nl), TODO_END])
+    if TODO_BEGIN not in text and TODO_END not in text:
+        title, sep, rest = text.partition(nl)
+        return title + nl * 2 + block + nl + (rest if sep else '')
+    if (text.count(TODO_BEGIN) != 1 or text.count(TODO_END) != 1
+            or text.index(TODO_END) < text.index(TODO_BEGIN)):
+        raise ValueError(f'{path}: malformed To-Do markers')
+    return text[:text.index(TODO_BEGIN)] + block + text[text.index(TODO_END) + len(TODO_END):]
 
 
 def sync_dispatch(text, name):
@@ -31,7 +47,10 @@ def sync_dispatch(text, name):
             or not text.index(DISPATCH) < text.index(ROLES) < text.index(END)):
         raise ValueError(f'{name}: malformed dispatch markers')
     nl = '\r\n' if '\r\n' in text else '\n'
-    return text[:text.index(DISPATCH) + len(DISPATCH)] + nl + REQUEST + nl * 2 + text[text.index(ROLES):]
+    manifest = name.parent.name
+    fallback = '' if manifest == 'vibe-coding' else f'，旧账本缺此节时读 `rules/{manifest}/VIBE.md`'
+    request = REQUEST.format(fallback=fallback)
+    return text[:text.index(DISPATCH) + len(DISPATCH)] + nl + request + nl * 2 + text[text.index(ROLES):]
 
 
 def main() -> int:
@@ -49,23 +68,36 @@ def main() -> int:
         block = shared.BEGIN + '\n' + contract + '\n' + shared.END
         # The overlay is for manifests, not the repository's own agent policy.
         paths = [p for p in shared.targets(root) if p.is_relative_to(root / 'manifests')]
+        todo = root / 'docs/todo-contract.md'
+        ledgers = set()
+        if todo.is_file():
+            rules = todo.read_text(encoding='utf-8').strip()
+            if not rules or TODO_BEGIN in rules or TODO_END in rules:
+                raise ValueError('Invalid canonical To-Do contract')
+            ledgers = {p.parent / 'VIBE.md' for p in paths}
         changes = []
-        for path in paths:
+        for path in sorted(set(paths) | ledgers):
+            if path.is_symlink():
+                raise ValueError(f'Unexpected symlink: {path}')
             with path.open(encoding='utf-8', newline='') as source:
                 original = source.read()
-            result = shared.updated(original, block, str(path.relative_to(root)))
-            result = sync_dispatch(result, path.relative_to(root))
+            result = original
+            if path in paths:
+                result = shared.updated(original, block, str(path.relative_to(root)))
+                result = sync_dispatch(result, path.relative_to(root))
+            if path in ledgers:
+                result = sync_todo(result, rules, path.relative_to(root))
             if original != result:
                 changes.append((path, result))
         if args.check:
             for path, _ in changes:
                 print('DRIFT ' + str(path.relative_to(root)))
-            print(f'Checked {len(paths)} manifest entries; {len(changes)} need synchronization.')
+            print(f'Checked {len(paths)} manifest entries and {len(ledgers)} VIBE files; {len(changes)} need synchronization.')
             return 1 if changes else 0
         for path, result in changes:
             shared.atomic_write(path, result)
             print('UPDATED ' + str(path.relative_to(root)))
-        print(f'Checked {len(paths)} manifest entries; updated {len(changes)}.')
+        print(f'Checked {len(paths)} manifest entries and {len(ledgers)} VIBE files; updated {len(changes)}.')
         return 0
     except (OSError, ValueError) as exc:
         print(f'Error: {exc}', file=sys.stderr)

@@ -16,6 +16,7 @@ from .setup import STATE, digest, preserve_vibe_readme, read_state, setup_provid
 from .harness_rules import PROJECT_INDEX, hosts, merge_project_index, project_index
 from .skill import _is_excluded, _copy_first_party_bundle, _BUNDLES
 from .transaction import Change, apply_update, ensure_separate
+from .todo import seed_changes, MARKER as TODO_MARKER
 
 
 def _installed_skill(root, name, records):
@@ -48,6 +49,9 @@ def _setup_resource(name, relative, state):
 def _stage_setup_manifest(manifest, target, stage, state, options):
     entry = state['manifests'][manifest.name]
     render_portable(manifest, stage, target, options)
+    if (manifest.name != 'vibe-coding' and state['files'].get('VIBE.md', {}).get('owner') == manifest.name
+            and (stage / 'VIBE.md').is_file() and TODO_MARKER in (stage / 'VIBE.md').read_text(encoding='utf-8')):
+        del state['files']['VIBE.md']
     entry_texts = {filename: (stage / filename).read_text(encoding='utf-8')
                    for filename in ('AGENTS.md', 'CLAUDE.md') if (stage / filename).is_file()}
     for host, filename in (('codex', 'AGENTS.md'), ('claude', 'CLAUDE.md')):
@@ -179,6 +183,7 @@ def update_project(root, target, *, manifests=None, skills=None, dry_run=False):
                 raise ValueError('Selected manifests produce conflicting resources: ' + key)
             changes[key] = change; owners[key] = owner
         skill_infos = {}
+        seeds = {}
         for index, name in enumerate(selected_manifests):
             manifest = resolve_manifest(root / 'manifests', name)
             stored = records['manifests'][name]
@@ -208,6 +213,9 @@ def update_project(root, target, *, manifests=None, skills=None, dry_run=False):
                     paths = [p.relative_to(rendered) for p in sorted(rendered.rglob('*'))
                              if p.is_file() and _is_resource(manifest.name, p.relative_to(rendered), effective)]
                 proposed = [Change(p, rendered / p) for p in paths]
+            for change in seed_changes(manifest, target, stage / f'seeds-{index}',
+                                       legacy_stage=None if configured else rendered):
+                seeds.setdefault(change.path.as_posix(), change)
             for change in proposed:
                 add(change, name)
             # Only dependencies already installed in the project may refresh.
@@ -263,6 +271,9 @@ def update_project(root, target, *, manifests=None, skills=None, dry_run=False):
                 import json
                 payload.write_text(json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
                 add(Change(Path(STATE), payload), 'shared')
+        # Mutable project data participates in rollback, never in setup hashes.
+        for key, change in seeds.items():
+            changes.setdefault(key, change)
         return apply_update(target, list(changes.values()), label='project resources', dry_run=dry_run)
 
 

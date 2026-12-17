@@ -21,7 +21,7 @@ def checked(root, relative):
                    or (rel.parts[0] == '.codex' and rel.suffix == '.toml')))
     if (not relative or rel.is_absolute() or '..' in rel.parts or '\\' in relative
             or rel.as_posix() != relative
-            or not (relative in ('CLAUDE.md', 'AGENTS.md') or relative.startswith('.game-design/') or native)):
+            or not (relative in ('CLAUDE.md', 'AGENTS.md', 'VIBE.md') or relative.startswith('.game-design/') or native)):
         raise ValueError(f'invalid managed path: {relative}')
     path = root
     for part in rel.parts:

@@ -138,6 +138,8 @@ def recover_transaction(target: Path, ledger: dict[str, str],
 def source_files() -> list[tuple[Path, Path, bool]]:
     """(source, destination relative to project, protected seed)."""
     files = [(SOURCE / name, Path(name), False) for name in ("CLAUDE.md", "AGENTS.md")]
+    if (SOURCE / "VIBE.md").is_file():
+        files.append((SOURCE / "VIBE.md", Path("VIBE.md"), True))
     files.append((SOURCE / "README.md", Path(".unity-game/README.md"), False))
     files.append((SOURCE / "agents/subagent-roles.md", Path(".unity-game/agents/subagent-roles.md"), False))
     for directory in (".claude/agents", ".codex/agents", "references", "templates", "scripts"):

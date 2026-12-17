@@ -123,7 +123,9 @@ done
 echo "  → Installing manifest instructions..."
 install_file "$MANIFEST_DIR/CLAUDE.md" "$TARGET_DIR/CLAUDE.md"
 install_file "$MANIFEST_DIR/AGENTS.md" "$TARGET_DIR/AGENTS.md"
-install_file "$MANIFEST_DIR/VIBE.md" "$TARGET_DIR/VIBE.md"
+if [[ ! -e "$TARGET_DIR/VIBE.md" && ! -L "$TARGET_DIR/VIBE.md" ]]; then
+  install_file "$MANIFEST_DIR/VIBE.md" "$TARGET_DIR/VIBE.md"
+fi
 install_file "$MANIFEST_DIR/README.md" "$TARGET_DIR/README.md"
 
 for wf in "$MANIFEST_DIR/.github/workflows/"*.yml; do
