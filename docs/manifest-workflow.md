@@ -8,7 +8,11 @@ Manifest 是人与 AI 的协作契约。新建 manifest，或修改既有 manife
 
 各 manifest 还包含 [GPT 模型协作约定](collaboration-contract.md)，用于减少不必要的重复防护和提前停止。模型适用范围由该约定说明；它不取代各模板的业务工作流或已约定的高影响决策门。GPT 协作流程见 [SVG](collaboration-workflow.svg) 和[可编辑源](collaboration-workflow.json)，各模板仍以自己的流程图描述具体业务。
 
-各 manifest 还内嵌模型无关的[多模型协作约定](multi-llm-contract.md)，用于按宿主实际能力设置主 Agent、选择子 Agent 和交接；[通用流程图](multi-llm-workflow.svg)及[可编辑源](multi-llm-workflow.json)是业务流程之上的可选协作层。生成与只读检查：
+各 manifest 还内嵌模型无关的[多模型协作约定](multi-llm-contract.md)，默认由主 Agent 按依赖自动拆分任务。宿主允许且资源足够时，同批派出多个子 Agent 执行互不冲突的任务；跨模型选择可选。业务入口说明本项目的并行分工和单写范围，已有专属调度沿用原流程。[通用流程图](multi-llm-workflow.svg)及[可编辑源](multi-llm-workflow.json)描述派工、串行处理与验收。
+
+在模板入口靠前的位置用 `<!-- vibe:dispatch:begin -->`、`<!-- vibe:dispatch:roles -->` 和 `<!-- vibe:dispatch:end -->` 依次标记派工请求与职责。同步脚本维护前两标记之间的通用请求；在后两标记之间写本模板特有的任务对、依赖和验收。仅放常驻规则。setup 和项目更新会把这两段直接写入相应宿主的受管导入块，不依赖宿主自动展开 Markdown 链接。不带标记的自定义模板保持原样。
+
+生成与只读检查：
 
 ```bash
 python3 scripts/sync-multi-llm-contract.py --write

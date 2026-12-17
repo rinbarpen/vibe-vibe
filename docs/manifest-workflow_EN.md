@@ -8,7 +8,9 @@ Principle: **AI executes by default; involve a human when a new human decision i
 
 Each Manifest includes the [GPT collaboration contract](collaboration-contract.md). It specifies when the rules apply and preserves the Manifest's own workflow and decision gates. See the [GPT workflow](collaboration-workflow.svg) and [editable source](collaboration-workflow.json).
 
-The [multi-model contract](multi-llm-contract.md) describes how to choose a lead agent, delegate, and hand off work when the host supports it. Its [workflow](multi-llm-workflow.svg) and [editable source](multi-llm-workflow.json) describe an optional layer, not a replacement for the business workflow.
+The [multi-model contract](multi-llm-contract.md) describes how to choose a lead agent, delegate, and hand off work when the host supports it. By default the lead splits work by dependency and dispatches multiple independent tasks together when the host and budget allow. Cross-model selection is optional. Describe parallel tasks and exclusive writes in each manifest, reusing its existing dispatch rules. The [workflow](multi-llm-workflow.svg) and [editable source](multi-llm-workflow.json) cover dispatch, serial execution, and verification.
+
+Near the top of each host entry, mark the request and assignments with `<!-- vibe:dispatch:begin -->`, `<!-- vibe:dispatch:roles -->` and `<!-- vibe:dispatch:end -->`, in order. The sync script maintains the text before the roles marker. Put domain-specific task pairs, dependencies and acceptance criteria after it. Include only always-applicable instructions. Setup and project refresh inline both parts in the managed host import so they do not depend on following Markdown links. Custom templates without these markers keep their existing behavior.
 
 Run these commands from the repository root. For a read-only review, run only the lines ending in `--check`. After editing a contract, sync its text with `--write`; after editing a diagram source, regenerate its SVG.
 

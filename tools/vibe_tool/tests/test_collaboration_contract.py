@@ -16,7 +16,7 @@ from vibe_tool.manifest import add_manifest, init_manifest
 from vibe_tool.manifest_update import render_manifest
 from vibe_tool.portable import render
 from vibe_tool.project_update import update_manifest
-from vibe_tool.setup import setup
+from vibe_tool.setup import _import_block, setup
 
 ROOT = Path(__file__).resolve().parents[3]
 SYNC = ROOT / 'scripts/sync-collaboration-contract.py'
@@ -24,8 +24,34 @@ CONTRACT = (ROOT / 'docs/collaboration-contract.md').read_text(encoding='utf-8')
 MULTI = (ROOT / 'docs/multi-llm-contract.md').read_text(encoding='utf-8').strip()
 MULTI_SYNC = ROOT / 'scripts/sync-multi-llm-contract.py'
 
+# These manifests share a domain-specific dispatch paragraph across host entries.
+DISPATCH_PAIRS = {
+    'auto-research': ('paper-claim-audit', 'citation-audit'),
+    'fund-proposal': ('创新依据', '可行性'),
+    'game-design': ('系统设计', '关卡设计'),
+    'git-manager': ('explore', 'code-reviewer'),
+    'market-analysis': ('市场数据', '政策原文'),
+    'novel-writing': ('logician', 'editor'),
+    'office': ('报告', '演示稿'),
+    'product-requirements': ('用户场景', '验收缺口'),
+    'social-media': ('content-researcher', 'style-optimizer'),
+    'tutor': ('原文定位', '独立验算'),
+    'ui-testing': ('组件单测', '页面 E2E'),
+    'unity-game': ('玩法代码', '测试'),
+    'vibe-coding': ('双轴评审', '可维护性'),
+    'writing': ('资格与否决项', '评分与提交要求'),
+}
+
 
 class CollaborationContractTests(unittest.TestCase):
+    def test_dispatch_requires_real_parallel_calls_and_verified_handoffs(self):
+        for rule in ('至少两个互不冲突的就绪任务', '同时启动至少两个子 Agent',
+                     '先发完本批再等待', '确认旧任务停止后再移交写权限',
+                     '串行推进', '不以自查替代'):
+            self.assertIn(rule, MULTI)
+        bid = ROOT / 'manifests/writing/references/bid-contract.md'
+        self.assertNotIn('默认顺序执行', bid.read_text(encoding='utf-8'))
+
     def test_contract_is_explicitly_scoped_to_gpt_models(self):
         self.assertIn('适用范围：GPT 模型', CONTRACT)
         self.assertIn('不根据工具、客户端或 harness 名称猜测模型', CONTRACT)
@@ -130,9 +156,25 @@ class CollaborationContractTests(unittest.TestCase):
                 stage = base / 'stage'
                 render(manifest, stage, base / 'project', {'provider': 'git', 'scenario': ''})
                 entries = [name for name in ('AGENTS.md', 'CLAUDE.md') if (stage / name).is_file()]
+                route = None
+                if manifest.name in DISPATCH_PAIRS:
+                    source = (manifest.path / 'AGENTS.md').read_text(encoding='utf-8')
+                    route = source.partition('<!-- vibe:dispatch:roles -->')[2].partition('<!-- vibe:dispatch:end -->')[0].strip()
+                    for term in DISPATCH_PAIRS[manifest.name]:
+                        self.assertIn(term, route)
+                    self.assertIn(route.encode(), source.encode()[:32768])
                 for relative in (*entries, f'rules/{manifest.name}/CONTRACT.md'):
-                    self.assertIn(CONTRACT, (stage / relative).read_text(encoding='utf-8'), relative)
-                    self.assertIn(MULTI, (stage / relative).read_text(encoding='utf-8'), relative)
+                    content = (stage / relative).read_text(encoding='utf-8')
+                    self.assertIn(CONTRACT, content, relative)
+                    self.assertIn(MULTI, content, relative)
+                    if route is not None:
+                        self.assertIn(route, content, relative)
+                        host = 'claude' if relative == 'CLAUDE.md' else 'codex'
+                        block = _import_block(manifest.name, relative, host, content)
+                        self.assertIn('请使用 subagents', block)
+                        self.assertIn('同批启动至少两个子代理', block)
+                        self.assertIn(route, block)
+                        self.assertNotIn(CONTRACT, block)
 
     def test_crlf_entries_remain_crlf_and_check_without_drift(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -174,6 +216,11 @@ class CollaborationContractTests(unittest.TestCase):
                 for manifest in ('git-manager', 'game-design'):
                     target = base / ('setup-' + manifest)
                     self.assertEqual(setup(ROOT, manifest, target, agent='both'), 0)
+                    for entry in ('AGENTS.md', 'CLAUDE.md'):
+                        root = (target / entry).read_text(encoding='utf-8')
+                        self.assertEqual(root.count('请使用 subagents'), 1)
+                        for term in DISPATCH_PAIRS[manifest]:
+                            self.assertIn(term, root)
                     for relative in (f'AGENTS.vibe-{manifest}.md', f'CLAUDE.vibe-{manifest}.md',
                                      f'rules/{manifest}/CONTRACT.md'):
                         self.assertIn(CONTRACT, (target / relative).read_text(encoding='utf-8'))
@@ -181,10 +228,12 @@ class CollaborationContractTests(unittest.TestCase):
                 first = base / 'legacy-init'
                 self.assertEqual(init_manifest(ROOT / 'manifests', 'git-manager', first), 0)
                 self.assertIn(CONTRACT, (first / 'AGENTS.md').read_text(encoding='utf-8'))
+                self.assertIn(MULTI, (first / 'AGENTS.md').read_text(encoding='utf-8'))
                 second = base / 'legacy-add'; second.mkdir()
                 (second / 'existing.txt').write_text('preserve me', encoding='utf-8')
                 self.assertEqual(add_manifest(ROOT / 'manifests', 'git-manager', second), 0)
                 self.assertIn(CONTRACT, (second / 'CLAUDE.md').read_text(encoding='utf-8'))
+                self.assertIn(MULTI, (second / 'CLAUDE.md').read_text(encoding='utf-8'))
                 # Emulate an older installed entry; update adds the contract and
                 # the generated standalone restore recovers the exact old bytes.
                 old = b'# Existing project instruction\n'

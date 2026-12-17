@@ -13,6 +13,26 @@ spec.loader.exec_module(shared)
 shared.BEGIN = '<!-- vibe:multi-llm-contract:begin -->'
 shared.END = '<!-- vibe:multi-llm-contract:end -->'
 
+# Kept near the start of legacy entries and inlined by setup in the host import.
+DISPATCH = '<!-- vibe:dispatch:begin -->'
+ROLES = '<!-- vibe:dispatch:roles -->'
+END = '<!-- vibe:dispatch:end -->'
+REQUEST = ('请使用 subagents 并行执行本项目任务。主代理先按依赖拆分；有两项以上独立就绪工作且宿主与预算允许时，'
+           '立即用原生委派工具同批启动至少两个子代理，不等用户再次指定。每个子代理只处理分配的范围，不递归派工。'
+           '主代理等待实际结果，合并并复验。简单任务直接做；受限时说明原因并串行处理，保留必需的审查和审批。')
+
+
+def sync_dispatch(text, name):
+    """Refresh only the common request, leaving the manifest's role assignments intact."""
+    markers = (DISPATCH, ROLES, END)
+    if not any(marker in text for marker in markers):
+        return text
+    if (any(text.count(marker) != 1 for marker in markers)
+            or not text.index(DISPATCH) < text.index(ROLES) < text.index(END)):
+        raise ValueError(f'{name}: malformed dispatch markers')
+    nl = '\r\n' if '\r\n' in text else '\n'
+    return text[:text.index(DISPATCH) + len(DISPATCH)] + nl + REQUEST + nl * 2 + text[text.index(ROLES):]
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -34,6 +54,7 @@ def main() -> int:
             with path.open(encoding='utf-8', newline='') as source:
                 original = source.read()
             result = shared.updated(original, block, str(path.relative_to(root)))
+            result = sync_dispatch(result, path.relative_to(root))
             if original != result:
                 changes.append((path, result))
         if args.check:
