@@ -292,4 +292,6 @@ def render(manifest, stage: Path, target: Path, options: dict[str, str]):
     """Publish a harness-independent tree; legacy formats are migration input."""
     from .harness_rules import compile_bundle
     _render_raw(manifest, stage, target, options)
+    if (manifest.path / 'VIBE.md').is_file() and not (stage / 'VIBE.md').exists():
+        _copy(manifest.path / 'VIBE.md', stage, 'VIBE.md')
     compile_bundle(manifest, stage, options, strip_cursor=True)

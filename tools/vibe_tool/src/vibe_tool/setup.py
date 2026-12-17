@@ -19,6 +19,7 @@ from .manifest import _install_required_skills
 from .portable import render
 from .rollback import checked_path
 from .skill import add_skill
+from .todo import seed_changes, MARKER as TODO_MARKER
 from .transaction import Change, apply_update, ensure_separate
 
 STATE = '.vibe-setup.json'
@@ -205,8 +206,28 @@ def setup(source_root, name, target, *, agent='both', dry_run=False, skills=(), 
                 shutil.copytree(source, dest)
         # .agents remains canonical for provenance/update even in Claude-only
         # setup; --agent selects the instruction imports and Claude mirror.
+        # A Vibe Coding MANIFEST is executable guidance, not an output ledger.
+        # Preserve a user's root ledger and point the imported contract at its
+        # own version when those roles collide.
+        root_manifest = stage / 'VIBE.md'
+        old_manifest = target / 'VIBE.md'
+        if name == 'vibe-coding' and old_manifest.is_file() and root_manifest.is_file() and old_manifest.read_bytes() != root_manifest.read_bytes() and state['files'].get('VIBE.md', {}).get('owner') != name:
+            alternate = f'VIBE.vibe-{name}.md'
+            shutil.copy2(root_manifest, stage / alternate)
+            root_manifest.unlink()
+            for host in ('AGENTS', 'CLAUDE'):
+                p = stage / f'{host}.md'
+                if p.is_file():
+                    p.write_text(p.read_text(encoding='utf-8').replace('VIBE.md', alternate), encoding='utf-8')
         entry_texts = {name: (stage / name).read_text(encoding='utf-8')
                        for name in ('AGENTS.md', 'CLAUDE.md') if (stage / name).is_file()}
+        # A mutable ledger is not a managed instruction. Seed it once, outside
+        # the setup fingerprints, so appending results never invalidates check.
+        ledger = stage / 'VIBE.md'
+        if name != 'vibe-coding' and ledger.is_file() and TODO_MARKER in ledger.read_text(encoding='utf-8'):
+            ledger.unlink()
+            if state['files'].get('VIBE.md', {}).get('owner') == name:
+                del state['files']['VIBE.md']
         for host, root_name in (('codex', 'AGENTS.md'), ('claude', 'CLAUDE.md')):
             if host not in hosts(agent):
                 (stage / root_name).unlink(missing_ok=True)
@@ -225,19 +246,6 @@ def setup(source_root, name, target, *, agent='both', dry_run=False, skills=(), 
         for old_path in [p for p, record in state['files'].items()
                          if (p.startswith('.cursor/') or p == '.cursorrules') and record['owner'] == name]:
             del state['files'][old_path]
-        # A Vibe Coding MANIFEST is executable guidance, not an output ledger.
-        # Preserve a user's root ledger and point the imported contract at its
-        # own version when those roles collide.
-        root_manifest = stage / 'VIBE.md'
-        old_manifest = target / 'VIBE.md'
-        if name == 'vibe-coding' and old_manifest.is_file() and root_manifest.is_file() and old_manifest.read_bytes() != root_manifest.read_bytes() and state['files'].get('VIBE.md', {}).get('owner') != name:
-            alternate = f'VIBE.vibe-{name}.md'
-            shutil.copy2(root_manifest, stage / alternate)
-            root_manifest.unlink()
-            for host in ('AGENTS', 'CLAUDE'):
-                p = stage / f'{host}.vibe-{name}.md'
-                if p.is_file():
-                    p.write_text(p.read_text(encoding='utf-8').replace('VIBE.md', alternate), encoding='utf-8')
         # Fresh native ledgers must not claim preserved or imported root files.
         for relative in ('.unity-game/install.json', '.game-design/install.json'):
             p = stage / relative
@@ -278,6 +286,7 @@ def setup(source_root, name, target, *, agent='both', dry_run=False, skills=(), 
             raise ValueError('Preserved local conflicts; no project writes: ' + ', '.join(conflicts))
         record = _write(stage, STATE, json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True) + '\n')
         changes.append(Change(Path(STATE), record))
+        changes.extend(seed_changes(manifest, target, stage.parent / 'task-seeds'))
         if dry_run:
             if target.is_dir():
                 return apply_update(target, changes, label='setup ' + name, dry_run=True)

@@ -14,6 +14,7 @@ from pathlib import Path
 from .discovery import resolve_manifest
 from .types import ManifestInfo
 from .installations import load_installations, record_manifest, source_ref
+from .todo import install_seeds
 
 # ── Flag mapping per manifest init script ──
 
@@ -95,6 +96,7 @@ def init_manifest(
     if rc == 0:
         rc = _install_required_skills(manifests_dir, manifest, target, force, dry_run)
         if rc == 0 and not dry_run:
+            install_seeds(manifest, target)
             record_manifest(
                 manifests_dir.parent, target, manifest.name, manifest.path, kwargs, force=force,
             )
@@ -133,6 +135,7 @@ def add_manifest(
     if rc == 0:
         rc = _install_required_skills(manifests_dir, manifest, target, force, dry_run)
         if rc == 0 and not dry_run:
+            install_seeds(manifest, target)
             record_manifest(
                 manifests_dir.parent, target, manifest.name, manifest.path, kwargs, force=force,
             )
@@ -230,7 +233,7 @@ def _generic_init(
         if not src_file.is_file():
             continue
         dst_file = target / filename
-        if dst_file.exists() and not force:
+        if dst_file.exists() and (not force or filename == 'VIBE.md'):
             actions.append(("skip", dst_file))
             continue
         if dry_run:

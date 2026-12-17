@@ -9,6 +9,8 @@ on:
       - 'scripts/sync-collaboration-contract.py'
       - 'scripts/sync-multi-llm-contract.py'
       - 'docs/multi-llm-contract.md'
+      - 'docs/todo-contract.md'
+      - 'VIBE.settings.json'
       - 'docs/multi-llm-workflow.*'
       - 'docs/collaboration-contract.md'
       - 'docs/collaboration-workflow.*'
@@ -27,6 +29,8 @@ on:
       - 'scripts/sync-collaboration-contract.py'
       - 'scripts/sync-multi-llm-contract.py'
       - 'docs/multi-llm-contract.md'
+      - 'docs/todo-contract.md'
+      - 'VIBE.settings.json'
       - 'docs/multi-llm-workflow.*'
       - 'docs/collaboration-contract.md'
       - 'docs/collaboration-workflow.*'
@@ -75,6 +79,8 @@ jobs:
         run: python -m unittest discover -s tools/vibe_tool/tests -p test_code_structure.py -v
       - name: Shared collaboration contract and installation tests
         run: python -m unittest discover -s tools/vibe_tool/tests -p test_collaboration_contract.py -v
+      - name: Offline To-Do and subagent depth tests
+        run: python -m unittest discover -s tools/vibe_tool/tests -p test_todo.py -v
       - name: Read-only collaboration contract drift check
         run: python scripts/sync-collaboration-contract.py --check
       - name: Read-only multi-model contract and workflow checks

@@ -21,6 +21,7 @@ from .installations import (
     write_installations,
 )
 from .manifest_update import render_manifest
+from .todo import seed_changes
 from .rollback import checked_path
 from .skill import _is_excluded, _copy_first_party_bundle
 from .transaction import Change, apply_update, ensure_separate
@@ -215,6 +216,7 @@ def update_manifest(root: Path, name: str, target: Path, *, dry_run: bool = Fals
                     f"Use: vibe add manifest {manifest.name} {target}"
                 )
             changes = [Change(path, rendered / path) for path in paths]
+            changes.extend(seed_changes(manifest, target, staging / 'task-seeds', legacy_stage=rendered))
             changes.extend(_dependencies(root, manifest, target, staging / "skills", updated))
             updated["manifests"][manifest.name] = {
                 "source": source_ref(root, manifest.path), "options": effective,

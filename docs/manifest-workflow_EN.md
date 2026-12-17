@@ -12,6 +12,8 @@ The [multi-model contract](multi-llm-contract.md) describes how to choose a lead
 
 Near the top of each host entry, mark the request and assignments with `<!-- vibe:dispatch:begin -->`, `<!-- vibe:dispatch:roles -->` and `<!-- vibe:dispatch:end -->`, in order. The sync script maintains the text before the roles marker. Put domain-specific task pairs, dependencies and acceptance criteria after it. Include only always-applicable instructions. Setup and project refresh inline both parts in the managed host import so they do not depend on following Markdown links. Custom templates without these markers keep their existing behavior.
 
+The same sync command maintains the `vibe:todo` section in each manifest's `VIBE.md` from the [task and depth contract](todo-contract.md). Create that file for new templates. Preserve existing output records and business queues. The CLI seeds missing `VIBE.todo.json` and `VIBE.settings.json` without treating them as immutable resources. For an older ledger use `rules/<name>/VIBE.md` when needed.
+
 Run these commands from the repository root. For a read-only review, run only the lines ending in `--check`. After editing a contract, sync its text with `--write`; after editing a diagram source, regenerate its SVG.
 
 ```bash
