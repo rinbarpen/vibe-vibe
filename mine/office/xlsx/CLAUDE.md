@@ -1,5 +1,7 @@
 # Excel：数据、图表与宏一起验收
 
+按 [VIBE.md](../VIBE.md) 先恢复任务图，按任务记录工作表、范围、公式与重算结果；单写合并，每次变化保存检查点。
+
 先读 `.agents/skills/omnisheet/SKILL.md`，按场景确认数据口径、模型、公式与布局，再读 `.agents/skills/office/rules/quality.md`、`.agents/skills/office/rules/file-safety.md`、`.agents/skills/office/rules/xlsx.md` 和 `.agents/skills/anthropics-skills-xlsx/SKILL.md`。命令均从安装后的项目根目录执行。
 
 ## 图表与宏先交互确认

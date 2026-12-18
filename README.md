@@ -36,6 +36,8 @@ AI 会按 [配置契约](BOOTSTRAP.md) 识别环境、选择或编写项目规�
 
 **先看待办，再派工。** 各模板的 `AGENTS.md` 和 `CLAUDE.md` 都指向 `VIBE.md` 里的 [To-Do List 规则](docs/todo-contract.md)。在项目根运行 `vibe todo` 查看 `VIBE.todo.json` 中的任务、验收标准和就绪项。主代理负责更新清单，命令只读。设置 [VIBE.settings.json](VIBE.settings.json) 的 `subagent_max_depth`：`0` 禁止委派，`1`（默认）允许主代理同时派出多个子代理，`2` 允许再向下派一层。仓库设置用于首次创建项目设置；后续直接修改项目内的同名文件，更新模板保留本地值和待办。
 
+**中断后继续工作。** 首次接单或更换会话先运行 `vibe todo resume`。每次更新任务后运行 `vibe todo checkpoint`，在 `.vibe/graph/tasks.svg` 查看任务图。交付前用 `vibe todo verify` 核对文件指纹，用 `vibe todo --check` 确认逐项完成。[查看操作示例与恢复步骤](docs/task-memory.md)。
+
 如需跨模型协作，推荐由 **Gemini-Neon 或 Opus-5.5 负责统筹，GPT 负责执行**：统筹模型明确目标、约束和验收标准，拆分工作并检查结果；GPT 在实际项目环境中读取规则、修改文件、运行检查，交回变更、命令、结果和未验证项。最终事实、关键取舍及提交决策仍由用户确认。模型名称按你的客户端实际提供的名称选择；这里是角色建议，不表示本仓库提供这些模型或运行调度服务。
 
 1. 在具备项目文件与所需工具访问权限的环境中，让统筹模型读取项目规则，给 GPT 一项具体任务，包括目标、范围、验收条件及不可覆盖的内容。

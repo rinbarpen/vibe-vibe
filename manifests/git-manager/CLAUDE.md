@@ -7,7 +7,7 @@
 ## 本项目的并行分工
 
 <!-- vibe:dispatch:begin -->
-先读 [VIBE.md](VIBE.md) 中的 To-Do List 规则，旧账本缺此节时读 `rules/git-manager/VIBE.md`。按任务 ID 维护 `VIBE.todo.json`，逐项验收留证。请使用 subagents 执行就绪项。每批读取 `VIBE.settings.json` 的 `subagent_max_depth`（默认 1，主代理为 0）。仅在当前层小于上限、宿主和预算允许且有多个独立项时，同批启动至少两个子代理，不等用户再次指定。子代理只在分配范围内按下一层深度执行；达上限则自行完成。保留业务审批，未完成项继续推进或明确阻塞。
+先读 [VIBE.md](VIBE.md) 中的 To-Do List 规则，旧账本缺恢复规则时读 `rules/git-manager/VIBE.md`。启动、压缩后或续接先运行 `vibe todo resume`，每次变更保存 `vibe todo checkpoint` 并重绘任务图。按任务 ID 维护 `VIBE.todo.json`，逐项验收留证。请使用 subagents 执行就绪项。每批读取 `VIBE.settings.json` 的 `subagent_max_depth`（默认 1，主代理为 0）。仅在当前层小于上限、宿主和预算允许且有多个独立项时，同批启动至少两个子代理，不等用户再次指定。子代理只在分配范围内按下一层深度执行；达上限则自行完成。保留业务审批，未完成项继续推进或明确阻塞。
 
 <!-- vibe:dispatch:roles -->
 仓库审计时分别派工：`explore` 只读核对分支与标签，`code-reviewer` 只读检查同步脚本和 CI 配置。主代理汇总差异，写入前复查目标引用，串行执行同一仓库的已授权变更；镜像同步后运行 `scripts/verify-mirror.sh`。

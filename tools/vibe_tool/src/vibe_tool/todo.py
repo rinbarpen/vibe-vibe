@@ -55,22 +55,42 @@ def seeds(manifest, target):
                 fresh[name] = source.read_text(encoding='utf-8')
             continue
         fresh[name] = json.dumps(data, indent=2) + '\n'
-    # Old user-owned output ledgers are never rewritten to add instructions.
+    # A live output ledger is user-owned. Keep the current contract in the
+    # generated sidecar instead when the ledger predates task memory.
     ledger = target / 'VIBE.md'
-    if manifest.name != 'vibe-coding' and ledger.is_file() and MARKER not in ledger.read_text(encoding='utf-8'):
-        fallback = f'rules/{manifest.name}/VIBE.md'
-        path = checked_path(target, fallback)
-        if path.is_symlink() or (path.exists() and not path.is_file()):
-            raise ValueError(f'Expected a regular file: {path}')
-        if not path.exists():
-            fresh[fallback] = source.read_text(encoding='utf-8')
+    if (manifest.name != 'vibe-coding' and ledger.is_file()
+            and 'vibe:task-memory:v1' not in ledger.read_text(encoding='utf-8')):
+        _fallback(manifest, target, source.read_text(encoding='utf-8'), fresh)
     return fresh
+
+
+def _fallback(manifest, target, text, files):
+    name = f'rules/{manifest.name}/VIBE.md'
+    path = checked_path(target, name)
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise ValueError(f'Expected a regular file: {path}')
+    if not path.exists():
+        files[name] = text
+        return
+    # Refresh only the delimited rules, preserving all other bytes.
+    old = path.read_bytes().decode('utf-8')
+    end = '<!-- vibe:todo:end -->'
+    if old.count(MARKER) != 1 or old.count(end) != 1 or old.index(MARKER) >= old.index(end):
+        raise ValueError(f'Unmanaged or damaged fallback rules: {path}')
+    rules = text.split(MARKER, 1)[1].split(end, 1)[0]
+    if '\r\n' in old:
+        rules = rules.replace('\n', '\r\n')
+    updated = old.split(MARKER)[0] + MARKER + rules + end + old.split(end)[1]
+    if updated != old:
+        files[name] = updated
 
 
 def install_seeds(manifest, target):
     for name, text in seeds(manifest, target).items():
         path = checked_path(target, name)
         path.parent.mkdir(parents=True, exist_ok=True)
+        if path.exists():  # init/add never replace existing files
+            continue
         with path.open('x', encoding='utf-8') as out:
             out.write(text)
 
@@ -83,12 +103,7 @@ def seed_changes(manifest, target, stage, *, legacy_stage=None):
         # generated instructions to the rule file rather than a missing root.
         base = Path('rules') / manifest.name
         fallback = base / 'VIBE.md'
-        dest = checked_path(target, fallback)
-        if dest.is_symlink() or (dest.exists() and not dest.is_file()):
-            raise ValueError(f'Expected a regular file: {dest}')
-        text = files.pop('VIBE.md')
-        if not dest.exists():
-            files[fallback.as_posix()] = text
+        _fallback(manifest, target, files.pop('VIBE.md'), files)
         for entry in ('AGENTS.md', 'CLAUDE.md', base / 'CONTRACT.md'):
             path = legacy_stage / entry
             if path.is_file() and not path.is_symlink():
@@ -99,7 +114,7 @@ def seed_changes(manifest, target, stage, *, legacy_stage=None):
     for name, text in files.items():
         path = stage / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding='utf-8')
+        path.write_text(text, encoding='utf-8', newline='')
         yield Change(Path(name), path)
 
 
@@ -115,6 +130,12 @@ def _validate(tasks):
         if not isinstance(task, dict) or not all(_label(task.get(k)) for k in ('id', 'title', 'acceptance')):
             raise ValueError('Each task needs id, title and acceptance')
         key, status = task['id'], task.get('status')
+        for field in ('inputs', 'artifacts'):
+            paths = task.get(field, [])
+            if not isinstance(paths, list) or not all(map(_label, paths)):
+                raise ValueError(f'{key}: {field} must be an array of project paths')
+        if any(ord(c) < 32 and c not in '\n\t\r' for v in task.values() if isinstance(v, str) for c in v):
+            raise ValueError(f'{key}: unexpected control character')
         if key in by_id:
             raise ValueError(f'Duplicate task ID: {key}')
         if status not in ('pending', 'running', 'review', 'blocked', 'done'):
@@ -156,7 +177,11 @@ def _validate(tasks):
 
 def plan(root, parent=None):
     limit = depth_limit(root)
-    tasks = _object(root / TASKS).get('tasks')
+    return task_plan(_object(root / TASKS), limit, parent)
+
+
+def task_plan(data, limit, parent=None):
+    tasks = data.get('tasks')
     by_id = _validate(tasks)
     depth, cursor = 0, parent
     while cursor is not None:

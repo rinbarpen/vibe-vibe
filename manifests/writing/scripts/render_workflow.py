@@ -303,6 +303,11 @@ def main(argv=None):
                 return 1
             print(f"OK: {args.output} is up to date.")
             return 0
+        # A no-op render must not replace the installed file with a 0600 tempfile.
+        if (not args.output.is_symlink() and args.output.is_file()
+                and args.output.read_bytes() == svg.encode("utf-8")):
+            print(f"OK: {args.output} is up to date.")
+            return 0
         args.output.parent.mkdir(parents=True, exist_ok=True)
         temporary = None
         try:

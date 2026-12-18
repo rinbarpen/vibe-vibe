@@ -15,6 +15,7 @@ import pytest
 
 from vibe_tool.discovery import resolve_manifest, resolve_skill
 from vibe_tool.skill import add_skill
+from office_fixtures import CORE, DECKS, install_writing_sources
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -55,9 +56,7 @@ def project_repo(tmp_path):
         path = repo / "skills/anthropics/skills" / name / "SKILL.md"
         path.parent.mkdir(parents=True)
         path.write_text(f"---\nname: {name}\ndescription: synthetic engine\n---\n")
-    path = repo / "mine/z-writing/SKILL.md"
-    path.parent.mkdir(parents=True)
-    path.write_text("---\nname: z-writing\ndescription: synthetic writer\n---\n")
+    install_writing_sources(repo)
     env = dict(os.environ, VIBE_HOME=str(repo), PYTHONDONTWRITEBYTECODE="1",
                PYTHONPATH=str(ROOT / "tools/vibe_tool/src"),
                VIBE_PROJECTS_FILE=str(tmp_path / "registry.json"))
@@ -74,7 +73,8 @@ def test_manifest_composes_office_and_exact_engines(project_repo):
     skill = resolve_skill((repo / "skills", repo / "mine"), "office")
     assert skill.source_path == repo / "mine/office"
     assert manifest.required_skills[0] == "office"
-    assert len(manifest.required_skills) == len(set(manifest.required_skills)) == 10
+    assert len(manifest.required_skills) == len(set(manifest.required_skills))
+    assert set(manifest.required_skills) in (CORE, CORE | DECKS)
     for name in ("docx", "xlsx", "pptx", "pdf", "planning"):
         assert not (manifest.path / name / "CLAUDE.md").exists()
         assert (skill.source_path / name / "CLAUDE.md").is_file()
@@ -133,6 +133,8 @@ def test_project_install_composes_skills_and_registers_canonical_roles(project_r
         assert not (target / "office/docx").exists()
     installed = target / ".agents/skills/office"
     assert (installed / "SKILL.md").is_file()
+    for folder in (target, installed, installed.parent / "z-writing"):
+        assert "vibe todo resume" in (folder / "VIBE.md").read_text(encoding="utf-8")
     assert (target / "office/templates/task-brief.md").is_file()
     assert not (target / "office/scripts/verify.py").exists()
     assert not (target / "office/rules/quality.md").exists()

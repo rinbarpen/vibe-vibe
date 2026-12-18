@@ -7,7 +7,7 @@
 ## 本项目的并行分工
 
 <!-- vibe:dispatch:begin -->
-先读 [VIBE.md](VIBE.md) 中的 To-Do List 规则，旧账本缺此节时读 `rules/novel-writing/VIBE.md`。按任务 ID 维护 `VIBE.todo.json`，逐项验收留证。请使用 subagents 执行就绪项。每批读取 `VIBE.settings.json` 的 `subagent_max_depth`（默认 1，主代理为 0）。仅在当前层小于上限、宿主和预算允许且有多个独立项时，同批启动至少两个子代理，不等用户再次指定。子代理只在分配范围内按下一层深度执行；达上限则自行完成。保留业务审批，未完成项继续推进或明确阻塞。
+先读 [VIBE.md](VIBE.md) 中的 To-Do List 规则，旧账本缺恢复规则时读 `rules/novel-writing/VIBE.md`。启动、压缩后或续接先运行 `vibe todo resume`，每次变更保存 `vibe todo checkpoint` 并重绘任务图。按任务 ID 维护 `VIBE.todo.json`，逐项验收留证。请使用 subagents 执行就绪项。每批读取 `VIBE.settings.json` 的 `subagent_max_depth`（默认 1，主代理为 0）。仅在当前层小于上限、宿主和预算允许且有多个独立项时，同批启动至少两个子代理，不等用户再次指定。子代理只在分配范围内按下一层深度执行；达上限则自行完成。保留业务审批，未完成项继续推进或明确阻塞。
 
 <!-- vibe:dispatch:roles -->
 章节审阅时自动并行派工：`logician` 对照人物、世界观与伏笔查矛盾，`editor` 检查同版稿件的结构和节奏。两者只读，返回段落定位与修改建议。主代理先解决情节冲突，再安排润色，统一回写获准修改的正文、伏笔与进度。

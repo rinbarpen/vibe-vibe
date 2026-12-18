@@ -1,5 +1,7 @@
 # PPTX：先内容与分镜，再视觉与原生交付
 
+按 [VIBE.md](../VIBE.md) 先恢复任务图，按任务记录页标识、母版、原生对象与渲染问题；单写合并，每次变化保存检查点。
+
 先加载 `.agents/skills/omnippt/SKILL.md`，按本次阶段读取其六子技能；再加载 `.agents/skills/office/rules/quality.md`、`.agents/skills/office/rules/file-safety.md`、`.agents/skills/office/rules/pptx.md` 和 `.agents/skills/anthropics-skills-pptx/SKILL.md`。下文路径相对安装后的项目根目录。Omnippt 负责设计决策，不替代原生格式引擎与独立 QA。纯只读提取按格式 skill 读取并注明来源，不强制重建设计阶段或独立 QA，不修改输入。
 
 ## 内容与设计分层

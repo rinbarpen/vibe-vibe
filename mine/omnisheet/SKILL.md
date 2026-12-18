@@ -5,6 +5,8 @@ description: Unified sheet/spreadsheet generation command center. Routes user re
 
 # Omnisheet
 
+开始或续接先读 [VIBE.md](VIBE.md)，在工作项目运行 `vibe todo resume`。按任务 ID 交接，每次进度变化由主代理运行 `vibe todo checkpoint` 更新任务图；复用已有项目账本，不向技能目录写项目状态。
+
 Routes sheet generation requests to the right sub-skill based on **what you need** and **what scenario you're in**.
 
 ![Omnisheet 工作流：场景路由、表格规格、原生制作与校验](assets/workflow.svg)
