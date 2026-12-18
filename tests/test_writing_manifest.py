@@ -162,6 +162,17 @@ class WritingManifestTests(unittest.TestCase):
         self.assertEqual((self.project / "workflow.svg").read_bytes(),
                          (MANIFEST / "references/workflow.svg").read_bytes())
 
+    def test_identical_render_preserves_installed_file_metadata(self):
+        output = self.project / "workflow.svg"
+        output.write_bytes((MANIFEST / "references/workflow.svg").read_bytes())
+        output.chmod(0o644)
+        os.utime(output, (1700000000, 1700000000))
+        before = output.stat()
+        self.run_script(RENDER, "--source", MANIFEST / "references/workflow.json", "--output", output)
+        after = output.stat()
+        self.assertEqual(before.st_mode, after.st_mode)
+        self.assertEqual(before.st_mtime_ns, after.st_mtime_ns)
+
     def test_workflow_missing_drift_and_broken_references_fail_without_writes(self):
         source = self.project / "workflow.json"
         source.write_bytes((MANIFEST / "references/workflow.json").read_bytes())
