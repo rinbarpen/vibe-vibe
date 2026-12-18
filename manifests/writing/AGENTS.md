@@ -5,7 +5,7 @@
 ## 本项目的并行分工
 
 <!-- vibe:dispatch:begin -->
-先读 [VIBE.md](VIBE.md) 中的 To-Do List 规则，旧账本缺此节时读 `rules/writing/VIBE.md`。按任务 ID 维护 `VIBE.todo.json`，逐项验收留证。请使用 subagents 执行就绪项。每批读取 `VIBE.settings.json` 的 `subagent_max_depth`（默认 1，主代理为 0）。仅在当前层小于上限、宿主和预算允许且有多个独立项时，同批启动至少两个子代理，不等用户再次指定。子代理只在分配范围内按下一层深度执行；达上限则自行完成。保留业务审批，未完成项继续推进或明确阻塞。
+先读 [VIBE.md](VIBE.md) 中的 To-Do List 规则，旧账本缺恢复规则时读 `rules/writing/VIBE.md`。启动、压缩后或续接先运行 `vibe todo resume`，每次变更保存 `vibe todo checkpoint` 并重绘任务图。按任务 ID 维护 `VIBE.todo.json`，逐项验收留证。请使用 subagents 执行就绪项。每批读取 `VIBE.settings.json` 的 `subagent_max_depth`（默认 1，主代理为 0）。仅在当前层小于上限、宿主和预算允许且有多个独立项时，同批启动至少两个子代理，不等用户再次指定。子代理只在分配范围内按下一层深度执行；达上限则自行完成。保留业务审批，未完成项继续推进或明确阻塞。
 
 <!-- vibe:dispatch:roles -->
 按当前场景自动派两个子代理并行核查。标书：对同版招标文件分别提取资格与否决项、评分与提交要求，附原文定位。专利：分别核对技术特征的交底依据和附图标号。主代理复核后统一更新本场景的响应矩阵与章节队列，或专利支持矩阵，不跨场景写入。

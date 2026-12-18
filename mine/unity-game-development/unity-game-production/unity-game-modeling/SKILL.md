@@ -5,6 +5,8 @@ description: 执行 Unity 游戏角色、道具和环境的 3D 模型设计、�
 
 # Unity 3D 模型全链路
 
+开始或续接先读 [VIBE.md](VIBE.md)，在工作项目运行 `vibe todo resume`。按任务 ID 交接，每次进度变化由主代理运行 `vibe todo checkpoint` 更新任务图；复用已有项目账本，不向技能目录写项目状态。
+
 ## 任务与软件选择
 
 先识别任务是概念规格、单个模型、批次资产还是完整链路；沿用用户指定的 Blender、Maya、3ds Max 或现有工作室工具，不自动更换软件。读取实际资产 ID、视觉方向、相机/互动距离、目标设备与渲染管线、现有源场景及用户编辑范围。`model-artist` 负责模型源文件，`technical-artist` 负责 Unity 导入，`art-director` 确认视觉取舍；需要动画时交 `animation-vfx-artist`。

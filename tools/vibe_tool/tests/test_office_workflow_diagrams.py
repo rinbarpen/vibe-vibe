@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from office_fixtures import CORE, DECKS, install_writing_sources
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -43,8 +44,8 @@ class OfficeWorkflowDiagramTests(unittest.TestCase):
     def test_office_requires_omni_entry_skills_without_new_svg_processing_feature(self):
         required = [line.split("#", 1)[0].strip() for line in (OFFICE / "skills.txt").read_text().splitlines()]
         required = [line for line in required if line]
-        self.assertEqual(len(required), 10)
-        self.assertEqual(len(set(required)), 10)
+        self.assertEqual(len(required), len(set(required)))
+        self.assertIn(set(required), (CORE, CORE | DECKS))
         self.assertIn("omnidraw", required)
         self.assertIn("omnisheet", required)
         self.assertIn("omnippt", required)
@@ -71,9 +72,7 @@ class OfficeWorkflowDiagramTests(unittest.TestCase):
                 skill = repo / "skills/anthropics/skills" / name
                 skill.mkdir(parents=True)
                 (skill / "SKILL.md").write_text(f"---\nname: {name}\ndescription: fixture\n---\n")
-            ai = repo / "mine/z-writing"
-            ai.mkdir()
-            (ai / "SKILL.md").write_text("---\nname: z-writing\ndescription: fixture\n---\n")
+            install_writing_sources(repo)
             command = [sys.executable, "-m", "vibe_tool", "init", "office", str(target)]
             env = {**os.environ, "VIBE_HOME": str(repo), "PYTHONPATH": str(ROOT / "tools/vibe_tool/src"),
                    "PYTHONDONTWRITEBYTECODE": "1"}

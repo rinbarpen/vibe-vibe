@@ -5,6 +5,8 @@ description: "制作、编辑与验收 Word、Excel、PowerPoint、PDF 办公文
 
 # Office
 
+开始或续接先读 [VIBE.md](VIBE.md)，在工作项目运行 `vibe todo resume`。按任务 ID 交接，每次进度变化由主代理运行 `vibe todo checkpoint` 更新任务图；复用已有项目账本，不向技能目录写项目状态。
+
 办公文件的可复用能力入口。按实际任务选择写作、图表与格式引擎，保留原件、原生可编辑内容和真实验收证据；无需先安装某个 Manifest。
 
 ![Office 能力工作流](assets/workflow.svg)

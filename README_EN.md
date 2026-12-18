@@ -38,6 +38,8 @@ By default, the lead splits work by dependency in every manifest. When the host 
 
 **Check the task list before delegation.** Both host entries link to the [To-Do rules](docs/todo-contract.md) in `VIBE.md`. Run `vibe todo` in the project root to inspect tasks, acceptance criteria and readiness. The lead maintains `VIBE.todo.json`; the command is read-only. Set `subagent_max_depth` in [VIBE.settings.json](VIBE.settings.json): 0 disables delegation, 1 (default) lets the lead delegate to multiple subagents, and 2 allows one more level. Repository defaults seed new settings. Edit the project copy independently; refresh preserves it and the task list.
 
+**Resume after an interruption.** Run `vibe todo resume` on entry. After editing the task list, run `vibe todo checkpoint` to save a snapshot and rebuild `.vibe/graph/tasks.svg`. Before handing off, run `vibe todo verify` for file integrity and `vibe todo --check` for completion. See the [worked example and recovery steps](docs/task-memory.md).
+
 For optional cross-model collaboration, use **Gemini-Neon or Opus-5.5 to coordinate, and GPT to execute**. The coordinating model defines the goal, constraints, and acceptance criteria, delegates the work, and reviews the evidence. GPT reads the project rules, changes files, runs checks in the actual project environment, and reports changes, commands, results, and unverified items.
 
 The user retains decisions on facts, significant trade-offs, and submission. Choose the names actually offered by your client; these are suggested roles, not a claim that this repository provides the models or automatic orchestration.

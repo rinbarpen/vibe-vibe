@@ -5,7 +5,7 @@
 ## 本项目的并行分工
 
 <!-- vibe:dispatch:begin -->
-先读 [VIBE.md](VIBE.md) 中的 To-Do List 规则，旧账本缺此节时读 `rules/office/VIBE.md`。按任务 ID 维护 `VIBE.todo.json`，逐项验收留证。请使用 subagents 执行就绪项。每批读取 `VIBE.settings.json` 的 `subagent_max_depth`（默认 1，主代理为 0）。仅在当前层小于上限、宿主和预算允许且有多个独立项时，同批启动至少两个子代理，不等用户再次指定。子代理只在分配范围内按下一层深度执行；达上限则自行完成。保留业务审批，未完成项继续推进或明确阻塞。
+先读 [VIBE.md](VIBE.md) 中的 To-Do List 规则，旧账本缺恢复规则时读 `rules/office/VIBE.md`。启动、压缩后或续接先运行 `vibe todo resume`，每次变更保存 `vibe todo checkpoint` 并重绘任务图。按任务 ID 维护 `VIBE.todo.json`，逐项验收留证。请使用 subagents 执行就绪项。每批读取 `VIBE.settings.json` 的 `subagent_max_depth`（默认 1，主代理为 0）。仅在当前层小于上限、宿主和预算允许且有多个独立项时，同批启动至少两个子代理，不等用户再次指定。子代理只在分配范围内按下一层深度执行；达上限则自行完成。保留业务审批，未完成项继续推进或明确阻塞。
 
 <!-- vibe:dispatch:roles -->
 通过 Office Skill 自动并行派工：报告和演示稿若都基于已核实的同一份材料且互不依赖，分别交给两个子代理制作，分开保存源文件和预览。若演示稿依赖报告定稿则等其通过。主代理核对跨格式数字与版本，复用独立 QA 结果后归档，缺审保持待验。

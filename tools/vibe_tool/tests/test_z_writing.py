@@ -15,6 +15,7 @@ import pytest
 from vibe_tool.discovery import discover_skills, resolve_manifest
 from vibe_tool.project_update import update_skill
 from vibe_tool.skill import add_skill
+from office_fixtures import CORE, DECKS
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -62,6 +63,7 @@ def test_standalone_writer_materializes_all_real_resources_without_project_chang
     assert (target / "AGENTS.md").read_text() == "existing project contract\n"
     assert profile.read_text() == "author-confirmed existing style\n"
     assert not (target / "VIBE.md").exists()
+    assert "vibe todo resume" in (installed / "VIBE.md").read_text(encoding="utf-8")
     assert not any(p.is_symlink() for p in installed.rglob("*"))
     assert not any(p.name == ".git" for p in installed.rglob("*"))
     for relative in (
@@ -221,7 +223,8 @@ def test_office_composes_the_unified_writer_without_changing_research_plans():
     office = resolve_manifest(ROOT / "manifests", "office")
     assert "z-writing" in office.required_skills
     assert "ai-vibe-writing" not in office.required_skills
-    assert len(office.required_skills) == 10
+    assert len(office.required_skills) == len(set(office.required_skills))
+    assert set(office.required_skills) in (CORE, CORE | DECKS)
     assert "z-writing" in (ROOT / "mine/office/SKILL.md").read_text()
     # Research keeps its own plan engine; z-writing is not a shadow lifecycle.
     assert not (ROOT / "mine/z-writing/scripts/writing_plan.py").exists()

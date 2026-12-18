@@ -14,6 +14,8 @@ Manifest 是人与 AI 的协作契约。新建 manifest，或修改既有 manife
 
 [待办与层级契约](todo-contract.md) 是各模板 `VIBE.md` 中 `vibe:todo` 区块的唯一维护源。新模板先建立 `VIBE.md`，保留原产物账本与业务队列，用同一命令同步。项目内 `VIBE.todo.json` 和 `VIBE.settings.json` 是仅在缺失时创建的数据，不放入受管文件哈希。旧账本不覆盖，必要时读取 `rules/<模板名>/VIBE.md`。
 
+独立写作、3D 建模与 Office 技能中的同名规则区块也由该命令同步。项目实际运行时的 [动态任务图与检查点](task-memory.md) 由清单生成，与上述静态流程图分开。
+
 生成与只读检查：
 
 ```bash

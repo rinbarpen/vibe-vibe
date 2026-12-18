@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.23.0] - 2026-12-18
+
+### Added
+- 14 个 Manifest 的 `VIBE.md` 统一规定任务图、执行记录、检查点与跨会话交接。写作、3D 与科研建模、Word、Excel、PowerPoint 各有恢复核对项，6 个可独立安装的技能也随包分发规则。
+- vibe-tool 0.10.0 新增 `vibe todo tree/graph/status/show`。从项目清单生成 SVG 和 Mermaid 图，区分父子关系与前置依赖；`graph --check` 可只读检查漂移。
+- `vibe todo checkpoint` 保存任务快照、执行者、Git 基线和登记文件的 SHA-256，追加事件并刷新交接视图。可选 `watch` 前台监视清单和深度变化。`history/resume/stale/verify` 用于核对历史、在途任务和实际文件；恢复不自动改写清单或重新派工。
+
+### Changed
+- 保留旧项目的产物账本与业务记录，必要时从模板规则目录补充恢复指令；补充安装、清单损坏、产物变化、失联排查和跨进程恢复的离线回归测试。
+
 ## [0.22.1] - 2026-12-18
 
 ### Fixed

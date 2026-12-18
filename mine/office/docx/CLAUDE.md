@@ -1,5 +1,7 @@
 # DOCX：可编辑 Word 文档
 
+按 [VIBE.md](../VIBE.md) 先恢复任务图，按任务记录章节锚点、修订、域与分页；单写合并，每次变化保存检查点。
+
 图片/绘图先读 `.agents/skills/omnidraw/SKILL.md`，任何表格的数据/模型/布局先读 `.agents/skills/omnisheet/SKILL.md`，再进入 DOCX 文件工程。先读 `.agents/skills/office/rules/quality.md`、`.agents/skills/office/rules/file-safety.md`、`.agents/skills/office/rules/docx.md` 和 `.agents/skills/anthropics-skills-docx/SKILL.md`。本指南路径相对安装后的项目根目录；源文件存放于 manifest 的 `docx/` 中。正文写作或润色再加载 `.agents/skills/z-writing/SKILL.md`；该层不替代 DOCX 文件工程。
 
 ## 正文写作层

@@ -5,6 +5,8 @@ description: "Plan, design, build and review editable PowerPoint decks through l
 
 # Omnippt
 
+开始或续接先读 [VIBE.md](VIBE.md)，在工作项目运行 `vibe todo resume`。按任务 ID 交接，每次进度变化由主代理运行 `vibe todo checkpoint` 更新任务图；复用已有项目账本，不向技能目录写项目状态。
+
 把需求、证据、叙事、低保真策划、视觉与原生文件工程分开处理，再对最终文件独立审查。按任务加载必要子技能，不强制每次运行完整流水线，也不为每个阶段额外要求用户批准。
 
 ![Omnippt 工作流：内容策划、按需视觉、原生装配与独立审查](assets/workflow.svg)

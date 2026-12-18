@@ -18,10 +18,12 @@ DISPATCH = '<!-- vibe:dispatch:begin -->'
 ROLES = '<!-- vibe:dispatch:roles -->'
 END = '<!-- vibe:dispatch:end -->'
 REQUEST = ('先读 [VIBE.md](VIBE.md) 中的 To-Do List 规则{fallback}。'
-           '按任务 ID 维护 `VIBE.todo.json`，逐项验收留证。'
+           '启动、压缩后或续接先运行 `vibe todo resume`，每次变更保存 `vibe todo checkpoint` 并重绘任务图。按任务 ID 维护 `VIBE.todo.json`，逐项验收留证。'
            '请使用 subagents 执行就绪项。每批读取 `VIBE.settings.json` 的 `subagent_max_depth`（默认 1，主代理为 0）。'
            '仅在当前层小于上限、宿主和预算允许且有多个独立项时，同批启动至少两个子代理，不等用户再次指定。'
            '子代理只在分配范围内按下一层深度执行；达上限则自行完成。保留业务审批，未完成项继续推进或明确阻塞。')
+SKILLS = ('z-writing', '3d-modeling-studio', 'office', 'omnisheet', 'omnippt',
+          'unity-game-development/unity-game-production/unity-game-modeling')
 TODO_BEGIN = '<!-- vibe:todo:begin -->'
 TODO_END = '<!-- vibe:todo:end -->'
 
@@ -48,7 +50,7 @@ def sync_dispatch(text, name):
         raise ValueError(f'{name}: malformed dispatch markers')
     nl = '\r\n' if '\r\n' in text else '\n'
     manifest = name.parent.name
-    fallback = '' if manifest == 'vibe-coding' else f'，旧账本缺此节时读 `rules/{manifest}/VIBE.md`'
+    fallback = '' if manifest == 'vibe-coding' else f'，旧账本缺恢复规则时读 `rules/{manifest}/VIBE.md`'
     request = REQUEST.format(fallback=fallback)
     return text[:text.index(DISPATCH) + len(DISPATCH)] + nl + request + nl * 2 + text[text.index(ROLES):]
 
@@ -75,6 +77,10 @@ def main() -> int:
             if not rules or TODO_BEGIN in rules or TODO_END in rules:
                 raise ValueError('Invalid canonical To-Do contract')
             ledgers = {p.parent / 'VIBE.md' for p in paths}
+            for skill in SKILLS:
+                folder = root / 'mine' / skill
+                if (folder / 'SKILL.md').is_file():
+                    ledgers.add(folder / 'VIBE.md')
         changes = []
         for path in sorted(set(paths) | ledgers):
             if path.is_symlink():

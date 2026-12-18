@@ -44,14 +44,8 @@ def _build_parser() -> argparse.ArgumentParser:
     from .projects import configure as configure_projects
     configure_projects(subs)
 
-    from . import todo
-    todo_p = subs.add_parser("todo", help="Inspect task readiness and subagent depth (read-only)")
-    todo_p.add_argument("target", type=Path, nargs="?", default=Path("."))
-    scope = todo_p.add_mutually_exclusive_group()
-    scope.add_argument("--parent", help="Running task ID for the current subagent")
-    scope.add_argument("--check", action="store_true", help="Require a nonempty list with every task verified")
-    todo_p.add_argument("--json", action="store_true")
-    todo_p.set_defaults(func=todo.show)
+    from .todo_memory import configure as configure_todo
+    configure_todo(subs)
 
     # ── setup (portable, agent-facing project configuration) ──
     from .setup import collaboration_option, configure as configure_setup
